@@ -1,4 +1,4 @@
-# LangREGEX: An Agentic Workflow Framework for Regular Expression Synthesis and Repair
+# LangREGEX: A Real-World Regular Expression Synthesis Framework Based on Large Language Models.
 
 LangREGEX 是一个基于大语言模型（LLM）智能体工作流的正则表达式自动合成与局部修复框架。通过将自然语言理解、基于自动机的形式化验证以及自适应反思紧密结合，LangREGEX 能够有效解决传统 LLM 在处理复杂、边界条件严苛的正则生成任务时常出现的“幻觉”与结构崩溃问题。
 
