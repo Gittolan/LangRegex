@@ -1,0 +1,2994 @@
+[{
+    "expression": "^\\d{4}[\\-\\/\\s]?((((0[13578])|(1[02]))[\\-\\/\\s]?(([0-2][0-9])|(3[01])))|(((0[469])|(11))[\\-\\/\\s]?(([0-2][0-9])|(30)))|(02[\\-\\/\\s]?[0-2][0-9]))$",
+    "raw_prompt": "- validates a yyyy-mm-dd, yyyy mm dd, or yyyy/mm/dd date\n- makes sure day is within valid range for the month\n- does NOT validate Feb. 29 on a leap year, only that Feb. CAN have 29 days",
+    "refined_prompt": "- validates a yyyy-mm-dd, yyyy mm dd, or yyyy/mm/dd date\r\n- makes sure day is within valid range for the month\r\n- does NOT validate Feb. 29 on a leap year, only that Feb. CAN have 29 days\nMatch examples:\n- \"0001-12-31\"\n- \"9999 09 30\"\n- \"2002/03/03\"\nNon-match examples:\n- \"0001\\02\\30\"\n- \"9999.15.01\"",
+    "matches": [
+        "0001-12-31",
+        "9999 09 30",
+        "2002/03/03",
+        "7518 0814",
+        "46650831",
+        "3886 09 11",
+        "005002-10",
+        "21101214",
+        "941211/09",
+        "5625 0227",
+        "1538 02 04",
+        "5043 0618",
+        "39270910"
+    ],
+    "non_matches": [
+        "0001\\02\\30",
+        "9999.15.01",
+        "2002/3/3",
+        "39270910243",
+        "234/423/5243",
+        "21/53/52353",
+        "43-5432",
+        "/5/5/20022",
+        "245/524/12",
+        "354/243/542",
+        "9/9/9",
+        "12/132/90"
+    ],
+    "id": 40,
+    "regex_one": "^(?:(?:\\d{4}([-/\\s\\u00A0\\u202F]?)((?:(?:0[13578]|1[02])\\1(?:0[1-9]|[12]\\d|3[01]))|(?:02\\1(?:0[1-9]|[12]\\d))|(?:0[469]|11)\\1(?:0[1-9]|[12]\\d|30)))|\\d{8})$",
+    "consumption_one": {
+        "elapsed": 2.893289804458618,
+        "prompt_tokens": 1003,
+        "completion_tokens": 171,
+        "total_tokens": 1174
+    },
+    "unpass_positive_examples_one": [
+        "7518 0814",
+        "3886 09 11",
+        "005002-10",
+        "941211/09",
+        "5625 0227",
+        "5043 0618"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?:(?:\\d{4}([-/\\s\\u00A0\\u202F\\u205F\\u2006]?)((?:(?:0[13578]|1[02])\\1(?:0[1-9]|[12]\\d|3[01]))|(?:02\\1(?:0[1-9]|[12]\\d))|(?:0[469]|11)\\1(?:0[1-9]|[12]\\d|30))))|\\d{8})$",
+    "consumption_two": {
+        "elapsed": 2.9995081424713135,
+        "prompt_tokens": 1367,
+        "completion_tokens": 258,
+        "total_tokens": 1625
+    },
+    "unpass_positive_examples_two": [
+        "0001-12-31",
+        "9999 09 30",
+        "2002/03/03",
+        "7518 0814",
+        "46650831",
+        "3886 09 11",
+        "005002-10",
+        "21101214",
+        "941211/09",
+        "5625 0227",
+        "1538 02 04",
+        "5043 0618",
+        "39270910"
+    ],
+    "unpass_negative_examples_two": [
+        "0001\\02\\30",
+        "9999.15.01",
+        "2002/3/3",
+        "39270910243",
+        "234/423/5243",
+        "21/53/52353",
+        "43-5432",
+        "/5/5/20022",
+        "245/524/12",
+        "354/243/542",
+        "9/9/9",
+        "12/132/90"
+    ],
+    "regex_three": "^(?:(?:(\\d{4})([-/\\s\\u00A0\\u202F\\u205F\\u2006])((?:0[13578]|1[02])\\2(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)\\2(?:0[1-9]|[12]\\d|30)|02\\2(?:0[1-9]|1\\d|2[0-8])))|\\d{8})$",
+    "consumption_three": {
+        "elapsed": 4.003081321716309,
+        "prompt_tokens": 1353,
+        "completion_tokens": 314,
+        "total_tokens": 1667
+    },
+    "unpass_positive_examples_three": [
+        "7518 0814",
+        "3886 09 11",
+        "005002-10",
+        "941211/09",
+        "5625 0227",
+        "5043 0618"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?:(\\d{4})([-/\\s\\u00A0\\u202F\\u205F\\u2006])(?:(?:0[13578]|1[02])\\2(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)\\2(?:0[1-9]|[12]\\d|30)|02\\2(?:0[1-9]|1\\d|2[0-9])))|\\d{8})$",
+    "consumption_four": {
+        "elapsed": 5.469867944717407,
+        "prompt_tokens": 1257,
+        "completion_tokens": 300,
+        "total_tokens": 1557
+    },
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "((\\d{4})([-/\\s\\u00A0\\u202F\\u205F\\u2006])((0[13578]|1[02])\\2(0[1-9]|[12]\\d|3[01])|(0[469]|11)\\2(0[1-9]|[12]\\d|30)|02\\2(0[1-9]|1\\d|2[0-9])))",
+        "|",
+        "\\d{8}"
+    ],
+    "completion_split": {
+        "elapsed": 2.0710859298706055,
+        "prompt_tokens": 380,
+        "completion_tokens": 109,
+        "total_tokens": 489
+    },
+    "refactor_pattern": "|(?P<gap_0>.*)\\d{8}",
+    "regex_refactor": "(?:\\d{4}[-\\s\\u2006\\u205f\\/]?(?:(?:0[1-9]|1[0-2])[-\\s\\u2006\\u205f\\/]?(?:0[1-9]|[12]\\d|30)|(?:0[13578]|1[02])[-\\s\\u2006\\u205f\\/]?31|02[-\\s\\u2006\\u205f\\/]?(?:0[1-9]|1\\d|2[0-9]))|\\d{8})",
+    "consumption_refactor": {
+        "elapsed": 2.7810916900634766,
+        "prompt_tokens": 416,
+        "completion_tokens": 119,
+        "total_tokens": 535
+    },
+    "regex_pass": "(?:\\d{4}[-\\s\\u2006\\u205f\\/]?(?:(?:0[1-9]|1[0-2])[-\\s\\u2006\\u205f\\/]?(?:0[1-9]|[12]\\d|30)|(?:0[13578]|1[02])[-\\s\\u2006\\u205f\\/]?31|02[-\\s\\u2006\\u205f\\/]?(?:0[1-9]|1\\d|2[0-9]))|\\d{8})"
+},{
+    "expression": "^((0?[1-9]|[12][1-9]|3[01])\\.(0?[13578]|1[02])\\.20[0-9]{2}|(0?[1-9]|[12][1-9]|30)\\.(0?[13456789]|1[012])\\.20[0-9]{2}|(0?[1-9]|1[1-9]|2[0-8])\\.(0?[123456789]|1[012])\\.20[0-9]{2}|(0?[1-9]|[12][1-9])\\.(0?[123456789]|1[012])\\.20(00|04|08|12|16|20|24|28|32|36|40|44|48|52|56|60|64|68|72|76|80|84|88|92|96))$",
+    "raw_prompt": "Fully functional date validator in format dd.MM.yyyy\nWorks only within range of years 2000-2099 !\nIt allows leading zeros but does not require them. The last year pattern (enumeration) is not very clever but I will improve it, if needed.",
+    "refined_prompt": "Fully functional date validator in format dd.MM.yyyy\r\nWorks only within range of years 2000-2099 !\r\nIt allows leading zeros but does not require them.\nMatch examples:\n- \"31.01.2002\"\n- \"29.2.2004\"\n- \"09.02.2005\"\nNon-match examples:\n- \"31.11.2002\"\n- \"29.2.2002\"",
+    "matches": [
+        "31.01.2002",
+        "29.2.2004",
+        "09.02.2005",
+        "26.12.2093",
+        "2.08.2004",
+        "15.4.2053",
+        "02.9.2089",
+        "3.10.2039",
+        "01.08.2013",
+        "12.8.2096",
+        "24.03.2092",
+        "01.7.2012",
+        "30.12.2055"
+    ],
+    "non_matches": [
+        "31.11.2002",
+        "29.2.2002",
+        "33.06.2000",
+        "12/123/4322",
+        "234/423/5243",
+        "2/3/5235",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "354/243/542",
+        "31/9/9",
+        "12/132/90"
+    ],
+    "id": 48,
+    "regex_one": "^(?:(?:31\\.(?:0?[13578]|1[02]))|(?:30\\.(?:0?[13-9]|1[0-2]))|(?:29\\.0?2\\.(?:2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))|(?:29|2[0-8])\\.(?:0?[1-9]|1[0-2]))\\.(?:20[0-9]{2})$",
+    "consumption_one": {
+        "elapsed": 3.6020560264587402,
+        "prompt_tokens": 986,
+        "completion_tokens": 161,
+        "total_tokens": 1147
+    },
+    "unpass_positive_examples_one": [
+        "09.02.2005",
+        "2.08.2004",
+        "15.4.2053",
+        "02.9.2089",
+        "3.10.2039",
+        "01.08.2013",
+        "12.8.2096",
+        "01.7.2012"
+    ],
+    "unpass_negative_examples_one": [
+        "29.2.2002"
+    ],
+    "regex_two": "^(?:(?:31\\.(?:0?[13578]|1[02]))|(?:30\\.(?:0?[13-9]|1[0-2]))|(?:29\\.0?2\\.(?:2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))|(?:0?[1-9]|1[0-9]|2[0-8])\\.(?:0?[1-9]|1[0-2]))\\.(?:20[0-9]{2})$",
+    "consumption_two": {
+        "elapsed": 4.3065478801727295,
+        "prompt_tokens": 1380,
+        "completion_tokens": 232,
+        "total_tokens": 1612
+    },
+    "unpass_positive_examples_two": [
+        "29.2.2004"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?:(?:31\\.(?:0?[13578]|1[02]))|(?:30\\.(?:0?[13-9]|1[0-2]))|(?:29\\.0?2\\.(?:2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))|(?:0?[1-9]|1[0-9]|2[0-8])\\.(?:0?[1-9]|1[0-2]))\\.(?:20[0-9]{2})$",
+    "consumption_three": {
+        "elapsed": 5.461272716522217,
+        "prompt_tokens": 1163,
+        "completion_tokens": 332,
+        "total_tokens": 1495
+    },
+    "unpass_positive_examples_three": [
+        "29.2.2004"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?:(?:31\\.(?:0?[13578]|1[02]))|(?:30\\.(?:0?[13-9]|1[0-2]))|(?:29\\.0?2\\.(?:2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))|(?:0?[1-9]|1[0-9]|2[0-8])\\.(?:0?[1-9]|1[0-2]))\\.(20[0-9]{2})$",
+    "consumption_four": {
+        "elapsed": 5.406204462051392,
+        "prompt_tokens": 1106,
+        "completion_tokens": 297,
+        "total_tokens": 1403
+    },
+    "unpass_positive_examples_four": [
+        "29.2.2004"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(31\\.(0?[13578]|1[02]))",
+        "(30\\.(0?[13-9]|1[0-2]))",
+        "(29\\.0?2\\.(2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))",
+        "(0?[1-9]|1[0-9]|2[0-8])\\.(0?[1-9]|1[0-2])",
+        "\\.(20[0-9]{2})"
+    ],
+    "completion_split": {
+        "elapsed": 3.089454412460327,
+        "prompt_tokens": 441,
+        "completion_tokens": 161,
+        "total_tokens": 602
+    },
+    "refactor_pattern": "(31\\.(0?[13578]|1[02]))(0?[1-9]|1[0-9]|2[0-8])\\.(0?[1-9]|1[0-2])(?P<gap_0>.*)\\.(20[0-9]{2})(30\\.(0?[13-9]|1[0-2]))(29\\.0?2\\.(2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))",
+    "regex_refactor": "^(0?[1-9]|[12][0-9]|3[01])\\.(0?[13578]|1[02])\\.20[0-9]{2}$|^(0?[1-9]|[12][0-9]|30)\\.(0?[13456789]|1[012])\\.20[0-9]{2}$|^(0?[1-9]|1[0-9]|2[0-8])\\.0?2\\.20[0-9]{2}$|^29\\.0?2\\.(2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096)$",
+    "consumption_refactor": {
+        "elapsed": 3.5001370906829834,
+        "prompt_tokens": 584,
+        "completion_tokens": 196,
+        "total_tokens": 780
+    },
+    "regex_pass": "^(0?[1-9]|[12][0-9]|3[01])\\.(0?[13578]|1[02])\\.20[0-9]{2}$|^(0?[1-9]|[12][0-9]|30)\\.(0?[13456789]|1[012])\\.20[0-9]{2}$|^(0?[1-9]|1[0-9]|2[0-8])\\.0?2\\.20[0-9]{2}$|^29\\.0?2\\.(2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096)$"
+},{
+    "expression": "(\\d*)'*-*(\\d*)/*(\\d*)&quot;",
+    "raw_prompt": "This regular expression is for parsing feet and inches measurements.",
+    "refined_prompt": "This regular expression can be used to parse and capture measurements in feet and inches, with optional symbols like apostrophes ('), hyphens (-), and forward slashes (/), as well as the denominator part (e.g., 16) of inches, and it ends with a double quotation mark (\").\nMatch examples:\n- \"5'-3/16&quot;\"\n- \"1'-2&quot;\"\n- \"5/16&quot;\"\nNon-match examples:\n- \"1 3/16\"\n- \"52/2/54/245\"",
+    "matches": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "non_matches": [
+        "1 3/16",
+        "52/2/54/245",
+        "34f2vf42e",
+        "-123",
+        "2346-2345-2435",
+        "2/3/5235",
+        "@#dfkjnav",
+        "98iojk",
+        "u09nKLJG FSL",
+        "(0xx12) 7256 2345154",
+        "abc111def",
+        "99999@gmail"
+    ],
+    "id": 88,
+    "regex_one": "^\\d+'(?:\\d+/\\d+|\\d+)\"$|^\\d+/\\d+\"$",
+    "consumption_one": {
+        "elapsed": 1.6289498805999756,
+        "prompt_tokens": 898,
+        "completion_tokens": 27,
+        "total_tokens": 925
+    },
+    "unpass_positive_examples_one": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^\\d+'(?:\\d+/\\d+|\\d+)&quot;$|^\\d+/\\d+&quot;$",
+    "consumption_two": {
+        "elapsed": 1.611741065979004,
+        "prompt_tokens": 968,
+        "completion_tokens": 31,
+        "total_tokens": 999
+    },
+    "unpass_positive_examples_two": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^\\d+'(?:\\d+/\\d+|\\d+)\"$|^\\d+/\\d+\"$|^\\d+\"$",
+    "consumption_three": {
+        "elapsed": 1.3766555786132812,
+        "prompt_tokens": 1027,
+        "completion_tokens": 32,
+        "total_tokens": 1059
+    },
+    "unpass_positive_examples_three": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^\\d+'(?:\\d+/\\d+|\\d+)&quot;$|^\\d+/\\d+&quot;$|^\\d+&quot;$",
+    "consumption_four": {
+        "elapsed": 1.6240811347961426,
+        "prompt_tokens": 1014,
+        "completion_tokens": 37,
+        "total_tokens": 1051
+    },
+    "unpass_positive_examples_four": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\d+'(\\d+/\\d+|\\d+)&quot;",
+        "|",
+        "\\d+/\\d+&quot;",
+        "|",
+        "\\d+&quot;"
+    ],
+    "completion_split": {
+        "elapsed": 1.5791072845458984,
+        "prompt_tokens": 272,
+        "completion_tokens": 39,
+        "total_tokens": 311
+    },
+    "refactor_pattern": "(?P<gap_0>.*)\\d+/\\d+&quot;\\d+&quot;||",
+    "regex_refactor": "^(?:\\d+'-\\d+/\\d+&quot;|\\d+'-\\d+&quot;|\\d+/\\d+&quot;)$",
+    "consumption_refactor": {
+        "elapsed": 22.657510995864868,
+        "prompt_tokens": 383,
+        "completion_tokens": 37,
+        "total_tokens": 420
+    },
+    "regex_pass": "^(?:\\d+'-\\d+/\\d+&quot;|\\d+'-\\d+&quot;|\\d+/\\d+&quot;)$"
+},{
+    "expression": "(\\d*)'*-*(\\d*)/*(\\d*)&quot;",
+    "raw_prompt": "This regular expression is for parsing feet and inches measurements.",
+    "refined_prompt": "This regular expression can be used to parse and capture measurements in feet and inches, with optional symbols like apostrophes ('), hyphens (-), and forward slashes (/), as well as the denominator part (e.g., 16) of inches, and it ends with a double quotation mark (\").\nMatch examples:\n- \"5'-3/16&quot;\"\n- \"1'-2&quot;\"\n- \"5/16&quot;\"\nNon-match examples:\n- \"1 3/16\"\n- \"52/2/54/245\"",
+    "matches": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "non_matches": [
+        "1 3/16",
+        "52/2/54/245",
+        "34f2vf42e",
+        "-123",
+        "2346-2345-2435",
+        "2/3/5235",
+        "@#dfkjnav",
+        "98iojk",
+        "u09nKLJG FSL",
+        "(0xx12) 7256 2345154",
+        "abc111def",
+        "99999@gmail"
+    ],
+    "id": 88,
+    "regex_one": "^\\d+'(?:\\d+/\\d+|\\d+)\"$|^\\d+/\\d+\"$",
+    "consumption_one": {
+        "elapsed": 1.6289498805999756,
+        "prompt_tokens": 898,
+        "completion_tokens": 27,
+        "total_tokens": 925
+    },
+    "unpass_positive_examples_one": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^\\d+'(?:\\d+/\\d+|\\d+)&quot;$|^\\d+/\\d+&quot;$",
+    "consumption_two": {
+        "elapsed": 1.611741065979004,
+        "prompt_tokens": 968,
+        "completion_tokens": 31,
+        "total_tokens": 999
+    },
+    "unpass_positive_examples_two": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^\\d+'(?:\\d+/\\d+|\\d+)\"$|^\\d+/\\d+\"$|^\\d+\"$",
+    "consumption_three": {
+        "elapsed": 4.7111687660217285,
+        "prompt_tokens": 1027,
+        "completion_tokens": 93,
+        "total_tokens": 1120
+    },
+    "unpass_positive_examples_three": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^\\d+'(?:\\d+/\\d+|\\d+)&quot;$|^\\d+/\\d+&quot;$|^\\d+&quot;$",
+    "consumption_four": {
+        "elapsed": 1.2570812702178955,
+        "prompt_tokens": 1014,
+        "completion_tokens": 37,
+        "total_tokens": 1051
+    },
+    "unpass_positive_examples_four": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\d+'(\\d+/\\d+|\\d+)&quot;",
+        "|",
+        "\\d+/\\d+&quot;",
+        "|",
+        "\\d+&quot;"
+    ],
+    "completion_split": {
+        "elapsed": 1.275740385055542,
+        "prompt_tokens": 272,
+        "completion_tokens": 39,
+        "total_tokens": 311
+    },
+    "refactor_pattern": "(?P<gap_0>.*)\\d+/\\d+&quot;\\d+&quot;||",
+    "regex_refactor": "^(?:\\d+'-\\d+/\\d+&quot;|\\d+'-\\d+&quot;|\\d+/\\d+&quot;)$",
+    "consumption_refactor": {
+        "elapsed": 1.3413026332855225,
+        "prompt_tokens": 383,
+        "completion_tokens": 37,
+        "total_tokens": 420
+    },
+    "regex_pass": "^(?:\\d+'-\\d+/\\d+&quot;|\\d+'-\\d+&quot;|\\d+/\\d+&quot;)$"
+},{
+    "expression": "^((0?[1-9]|[12][1-9]|3[01])\\.(0?[13578]|1[02])\\.20[0-9]{2}|(0?[1-9]|[12][1-9]|30)\\.(0?[13456789]|1[012])\\.20[0-9]{2}|(0?[1-9]|1[1-9]|2[0-8])\\.(0?[123456789]|1[012])\\.20[0-9]{2}|(0?[1-9]|[12][1-9])\\.(0?[123456789]|1[012])\\.20(00|04|08|12|16|20|24|28|32|36|40|44|48|52|56|60|64|68|72|76|80|84|88|92|96))$",
+    "raw_prompt": "Fully functional date validator in format dd.MM.yyyy\nWorks only within range of years 2000-2099 !\nIt allows leading zeros but does not require them. The last year pattern (enumeration) is not very clever but I will improve it, if needed.",
+    "refined_prompt": "Fully functional date validator in format dd.MM.yyyy\r\nWorks only within range of years 2000-2099 !\r\nIt allows leading zeros but does not require them.\nMatch examples:\n- \"31.01.2002\"\n- \"29.2.2004\"\n- \"09.02.2005\"\nNon-match examples:\n- \"31.11.2002\"\n- \"29.2.2002\"",
+    "matches": [
+        "31.01.2002",
+        "29.2.2004",
+        "09.02.2005",
+        "26.12.2093",
+        "2.08.2004",
+        "15.4.2053",
+        "02.9.2089",
+        "3.10.2039",
+        "01.08.2013",
+        "12.8.2096",
+        "24.03.2092",
+        "01.7.2012",
+        "30.12.2055"
+    ],
+    "non_matches": [
+        "31.11.2002",
+        "29.2.2002",
+        "33.06.2000",
+        "12/123/4322",
+        "234/423/5243",
+        "2/3/5235",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "354/243/542",
+        "31/9/9",
+        "12/132/90"
+    ],
+    "id": 48,
+    "regex_one": "^(?:(?:31\\.(?:0?[13578]|1[02]))|(?:30\\.(?:0?[13-9]|1[0-2]))|(?:29\\.0?2\\.(?:2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))|(?:29|2[0-8])\\.(?:0?[1-9]|1[0-2]))\\.(?:20[0-9]{2})$",
+    "consumption_one": {
+        "elapsed": 3.6020560264587402,
+        "prompt_tokens": 986,
+        "completion_tokens": 161,
+        "total_tokens": 1147
+    },
+    "unpass_positive_examples_one": [
+        "09.02.2005",
+        "2.08.2004",
+        "15.4.2053",
+        "02.9.2089",
+        "3.10.2039",
+        "01.08.2013",
+        "12.8.2096",
+        "01.7.2012"
+    ],
+    "unpass_negative_examples_one": [
+        "29.2.2002"
+    ],
+    "regex_two": "^(?:(?:31\\.(?:0?[13578]|1[02]))|(?:30\\.(?:0?[13-9]|1[0-2]))|(?:29\\.0?2\\.(?:2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))|(?:0?[1-9]|1[0-9]|2[0-8])\\.(?:0?[1-9]|1[0-2]))\\.(?:20[0-9]{2})$",
+    "consumption_two": {
+        "elapsed": 4.3065478801727295,
+        "prompt_tokens": 1380,
+        "completion_tokens": 232,
+        "total_tokens": 1612
+    },
+    "unpass_positive_examples_two": [
+        "29.2.2004"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?:(?:31\\.(?:0?[13578]|1[02]))|(?:30\\.(?:0?[13-9]|1[0-2]))|(?:29\\.0?2\\.(?:2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))|(?:0?[1-9]|1[0-9]|2[0-8])\\.(?:0?[1-9]|1[0-2]))\\.20[0-9]{2}$",
+    "consumption_three": {
+        "elapsed": 9.258578777313232,
+        "prompt_tokens": 1163,
+        "completion_tokens": 330,
+        "total_tokens": 1493
+    },
+    "unpass_positive_examples_three": [
+        "29.2.2004"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?:(?:31\\.(?:0?[13578]|1[02]))|(?:30\\.(?:0?[13-9]|1[0-2]))|(?:29\\.0?2\\.(?:2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))|(?:0?[1-9]|1[0-9]|2[0-8])\\.(?:0?[1-9]|1[0-2]))\\.20[0-9]{2}$",
+    "consumption_four": {
+        "elapsed": 3.4975051879882812,
+        "prompt_tokens": 1115,
+        "completion_tokens": 309,
+        "total_tokens": 1424
+    },
+    "unpass_positive_examples_four": [
+        "29.2.2004"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(31\\.(0?[13578]|1[02]))",
+        "(30\\.(0?[13-9]|1[0-2]))",
+        "(29\\.0?2\\.(2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))",
+        "(0?[1-9]|1[0-9]|2[0-8])\\.(0?[1-9]|1[0-2])",
+        "\\.20[0-9]{2}"
+    ],
+    "completion_split": {
+        "elapsed": 2.5722875595092773,
+        "prompt_tokens": 439,
+        "completion_tokens": 161,
+        "total_tokens": 600
+    },
+    "refactor_pattern": "(31\\.(0?[13578]|1[02]))(0?[1-9]|1[0-9]|2[0-8])\\.(0?[1-9]|1[0-2])(?P<gap_0>.*)\\.20[0-9]{2}(30\\.(0?[13-9]|1[0-2]))(29\\.0?2\\.(2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))",
+    "regex_refactor": "^(?:(?:31\\.(?:0?[13578]|1[02])|(?:29|30)\\.(?:0?[1,3-9]|1[0-2])|(?:0?[1-9]|1\\d|2[0-8])\\.(?:0?[1-9]|1[0-2]))\\.(20\\d{2})|29\\.0?2\\.(2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))$",
+    "consumption_refactor": {
+        "elapsed": 2.557079792022705,
+        "prompt_tokens": 584,
+        "completion_tokens": 165,
+        "total_tokens": 749
+    },
+    "regex_pass": "^(?:(?:31\\.(?:0?[13578]|1[02])|(?:29|30)\\.(?:0?[1,3-9]|1[0-2])|(?:0?[1-9]|1\\d|2[0-8])\\.(?:0?[1-9]|1[0-2]))\\.(20\\d{2})|29\\.0?2\\.(2000|2004|2008|2012|2016|2020|2024|2028|2032|2036|2040|2044|2048|2052|2056|2060|2064|2068|2072|2076|2080|2084|2088|2092|2096))$"
+},{
+    "expression": "(\\d*)'*-*(\\d*)/*(\\d*)&quot;",
+    "raw_prompt": "This regular expression is for parsing feet and inches measurements.",
+    "refined_prompt": "This regular expression can be used to parse and capture measurements in feet and inches, with optional symbols like apostrophes ('), hyphens (-), and forward slashes (/), as well as the denominator part (e.g., 16) of inches, and it ends with a double quotation mark (\").\nMatch examples:\n- \"5'-3/16&quot;\"\n- \"1'-2&quot;\"\n- \"5/16&quot;\"\nNon-match examples:\n- \"1 3/16\"\n- \"52/2/54/245\"",
+    "matches": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "non_matches": [
+        "1 3/16",
+        "52/2/54/245",
+        "34f2vf42e",
+        "-123",
+        "2346-2345-2435",
+        "2/3/5235",
+        "@#dfkjnav",
+        "98iojk",
+        "u09nKLJG FSL",
+        "(0xx12) 7256 2345154",
+        "abc111def",
+        "99999@gmail"
+    ],
+    "id": 88,
+    "regex_one": "^\\d+'(?:\\d+/\\d+|\\d+)\"$|^\\d+/\\d+\"$",
+    "consumption_one": {
+        "elapsed": 1.6289498805999756,
+        "prompt_tokens": 898,
+        "completion_tokens": 27,
+        "total_tokens": 925
+    },
+    "unpass_positive_examples_one": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^\\d+'(?:\\d+/\\d+|\\d+)&quot;$|^\\d+/\\d+&quot;$",
+    "consumption_two": {
+        "elapsed": 1.611741065979004,
+        "prompt_tokens": 968,
+        "completion_tokens": 31,
+        "total_tokens": 999
+    },
+    "unpass_positive_examples_two": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^\\d+'(?:\\d+/\\d+|\\d+)\"$|^\\d+/\\d+\"$|^\\d+\"$",
+    "consumption_three": {
+        "elapsed": 4.7111687660217285,
+        "prompt_tokens": 1027,
+        "completion_tokens": 93,
+        "total_tokens": 1120
+    },
+    "unpass_positive_examples_three": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^\\d+'(?:\\d+/\\d+|\\d+)&quot;$|^\\d+/\\d+&quot;$|^\\d+&quot;$",
+    "consumption_four": {
+        "elapsed": 1.7815310955047607,
+        "prompt_tokens": 1032,
+        "completion_tokens": 66,
+        "total_tokens": 1098
+    },
+    "unpass_positive_examples_four": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\d+'(\\d+/\\d+|\\d+)&quot;",
+        "|",
+        "\\d+/\\d+&quot;",
+        "|",
+        "\\d+&quot;"
+    ],
+    "completion_split": {
+        "elapsed": 1.8083462715148926,
+        "prompt_tokens": 272,
+        "completion_tokens": 39,
+        "total_tokens": 311
+    },
+    "refactor_pattern": "(?P<gap_0>.*)\\d+/\\d+&quot;\\d+&quot;||",
+    "regex_refactor": "^(?:(\\d+)'-(\\d+/\\d+|(\\d+))|(\\d+/\\d+))&quot;$",
+    "consumption_refactor": {
+        "elapsed": 1.1902978420257568,
+        "prompt_tokens": 383,
+        "completion_tokens": 34,
+        "total_tokens": 417
+    },
+    "regex_pass": "^(?:(\\d+)'-(\\d+/\\d+|(\\d+))|(\\d+/\\d+))&quot;$"
+},{
+    "expression": "(\\d*)'*-*(\\d*)/*(\\d*)&quot;",
+    "raw_prompt": "This regular expression is for parsing feet and inches measurements.",
+    "refined_prompt": "This regular expression can be used to parse and capture measurements in feet and inches, with optional symbols like apostrophes ('), hyphens (-), and forward slashes (/), as well as the denominator part (e.g., 16) of inches, and it ends with a double quotation mark (\").\nMatch examples:\n- \"5'-3/16&quot;\"\n- \"1'-2&quot;\"\n- \"5/16&quot;\"\nNon-match examples:\n- \"1 3/16\"\n- \"52/2/54/245\"",
+    "matches": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "non_matches": [
+        "1 3/16",
+        "52/2/54/245",
+        "34f2vf42e",
+        "-123",
+        "2346-2345-2435",
+        "2/3/5235",
+        "@#dfkjnav",
+        "98iojk",
+        "u09nKLJG FSL",
+        "(0xx12) 7256 2345154",
+        "abc111def",
+        "99999@gmail"
+    ],
+    "id": 88,
+    "regex_one": "^\\d+'(?:\\d+/\\d+|\\d+)\"$|^\\d+/\\d+\"$",
+    "consumption_one": {
+        "elapsed": 1.6289498805999756,
+        "prompt_tokens": 898,
+        "completion_tokens": 27,
+        "total_tokens": 925
+    },
+    "unpass_positive_examples_one": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^\\d+'(?:\\d+/\\d+|\\d+)&quot;$|^\\d+/\\d+&quot;$",
+    "consumption_two": {
+        "elapsed": 1.611741065979004,
+        "prompt_tokens": 968,
+        "completion_tokens": 31,
+        "total_tokens": 999
+    },
+    "unpass_positive_examples_two": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^\\d+'(?:\\d+/\\d+|\\d+)\"$|^\\d+/\\d+\"$|^\\d+\"$",
+    "consumption_three": {
+        "elapsed": 4.7111687660217285,
+        "prompt_tokens": 1027,
+        "completion_tokens": 93,
+        "total_tokens": 1120
+    },
+    "unpass_positive_examples_three": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^\\d+'(?:\\d+/\\d+|\\d+)&quot;$|^\\d+/\\d+&quot;$|^\\d+&quot;$",
+    "consumption_four": {
+        "elapsed": 1.7815310955047607,
+        "prompt_tokens": 1032,
+        "completion_tokens": 66,
+        "total_tokens": 1098
+    },
+    "unpass_positive_examples_four": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\d+'(\\d+/\\d+|\\d+)&quot;",
+        "|",
+        "\\d+/\\d+&quot;",
+        "|",
+        "\\d+&quot;"
+    ],
+    "completion_split": {
+        "elapsed": 1.4967272281646729,
+        "prompt_tokens": 272,
+        "completion_tokens": 39,
+        "total_tokens": 311
+    },
+    "refactor_pattern": "(?P<gap_0>.*)\\d+/\\d+&quot;\\d+&quot;||",
+    "regex_refactor": "^(?:(\\d+)'-)?\\d+/\\d+&quot;|\\d+'-\\d+&quot;$",
+    "consumption_refactor": {
+        "elapsed": 1.1325254440307617,
+        "prompt_tokens": 383,
+        "completion_tokens": 30,
+        "total_tokens": 413
+    },
+    "regex_pass": "^(?:(\\d+)'-)?\\d+/\\d+&quot;|\\d+'-\\d+&quot;$"
+},{
+    "expression": "^\\d{4}[\\-\\/\\s]?((((0[13578])|(1[02]))[\\-\\/\\s]?(([0-2][0-9])|(3[01])))|(((0[469])|(11))[\\-\\/\\s]?(([0-2][0-9])|(30)))|(02[\\-\\/\\s]?[0-2][0-9]))$",
+    "raw_prompt": "- validates a yyyy-mm-dd, yyyy mm dd, or yyyy/mm/dd date\n- makes sure day is within valid range for the month\n- does NOT validate Feb. 29 on a leap year, only that Feb. CAN have 29 days",
+    "refined_prompt": "- validates a yyyy-mm-dd, yyyy mm dd, or yyyy/mm/dd date\r\n- makes sure day is within valid range for the month\r\n- does NOT validate Feb. 29 on a leap year, only that Feb. CAN have 29 days\nMatch examples:\n- \"0001-12-31\"\n- \"9999 09 30\"\n- \"2002/03/03\"\nNon-match examples:\n- \"0001\\02\\30\"\n- \"9999.15.01\"",
+    "matches": [
+        "0001-12-31",
+        "9999 09 30",
+        "2002/03/03",
+        "7518 0814",
+        "46650831",
+        "3886 09 11",
+        "005002-10",
+        "21101214",
+        "941211/09",
+        "5625 0227",
+        "1538 02 04",
+        "5043 0618",
+        "39270910"
+    ],
+    "non_matches": [
+        "0001\\02\\30",
+        "9999.15.01",
+        "2002/3/3",
+        "39270910243",
+        "234/423/5243",
+        "21/53/52353",
+        "43-5432",
+        "/5/5/20022",
+        "245/524/12",
+        "354/243/542",
+        "9/9/9",
+        "12/132/90"
+    ],
+    "id": 40,
+    "regex_one": "^(?:(?:\\d{4}([-/\\s\\u00A0\\u202F]?)((?:(?:0[13578]|1[02])\\1(?:0[1-9]|[12]\\d|3[01]))|(?:02\\1(?:0[1-9]|[12]\\d))|(?:0[469]|11)\\1(?:0[1-9]|[12]\\d|30)))|\\d{8})$",
+    "consumption_one": {
+        "elapsed": 2.893289804458618,
+        "prompt_tokens": 1003,
+        "completion_tokens": 171,
+        "total_tokens": 1174
+    },
+    "unpass_positive_examples_one": [
+        "7518 0814",
+        "3886 09 11",
+        "005002-10",
+        "941211/09",
+        "5625 0227",
+        "5043 0618"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?:(?:\\d{4}([-/\\s\\u00A0\\u202F\\u205F\\u2006]?)((?:(?:0[13578]|1[02])\\1(?:0[1-9]|[12]\\d|3[01]))|(?:02\\1(?:0[1-9]|[12]\\d))|(?:0[469]|11)\\1(?:0[1-9]|[12]\\d|30))))|\\d{8})$",
+    "consumption_two": {
+        "elapsed": 2.9995081424713135,
+        "prompt_tokens": 1367,
+        "completion_tokens": 258,
+        "total_tokens": 1625
+    },
+    "unpass_positive_examples_two": [
+        "0001-12-31",
+        "9999 09 30",
+        "2002/03/03",
+        "7518 0814",
+        "46650831",
+        "3886 09 11",
+        "005002-10",
+        "21101214",
+        "941211/09",
+        "5625 0227",
+        "1538 02 04",
+        "5043 0618",
+        "39270910"
+    ],
+    "unpass_negative_examples_two": [
+        "0001\\02\\30",
+        "9999.15.01",
+        "2002/3/3",
+        "39270910243",
+        "234/423/5243",
+        "21/53/52353",
+        "43-5432",
+        "/5/5/20022",
+        "245/524/12",
+        "354/243/542",
+        "9/9/9",
+        "12/132/90"
+    ],
+    "regex_three": "^(?:(?:\\d{4}([-\\/\\s\\u00A0\\u202F\\u205F\\u2006])?(?:(?:(?:0[13578]|1[02])\\1(?:0[1-9]|[12]\\d|3[01]))|(?:02\\1(?:0[1-9]|[12]\\d))|(?:0[469]|11)\\1(?:0[1-9]|[12]\\d|30)))|\\d{4}(0[13578]|1[02])(0[1-9]|[12]\\d|3[01])|\\d{4}02(0[1-9]|[12]\\d)|\\d{4}(0[469]|11)(0[1-9]|[12]\\d|30))$",
+    "consumption_three": {
+        "elapsed": 9.361708402633667,
+        "prompt_tokens": 1353,
+        "completion_tokens": 326,
+        "total_tokens": 1679
+    },
+    "unpass_positive_examples_three": [
+        "7518 0814",
+        "3886 09 11",
+        "005002-10",
+        "941211/09",
+        "5625 0227",
+        "5043 0618"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?:(?:\\d{4}([-\\/\\s\\u00A0\\u202F\\u205F\\u2006])(?:(?:(?:0[13578]|1[02])\\1(?:0[1-9]|[12]\\d|3[01]))|(?:02\\1(?:0[1-9]|[12]\\d))|(?:0[469]|11)\\1(?:0[1-9]|[12]\\d|30)))|\\d{4}(?:(?:0[13578]|1[02])(?:0[1-9]|[12]\\d|3[01])|02(?:0[1-9]|[12]\\d)|(?:0[469]|11)(?:0[1-9]|[12]\\d|30)))$",
+    "consumption_four": {
+        "elapsed": 1.9610464572906494,
+        "prompt_tokens": 1382,
+        "completion_tokens": 172,
+        "total_tokens": 1554
+    },
+    "unpass_positive_examples_four": [
+        "7518 0814",
+        "3886 09 11",
+        "005002-10",
+        "941211/09",
+        "5625 0227",
+        "5043 0618"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(\\d{4}([-\\/\\s    ])(((0[13578]|1[02])\u0001(0[1-9]|[12]\\d|3[01]))|(02\u0001(0[1-9]|[12]\\d))|(0[469]|11)\u0001(0[1-9]|[12]\\d|30)))",
+        "|\\d{4}((0[13578]|1[02])(0[1-9]|[12]\\d|3[01])|02(0[1-9]|[12]\\d)|(0[469]|11)(0[1-9]|[12]\\d|30))"
+    ],
+    "completion_split": {
+        "elapsed": 1.8994700908660889,
+        "prompt_tokens": 436,
+        "completion_tokens": 164,
+        "total_tokens": 600
+    },
+    "refactor_pattern": "|\\d{4}((0[13578]|1[02])(0[1-9]|[12]\\d|3[01])|02(0[1-9]|[12]\\d)|(0[469]|11)(0[1-9]|[12]\\d|30))(?P<gap_0>.*)",
+    "regex_refactor": "\\d{4}[-\\s/\\u205f]?(0[13578]|1[02])[-\\s/\\u205f]?(0[1-9]|[12]\\d|3[01])|\\d{4}[-\\s/\\u205f]?02[-\\s/\\u205f]?(0[1-9]|[12]\\d)|\\d{4}[-\\s/\\u205f]?(0[469]|11)[-\\s/\\u205f]?(0[1-9]|[12]\\d|30)",
+    "consumption_refactor": {
+        "elapsed": 2.373337745666504,
+        "prompt_tokens": 474,
+        "completion_tokens": 125,
+        "total_tokens": 599
+    },
+    "regex_pass": "\\d{4}[-\\s/\\u205f]?(0[13578]|1[02])[-\\s/\\u205f]?(0[1-9]|[12]\\d|3[01])|\\d{4}[-\\s/\\u205f]?02[-\\s/\\u205f]?(0[1-9]|[12]\\d)|\\d{4}[-\\s/\\u205f]?(0[469]|11)[-\\s/\\u205f]?(0[1-9]|[12]\\d|30)"
+},{
+    "expression": "(\\d*)'*-*(\\d*)/*(\\d*)&quot;",
+    "raw_prompt": "This regular expression is for parsing feet and inches measurements.",
+    "refined_prompt": "This regular expression can be used to parse and capture measurements in feet and inches, with optional symbols like apostrophes ('), hyphens (-), and forward slashes (/), as well as the denominator part (e.g., 16) of inches, and it ends with a double quotation mark (\").\nMatch examples:\n- \"5'-3/16&quot;\"\n- \"1'-2&quot;\"\n- \"5/16&quot;\"\nNon-match examples:\n- \"1 3/16\"\n- \"52/2/54/245\"",
+    "matches": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "non_matches": [
+        "1 3/16",
+        "52/2/54/245",
+        "34f2vf42e",
+        "-123",
+        "2346-2345-2435",
+        "2/3/5235",
+        "@#dfkjnav",
+        "98iojk",
+        "u09nKLJG FSL",
+        "(0xx12) 7256 2345154",
+        "abc111def",
+        "99999@gmail"
+    ],
+    "id": 88,
+    "regex_one": "^\\d+'(?:\\d+/\\d+|\\d+)\"$|^\\d+/\\d+\"$",
+    "consumption_one": {
+        "elapsed": 1.6289498805999756,
+        "prompt_tokens": 898,
+        "completion_tokens": 27,
+        "total_tokens": 925
+    },
+    "unpass_positive_examples_one": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^\\d+'(?:\\d+/\\d+|\\d+)&quot;$|^\\d+/\\d+&quot;$",
+    "consumption_two": {
+        "elapsed": 1.611741065979004,
+        "prompt_tokens": 968,
+        "completion_tokens": 31,
+        "total_tokens": 999
+    },
+    "unpass_positive_examples_two": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^\\d+'(?:\\d+/\\d+|\\d+)\"$|^\\d+/\\d+\"$|^\\d+\"$",
+    "consumption_three": {
+        "elapsed": 4.7111687660217285,
+        "prompt_tokens": 1027,
+        "completion_tokens": 93,
+        "total_tokens": 1120
+    },
+    "unpass_positive_examples_three": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5/16&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5/15&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "7/14&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "8/12&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^\\d+'(?:\\d+/\\d+|\\d+)&quot;$|^\\d+/\\d+&quot;$|^\\d+&quot;$",
+    "consumption_four": {
+        "elapsed": 1.7815310955047607,
+        "prompt_tokens": 1032,
+        "completion_tokens": 66,
+        "total_tokens": 1098
+    },
+    "unpass_positive_examples_four": [
+        "5'-3/16&quot;",
+        "1'-2&quot;",
+        "5'-3/16&quot;",
+        "1'-3&quot;",
+        "5'-3/15&quot;",
+        "2'-4&quot;",
+        "6'-3/14&quot;",
+        "4'-3&quot;",
+        "7'-3/14&quot;"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\d+'(\\d+/\\d+|\\d+)&quot;",
+        "|",
+        "\\d+/\\d+&quot;",
+        "|",
+        "\\d+&quot;"
+    ],
+    "completion_split": {
+        "elapsed": 1.4967272281646729,
+        "prompt_tokens": 272,
+        "completion_tokens": 39,
+        "total_tokens": 311
+    },
+    "refactor_pattern": "(?P<gap_0>.*)\\d+/\\d+&quot;\\d+&quot;||",
+    "regex_refactor": "^(?P<feet>\\d+'-)?(?P<inches>\\d+/\\d+&quot;|\\d+&quot;)$",
+    "consumption_refactor": {
+        "elapsed": 1.8319995403289795,
+        "prompt_tokens": 383,
+        "completion_tokens": 35,
+        "total_tokens": 418
+    },
+    "regex_pass": "^(?P<feet>\\d+'-)?(?P<inches>\\d+/\\d+&quot;|\\d+&quot;)$"
+},{
+    "expression": "(((0[1-9]|[12][0-9]|3[01])([/])(0[13578]|10|12)([/])(\\d{4}))|(([0][1-9]|[12][0-9]|30)([/])(0[469]|11)([/])(\\d{4}))|((0[1-9]|1[0-9]|2[0-8])([/])(02)([/])(\\d{4}))|((29)(\\.|-|\\/)(02)([/])([02468][048]00))|((29)([/])(02)([/])([13579][26]00))|((29)([/])(02)([/])([0-9][0-9][0][48]))|((29)([/])(02)([/])([0-9][0-9][2468][048]))|((29)([/])(02)([/])([0-9][0-9][13579][26])))",
+    "raw_prompt": "Date in DD/MM/YYYY format.\nFecha en formato DD/MM/AAAA.",
+    "refined_prompt": "Date in DD/MM/YYYY format.\nMatch examples:\n- \"28/12/2003\"\n- \"28/02/2003\"\n- \"29/02/2000\"\nNon-match examples:\n- \"28-02-2003\"\n- \"30/02/2003\"",
+    "matches": [
+        "28/12/2003",
+        "28/02/2003",
+        "29/02/2000",
+        "29/02/3200",
+        "29/02/5676",
+        "29/02/6608",
+        "21/02/8399",
+        "01/11/2510",
+        "29/02/7032",
+        "29/02/1504",
+        "13/02/4580",
+        "30/10/0687",
+        "29/02/9288"
+    ],
+    "non_matches": [
+        "28-02-2003",
+        "30/02/2003",
+        "28.02.2003",
+        "12/123/4322",
+        "234/423/5243",
+        "2/3/5235",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "354/243/542",
+        "9/9/91341",
+        "12/132/90"
+    ],
+    "id": 133,
+    "regex_one": "^(?:(?:31/(?:0[13578]|1[02]))|(?:29|30)/(?:0[1,3-9]|1[0-2])|(?:0[1-9]|1\\d|2[0-8])/(?:0[1-9]|1[0-2])|29/02/(?:(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26]))|(?:[02468][048]00|[13579][26]00)))/([0-9]{4})$",
+    "consumption_one": {
+        "elapsed": 2.2548670768737793,
+        "prompt_tokens": 972,
+        "completion_tokens": 130,
+        "total_tokens": 1102
+    },
+    "unpass_positive_examples_one": [
+        "29/02/2000",
+        "29/02/3200",
+        "29/02/5676",
+        "29/02/6608",
+        "29/02/7032",
+        "29/02/1504",
+        "29/02/9288"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?:(?:31/(?:0[13578]|1[02]))|(?:29|30)/(?:0[1,3-9]|1[0-2])|(?:0[1-9]|1\\d|2[0-8])/(?:0[1-9]|1[0-2])|29/02/(?:(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26]))|(?:[0-9]{2}(?:00))|(?:[02468][048]00|[13579][26]00))))/([0-9]{4})$",
+    "consumption_two": {
+        "elapsed": 5.214970827102661,
+        "prompt_tokens": 1298,
+        "completion_tokens": 356,
+        "total_tokens": 1654
+    },
+    "unpass_positive_examples_two": [
+        "28/12/2003",
+        "28/02/2003",
+        "29/02/2000",
+        "29/02/3200",
+        "29/02/5676",
+        "29/02/6608",
+        "21/02/8399",
+        "01/11/2510",
+        "29/02/7032",
+        "29/02/1504",
+        "13/02/4580",
+        "30/10/0687",
+        "29/02/9288"
+    ],
+    "unpass_negative_examples_two": [
+        "28-02-2003",
+        "30/02/2003",
+        "28.02.2003",
+        "12/123/4322",
+        "234/423/5243",
+        "2/3/5235",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "354/243/542",
+        "9/9/91341",
+        "12/132/90"
+    ],
+    "regex_three": "^(?:(?:31/(?:0[13578]|1[02]))|(?:29|30)/(?:0[13-9]|1[0-2])|(?:0[1-9]|1\\d|2[0-8])/(?:0[1-9]|1[0-2])|29/02/(?:(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26]))|(?:(?:[0-9]{2})00)))/([0-9]{4})$",
+    "consumption_three": {
+        "elapsed": 2.456644296646118,
+        "prompt_tokens": 1426,
+        "completion_tokens": 123,
+        "total_tokens": 1549
+    },
+    "unpass_positive_examples_three": [
+        "29/02/2000",
+        "29/02/3200",
+        "29/02/5676",
+        "29/02/6608",
+        "29/02/7032",
+        "29/02/1504",
+        "29/02/9288"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?:(?:31/(?:0[13578]|1[02]))|(?:29|30)/(?:0[13-9]|1[0-2])|(?:0[1-9]|1\\d|2[0-8])/(?:0[1-9]|1[0-2])|29/02/(?:(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26]))|(?:[0-9]{2}(?:[02468][048]|[13579][26]))|(?:(?:[0-9]{2})00)))/([0-9]{4})$",
+    "consumption_four": {
+        "elapsed": 4.236607551574707,
+        "prompt_tokens": 1189,
+        "completion_tokens": 359,
+        "total_tokens": 1548
+    },
+    "unpass_positive_examples_four": [
+        "29/02/2000",
+        "29/02/3200",
+        "29/02/5676",
+        "29/02/6608",
+        "29/02/7032",
+        "29/02/1504",
+        "29/02/9288"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(31/(0[13578]|1[02]))",
+        "|",
+        "(29|30)/(0[13-9]|1[0-2])",
+        "|",
+        "(0[1-9]|1\\d|2[0-8])/(0[1-9]|1[0-2])",
+        "|",
+        "29/02/(",
+        "([0-9]{2}(0[48]|[2468][048]|[13579][26]))",
+        "|",
+        "([0-9]{2}([02468][048]|[13579][26]))",
+        "|",
+        "(([0-9]{2})00)",
+        ")",
+        "/([0-9]{4})"
+    ],
+    "completion_split": {
+        "elapsed": 1.7467095851898193,
+        "prompt_tokens": 370,
+        "completion_tokens": 146,
+        "total_tokens": 516
+    },
+    "refactor_pattern": "(0[1-9]|1\\d|2[0-8])/(0[1-9]|1[0-2])|||||/([0-9]{4})(29|30)/(0[13-9]|1[0-2])([0-9]{2}(0[48]|[2468][048]|[13579][26]))([0-9]{2}([02468][048]|[13579][26]))(([0-9]{2})00)",
+    "regex_refactor": "^(?:(0[1-9]|1\\d|2[0-8])/(0[1-9]|1[0-2])|(29|30)/(0[13-9]|1[0-2])|31/(0[13578]|1[02]))/([0-9]{4})|29/02/(?:(?:(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26]))|(?:[02468][048]|[13579][26])00))$",
+    "consumption_refactor": {
+        "elapsed": 1.885124921798706,
+        "prompt_tokens": 488,
+        "completion_tokens": 121,
+        "total_tokens": 609
+    },
+    "regex_pass": "^(?:(0[1-9]|1\\d|2[0-8])/(0[1-9]|1[0-2])|(29|30)/(0[13-9]|1[0-2])|31/(0[13578]|1[02]))/([0-9]{4})|29/02/(?:(?:(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26]))|(?:[02468][048]|[13579][26])00))$"
+},{
+    "expression": "^((31(?!\\ (Feb(ruary)?|Apr(il)?|June?|(Sep(?=\\b|t)t?|Nov)(ember)?)))|((30|29)(?!\\ Feb(ruary)?))|(29(?=\\ Feb(ruary)?\\ (((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|((16|[2468][048]|[3579][26])00)))))|(0?[1-9])|1\\d|2[0-8])\\ (Jan(uary)?|Feb(ruary)?|Ma(r(ch)?|y)|Apr(il)?|Ju((ly?)|(ne?))|Aug(ust)?|Oct(ober)?|(Sep(?=\\b|t)t?|Nov|Dec)(ember)?)\\ ((1[6-9]|[2-9]\\d)\\d{2})$",
+    "raw_prompt": "This RE validates dates in the dd MMM yyyy format. Spaces separate the values.",
+    "refined_prompt": "This RE validates dates in the dd MMM yyyy format. Spaces separate the values.\nMatch examples:\n- \"31 January 2003\"\n- \"29 March 2004\"\n- \"29 Feb 2008\"\nNon-match examples:\n- \"Jan 1 2003\"\n- \"31 Sept 2003\"",
+    "matches": [
+        "31 January 2003",
+        "29 March 2004",
+        "29 Feb 2008",
+        "29 Jul 4950",
+        "30 July 4945",
+        "29 Jan 2897",
+        "20 Aug 1664",
+        "06 August 1962",
+        "20 Oct 1786",
+        "29 Aug 1673",
+        "31 January 1785",
+        "31 August 1825",
+        "13 Dec 1955"
+    ],
+    "non_matches": [
+        "Jan 1 2003",
+        "31 Sept 2003",
+        "29 February 2003",
+        "12/12/2222",
+        "15/15/1655",
+        "2/3/5235",
+        "43-5432",
+        "Jan 43 4139",
+        "Feb 432 234",
+        "March 423 295",
+        "July 942384239",
+        "Augu 4325"
+    ],
+    "id": 147,
+    "regex_one": "\\b(0[1-9]|[12][0-9]|3[01])\\s(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s\\d{4}\\b",
+    "consumption_one": {
+        "elapsed": 1.700190544128418,
+        "prompt_tokens": 948,
+        "completion_tokens": 57,
+        "total_tokens": 1005
+    },
+    "unpass_positive_examples_one": [
+        "31 January 2003",
+        "29 March 2004",
+        "30 July 4945",
+        "06 August 1962",
+        "31 January 1785",
+        "31 August 1825"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "\\b(0[1-9]|[12][0-9]|3[01])\\s(January|Jan|February|Feb|March|Mar|April|Apr|May|June|Jun|July|Jul|August|Aug|September|Sep|October|Oct|November|Nov|December|Dec)\\s\\d{4}\\b",
+    "consumption_two": {
+        "elapsed": 2.1911404132843018,
+        "prompt_tokens": 875,
+        "completion_tokens": 78,
+        "total_tokens": 953
+    },
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "29 February 2003"
+    ],
+    "regex_three": "\\b(0[1-9]|1[0-9]|2[0-8])\\s(February|Feb)\\s\\d{4}\\b\n|\\b(29)\\s(February|Feb)\\s(?:(?:(?:[02468][048]|[13579][26])00)|(?:\\d{2}(?:0[48]|[2468][048]|[13579][26])))\\b\n|\\b(0[1-9]|[12][0-9]|3[01])\\s(January|Jan|March|Mar|May|July|Jul|August|Aug|October|Oct|December|Dec)\\s\\d{4}\\b\n|\\b(0[1-9]|[12][0-9]|30)\\s(April|Apr|June|Jun|September|Sep|November|Nov)\\s\\d{4}\\b",
+    "consumption_three": {
+        "elapsed": 3.763601303100586,
+        "prompt_tokens": 818,
+        "completion_tokens": 306,
+        "total_tokens": 1124
+    },
+    "unpass_positive_examples_three": [
+        "31 January 2003",
+        "29 March 2004",
+        "29 Feb 2008",
+        "29 Jul 4950",
+        "30 July 4945",
+        "29 Jan 2897",
+        "20 Aug 1664",
+        "06 August 1962",
+        "20 Oct 1786",
+        "29 Aug 1673",
+        "31 January 1785",
+        "31 August 1825",
+        "13 Dec 1955"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\b(0[1-9]|[12][0-9]|3[01])\\s(January|Jan|March|Mar|May|Jul|July|August|Aug|October|Oct|December|Dec)\\s\\d{4}\\b\n|\\b(0[1-9]|[12][0-9]|30)\\s(April|Apr|June|Jun|September|Sep|November|Nov)\\s\\d{4}\\b\n|\\b(0[1-9]|1[0-9]|2[0-8])\\s(February|Feb)\\s\\d{4}\\b\n|\\b(29)\\s(February|Feb)\\s(?:(?:(?:[02468][048]|[13579][26])00)|(?:\\d{2}(?:0[48]|[2468][048]|[13579][26])))\\b",
+    "consumption_four": {
+        "elapsed": 5.868020534515381,
+        "prompt_tokens": 1423,
+        "completion_tokens": 368,
+        "total_tokens": 1791
+    },
+    "unpass_positive_examples_four": [
+        "31 January 2003",
+        "29 March 2004",
+        "29 Jul 4950",
+        "30 July 4945",
+        "29 Jan 2897",
+        "20 Aug 1664",
+        "06 August 1962",
+        "20 Oct 1786",
+        "29 Aug 1673",
+        "31 January 1785",
+        "31 August 1825",
+        "13 Dec 1955"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\b(0[1-9]|[12][0-9]|3[01])\\s(January|Jan|March|Mar|May|Jul|July|August|Aug|October|Oct|December|Dec)\\s\\d{4}\\b",
+        "|\\b(0[1-9]|[12][0-9]|30)\\s(April|Apr|June|Jun|September|Sep|November|Nov)\\s\\d{4}\\b",
+        "|\\b(0[1-9]|1[0-9]|2[0-8])\\s(February|Feb)\\s\\d{4}\\b",
+        "|\\b(29)\\s(February|Feb)\\s((([02468][048]|[13579][26])00)|(\\d{2}(0[48]|[2468][048]|[13579][26])))\\b"
+    ],
+    "completion_split": {
+        "elapsed": 2.287965774536133,
+        "prompt_tokens": 434,
+        "completion_tokens": 201,
+        "total_tokens": 635
+    },
+    "refactor_pattern": "\\b(0[1-9]|[12][0-9]|3[01])\\s(January|Jan|March|Mar|May|Jul|July|August|Aug|October|Oct|December|Dec)\\s\\d{4}\\b|\\b(0[1-9]|[12][0-9]|30)\\s(April|Apr|June|Jun|September|Sep|November|Nov)\\s\\d{4}\\b|\\b(0[1-9]|1[0-9]|2[0-8])\\s(February|Feb)\\s\\d{4}\\b|\\b(29)\\s(February|Feb)\\s((([02468][048]|[13579][26])00)|(\\d{2}(0[48]|[2468][048]|[13579][26])))\\b",
+    "regex_refactor": "\\b(0[1-9]|[12][0-9]|3[01])\\s(January|Jan|March|Mar|May|Jul|July|August|Aug|October|Oct|December|Dec)\\s\\d{4}\\b|\\b(0[1-9]|[12][0-9]|30)\\s(April|Apr|June|Jun|September|Sep|November|Nov)\\s\\d{4}\\b|\\b(0[1-9]|1[0-9]|2[0-8])\\s(February|Feb)\\s\\d{4}\\b|\\b(29)\\s(February|Feb)\\s((\\d{2}(0[48]|[2468][048]|[13579][26]))|(([02468][048]|[13579][26])00))\\b",
+    "consumption_refactor": {
+        "elapsed": 2.1312694549560547,
+        "prompt_tokens": 551,
+        "completion_tokens": 188,
+        "total_tokens": 739
+    },
+    "regex_pass": "\\b(0[1-9]|[12][0-9]|3[01])\\s(January|Jan|March|Mar|May|Jul|July|August|Aug|October|Oct|December|Dec)\\s\\d{4}\\b|\\b(0[1-9]|[12][0-9]|30)\\s(April|Apr|June|Jun|September|Sep|November|Nov)\\s\\d{4}\\b|\\b(0[1-9]|1[0-9]|2[0-8])\\s(February|Feb)\\s\\d{4}\\b|\\b(29)\\s(February|Feb)\\s((\\d{2}(0[48]|[2468][048]|[13579][26]))|(([02468][048]|[13579][26])00))\\b"
+},{
+    "expression": "^(((0[1-9]|[12]\\d|3[01])\\/(0[13578]|1[02])\\/((1[6-9]|[2-9]\\d)\\d{2}))|((0[1-9]|[12]\\d|30)\\/(0[13456789]|1[012])\\/((1[6-9]|[2-9]\\d)\\d{2}))|((0[1-9]|1\\d|2[0-8])\\/02\\/((1[6-9]|[2-9]\\d)\\d{2}))|(29\\/02\\/((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|((16|[2468][048]|[3579][26])00))))$",
+    "raw_prompt": "dd/MM/yyyy with leap years 100% integrated\nValid years : from 1600 to 9999\nAs usual, many tests have been made.\nI think this one should be fine.",
+    "refined_prompt": "dd/MM/yyyy with leap years integrated\r\nValid years : from 1600 to 9999\nMatch examples:\n- \"29/02/2000\"\n- \"30/04/2003\"\n- \"01/01/2003\"\nNon-match examples:\n- \"29/02/2001\"\n- \"30-04-2003\"",
+    "matches": [
+        "29/02/2000",
+        "30/04/2003",
+        "01/01/2003",
+        "02/12/4845",
+        "21/02/1861",
+        "30/03/7831",
+        "20/02/9516",
+        "06/02/1764",
+        "09/02/5152",
+        "30/12/6866",
+        "03/07/1839",
+        "03/07/1982",
+        "08/04/1748"
+    ],
+    "non_matches": [
+        "29/02/2001",
+        "30-04-2003",
+        "1/1/2003",
+        "12/123/4322",
+        "234/423/5243",
+        "233/3/5235",
+        "43-5432",
+        "/5/5/20022",
+        "432/524/2435",
+        "354/243/542",
+        "9/9/9",
+        "12/132/90"
+    ],
+    "id": 150,
+    "regex_one": "^(?:(?:31/(?:01|03|05|07|08|10|12))|(?:30/(?:01|03|04|05|06|07|08|09|10|11|12))|(?:29/02/(?:(?:1[6-9]|[2-9]\\d)\\d{2}(?:(?<=0[48]|[2468][048]|[13579][26])00|(?<!00)(?:0[48]|[2468][048]|[13579][26]))))|(?:29/(?:01|03|04|05|06|07|08|09|10|11|12))|(?:0[1-9]|1\\d|2[0-8])/(?:01|03|04|05|06|07|08|09|10|11|12))/((?:1[6-9]|[2-9]\\d)\\d{2})$",
+    "consumption_one": {
+        "elapsed": 7.007002353668213,
+        "prompt_tokens": 1070,
+        "completion_tokens": 209,
+        "total_tokens": 1279
+    },
+    "unpass_positive_examples_one": [
+        "29/02/2000",
+        "21/02/1861",
+        "20/02/9516",
+        "06/02/1764",
+        "09/02/5152"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?:(?:31/(?:01|03|05|07|08|10|12))|(?:30/(?:01|03|04|05|06|07|08|09|10|11|12))|(?:29/02/(?:(?:1[6-9]|[2-9]\\d)(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))))|(?:0[1-9]|1\\d|2[0-8])/(?:01|03|04|05|06|07|08|09|10|11|12))/((?:1[6-9]|[2-9]\\d)\\d{2})$",
+    "consumption_two": {
+        "elapsed": 2.5806052684783936,
+        "prompt_tokens": 1364,
+        "completion_tokens": 170,
+        "total_tokens": 1534
+    },
+    "unpass_positive_examples_two": [
+        "29/02/2000",
+        "30/04/2003",
+        "01/01/2003",
+        "02/12/4845",
+        "21/02/1861",
+        "30/03/7831",
+        "20/02/9516",
+        "06/02/1764",
+        "09/02/5152",
+        "30/12/6866",
+        "03/07/1839",
+        "03/07/1982",
+        "08/04/1748"
+    ],
+    "unpass_negative_examples_two": [
+        "29/02/2001",
+        "30-04-2003",
+        "1/1/2003",
+        "12/123/4322",
+        "234/423/5243",
+        "233/3/5235",
+        "43-5432",
+        "/5/5/20022",
+        "432/524/2435",
+        "354/243/542",
+        "9/9/9",
+        "12/132/90"
+    ],
+    "regex_three": "^(?:(?:31/(?:01|03|05|07|08|10|12))|(?:30/(?:01|03|04|05|06|07|08|09|10|11|12))|(?:29/02/(?:(?:1[6-9]|[2-9]\\d)(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00)))|(?:0[1-9]|1\\d|2[0-8])/(?:01|03|04|05|06|07|08|09|10|11|12))/(?:(?:1[6-9]|[2-9]\\d)\\d{2})$",
+    "consumption_three": {
+        "elapsed": 2.6870059967041016,
+        "prompt_tokens": 1430,
+        "completion_tokens": 172,
+        "total_tokens": 1602
+    },
+    "unpass_positive_examples_three": [
+        "29/02/2000",
+        "21/02/1861",
+        "20/02/9516",
+        "06/02/1764",
+        "09/02/5152"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?:(?:31/(?:01|03|05|07|08|10|12))|(?:30/(?:01|03|04|05|06|07|08|09|10|11|12))|(?:29/02/(?:(?:1[6-9]|[2-9]\\d)(?:0[48]|[2468][048]|[13579][26])|(?:[2468][048]00|[3579][26]00)))|(?:0[1-9]|1\\d|2[0-8])/(?:01|03|04|05|06|07|08|09|10|11|12))/(?:(?:1[6-9]|[2-9]\\d)\\d{2})$",
+    "consumption_four": {
+        "elapsed": 3.3571839332580566,
+        "prompt_tokens": 1188,
+        "completion_tokens": 307,
+        "total_tokens": 1495
+    },
+    "unpass_positive_examples_four": [
+        "29/02/2000",
+        "21/02/1861",
+        "20/02/9516",
+        "06/02/1764",
+        "09/02/5152"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(31/(01|03|05|07|08|10|12))",
+        "|",
+        "(30/(01|03|04|05|06|07|08|09|10|11|12))",
+        "|",
+        "(29/02/((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|([2468][048]00|[3579][26]00)))",
+        "|",
+        "(0[1-9]|1\\d|2[0-8])/(01|03|04|05|06|07|08|09|10|11|12)",
+        "/",
+        "((1[6-9]|[2-9]\\d)\\d{2})"
+    ],
+    "completion_split": {
+        "elapsed": 2.8707680702209473,
+        "prompt_tokens": 422,
+        "completion_tokens": 166,
+        "total_tokens": 588
+    },
+    "refactor_pattern": "(29/02/((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|([2468][048]00|[3579][26]00)))/|||((1[6-9]|[2-9]\\d)\\d{2})(30/(01|03|04|05|06|07|08|09|10|11|12))(0[1-9]|1\\d|2[0-8])/(01|03|04|05|06|07|08|09|10|11|12)",
+    "regex_refactor": "^(29/02/((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|([2468][048]00|[3579][26]00)))|(30/(0[13-9]|1[0-2])|(0[1-9]|1\\d|2[0-8])/(0[1-9]|1[0-2]))/((1[6-9]|[2-9]\\d)\\d{2})$",
+    "consumption_refactor": {
+        "elapsed": 1.68003249168396,
+        "prompt_tokens": 539,
+        "completion_tokens": 119,
+        "total_tokens": 658
+    },
+    "regex_pass": "^(29/02/((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|([2468][048]00|[3579][26]00)))|(30/(0[13-9]|1[0-2])|(0[1-9]|1\\d|2[0-8])/(0[1-9]|1[0-2]))/((1[6-9]|[2-9]\\d)\\d{2})$"
+},{
+    "expression": "^((31(?! (FEB|APR|JUN|SEP|NOV)))|((30|29)(?! FEB))|(29(?= FEB (((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|((16|[2468][048]|[3579][26])00)))))|(0?[1-9])|1\\d|2[0-8]) (JAN|FEB|MAR|MAY|APR|JUL|JUN|AUG|OCT|SEP|NOV|DEC) ((1[6-9]|[2-9]\\d)\\d{2})$",
+    "raw_prompt": "Validates date format by DD MMM YYYY. Validates days for each month also.\nEnsures that month is uppercase.",
+    "refined_prompt": "Validates date format by DD MMM YYYY. Validates days for each month also.\r\nEnsures that month is uppercase.\nMatch examples:\n- \"09 MAY 1981\"\n- \"28 JAN 2004\"\n- \"8 JUL 2006\"\nNon-match examples:\n- \"29 FEB 2003\"\n- \"28 Oct 2000\"",
+    "matches": [
+        "09 MAY 1981",
+        "28 JAN 2004",
+        "8 JUL 2006",
+        "29 JUN 1645",
+        "31 JUL 1621",
+        "30 MAR 3705",
+        "31 MAR 1720",
+        "30 DEC 1720",
+        "10 APR 1811",
+        "9 JUN 1664",
+        "29 JUL 1783",
+        "26 OCT 9125",
+        "12 JUN 1739"
+    ],
+    "non_matches": [
+        "29 FEB 2003",
+        "28 Oct 2000",
+        "9 APR 03",
+        "(12) 324 653210",
+        "234/423/5243",
+        "Jan 1234",
+        "JISFD 3123",
+        "Feb 292929",
+        "July 92043",
+        "August 12003",
+        "September 13.",
+        "afds8923idfs"
+    ],
+    "id": 185,
+    "regex_one": "\\b(?:(?:(?:31 (?:JAN|MAR|MAY|JUL|AUG|OCT|DEC))|(?:30 (?:APR|JUN|SEP|NOV))|(?:29 (?:FEB (?:(?:(?:1[6-9]|[2-9]\\d)\\d{2})|(?:1[6-9]|[2-9]\\d)0[48]|(?:1[6-9]|[2-9]\\d)[2468][048]|(?:1[6-9]|[2-9]\\d)[13579][26])))|(?:2[0-8] FEB)|(?:0?[1-9]|1\\d|2[0-9]) (?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)) (?:1[6-9]\\d{2}|[2-9]\\d{3}))\\b",
+    "consumption_one": {
+        "elapsed": 3.976449966430664,
+        "prompt_tokens": 883,
+        "completion_tokens": 211,
+        "total_tokens": 1094
+    },
+    "unpass_positive_examples_one": [
+        "30 MAR 3705",
+        "30 DEC 1720"
+    ],
+    "unpass_negative_examples_one": [
+        "29 FEB 2003"
+    ],
+    "regex_two": "\\b(?:(?:(?:31 (?:JAN|MAR|MAY|JUL|AUG|OCT|DEC))|(?:30 (?:APR|JUN|SEP|NOV|MAR|DEC))|(?:29 FEB (?:1[6-9]|[2-9]\\d)?(?:(?:0[48]|[2468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00)))|(?:2[0-8] FEB)|(?:0?[1-9]|1\\d|2[0-9]) (?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)) (?:1[6-9]\\d{2}|[2-9]\\d{3}))\\b",
+    "consumption_two": {
+        "elapsed": 10.91302752494812,
+        "prompt_tokens": 1227,
+        "completion_tokens": 444,
+        "total_tokens": 1671
+    },
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "29 FEB 2003"
+    ],
+    "regex_three": "\\b(?:(?:(?:31 (?:JAN|MAR|MAY|JUL|AUG|OCT|DEC))|(?:30 (?:APR|JUN|SEP|NOV))|(?:29 FEB (?:1[6-9]|[2-9]\\d)?(?:[02468][048]|[13579][26])|(?:(?:16|[2468][048]|[3579][26])00))|(?:2[0-8] FEB)|(?:0?[1-9]|1\\d|2[0-9]) (?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)) (?:1[6-9]\\d{2}|[2-9]\\d{3}))\\b",
+    "consumption_three": {
+        "elapsed": 2.592557191848755,
+        "prompt_tokens": 1121,
+        "completion_tokens": 177,
+        "total_tokens": 1298
+    },
+    "unpass_positive_examples_three": [
+        "30 MAR 3705",
+        "30 DEC 1720"
+    ],
+    "unpass_negative_examples_three": [
+        "29 FEB 2003"
+    ],
+    "regex_four": "\\b(?:(?:(?:31 (?:JAN|MAR|MAY|JUL|AUG|OCT|DEC))|(?:30 (?:APR|JUN|SEP|NOV|MAR|DEC))|(?:29 FEB (?:(?:(?:1[6-9]|[2-9]\\d)?(?:0[48]|[2468][048]|[13579][26]))|(?:(?:16|[2468][048]|[3579][26])00)))|(?:2[0-8] FEB)|(?:0?[1-9]|1\\d|2[0-9]) (?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)) (?:1[6-9]\\d{2}|[2-9]\\d{3}))\\b",
+    "consumption_four": {
+        "elapsed": 2.8405020236968994,
+        "prompt_tokens": 1202,
+        "completion_tokens": 188,
+        "total_tokens": 1390
+    },
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "29 FEB 2003"
+    ],
+    "splitRegex": [
+        "\\b",
+        "(",
+        "(",
+        "(31 (JAN|MAR|MAY|JUL|AUG|OCT|DEC))",
+        "|",
+        "(30 (APR|JUN|SEP|NOV|MAR|DEC))",
+        "|",
+        "(29 FEB (((1[6-9]|[2-9]\\d)?(0[48]|[2468][048]|[13579][26]))|((16|[2468][048]|[3579][26])00)))",
+        "|",
+        "(2[0-8] FEB)",
+        "|",
+        "(0?[1-9]|1\\d|2[0-9]) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)",
+        ")",
+        " (1[6-9]\\d{2}|[2-9]\\d{3})",
+        ")",
+        "\\b"
+    ],
+    "completion_split": {
+        "elapsed": 1.967888355255127,
+        "prompt_tokens": 422,
+        "completion_tokens": 193,
+        "total_tokens": 615
+    },
+    "refactor_pattern": "(0?[1-9]|1\\d|2[0-9]) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\\b\\b|||| (1[6-9]\\d{2}|[2-9]\\d{3})(31 (JAN|MAR|MAY|JUL|AUG|OCT|DEC))(30 (APR|JUN|SEP|NOV|MAR|DEC))",
+    "regex_refactor": "(0?[1-9]|1\\d|2[0-8]) (JAN|FEB) (1[6-9]\\d{2}|[2-9]\\d{3})|29 FEB ((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|([2468][048]00|[13579][26]00))|(0?[1-9]|1\\d|2[0-9]|30) (APR|JUN|SEP|NOV) (1[6-9]\\d{2}|[2-9]\\d{3})|(0?[1-9]|1\\d|2[0-9]|30|31) (JAN|MAR|MAY|JUL|AUG|OCT|DEC) (1[6-9]\\d{2}|[2-9]\\d{3})",
+    "consumption_refactor": {
+        "elapsed": 3.596295118331909,
+        "prompt_tokens": 472,
+        "completion_tokens": 201,
+        "total_tokens": 673
+    },
+    "regex_pass": "(0?[1-9]|1\\d|2[0-8]) (JAN|FEB) (1[6-9]\\d{2}|[2-9]\\d{3})|29 FEB ((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|([2468][048]00|[13579][26]00))|(0?[1-9]|1\\d|2[0-9]|30) (APR|JUN|SEP|NOV) (1[6-9]\\d{2}|[2-9]\\d{3})|(0?[1-9]|1\\d|2[0-9]|30|31) (JAN|MAR|MAY|JUL|AUG|OCT|DEC) (1[6-9]\\d{2}|[2-9]\\d{3})"
+},{
+    "expression": "((([0][1-9]|[12][\\d])|[3][01])[-/]([0][13578]|[1][02])[-/][1-9]\\d\\d\\d)|((([0][1-9]|[12][\\d])|[3][0])[-/]([0][13456789]|[1][012])[-/][1-9]\\d\\d\\d)|(([0][1-9]|[12][\\d])[-/][0][2][-/][1-9]\\d([02468][048]|[13579][26]))|(([0][1-9]|[12][0-8])[-/][0][2][-/][1-9]\\d\\d\\d)",
+    "raw_prompt": "Date validation in the dd/mm/yyyy format for years 1000+ (i.e 999 or 0999 not matching) and taking february leap years into account.",
+    "refined_prompt": "Date validation in the dd/mm/yyyy format for years 1000+ (i.e 999 or 0999 not matching) and taking february leap years into account.\nMatch examples:\n- \"12/12/2003\"\n- \"29-02-2004\"\n- \"31-03-1980\"\nNon-match examples:\n- \"29/02/2003\"\n- \"31-04-2002\"",
+    "matches": [
+        "12/12/2003",
+        "29-02-2004",
+        "31-03-1980",
+        "03/02-9939",
+        "30/11/4290",
+        "16/02/2270",
+        "19-12/2585",
+        "02/08-8347",
+        "26-02/6604",
+        "15/02/6288",
+        "06-02/2800",
+        "29-07-3911",
+        "17/02/1620"
+    ],
+    "non_matches": [
+        "29/02/2003",
+        "31-04-2002",
+        "10-10-0999",
+        "(12) 324 653210",
+        "234/423/5243",
+        "2/331/5235",
+        "43-5432",
+        "254627g.256",
+        "245/524/12",
+        "354/243/542",
+        "34.31",
+        "32542 //"
+    ],
+    "id": 190,
+    "regex_one": "\\b(?:(?:31([/-])(0[13578]|1[02])\\1|(?:29|30)([/-])(0[1,3-9]|1[0-2])\\2)(?:1[0-9]{3}|[2-9][0-9]{3})|29([/-])02\\3(?:1[6-9]|[2-9][0-9])(?:0[48]|[2468][048]|[13579][26])|(?:0[1-9]|1\\d|2[0-8])([/-])(?:0[1-9]|1[0-2])\\4(?:1[0-9]{3}|[2-9][0-9]{3}))\\b",
+    "consumption_one": {
+        "elapsed": 7.512558460235596,
+        "prompt_tokens": 987,
+        "completion_tokens": 519,
+        "total_tokens": 1506
+    },
+    "unpass_positive_examples_one": [
+        "12/12/2003",
+        "29-02-2004",
+        "03/02-9939",
+        "30/11/4290",
+        "16/02/2270",
+        "19-12/2585",
+        "02/08-8347",
+        "26-02/6604",
+        "15/02/6288",
+        "06-02/2800",
+        "29-07-3911",
+        "17/02/1620"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "\\b(?:(?:31([/-])(0[13578]|1[02])\\1|(?:29|30)([/-])(0[1,3-9]|1[0-2])\\2)(?:1[0-9]{3}|[2-9][0-9]{3})|29([/-])02\\3(?:(?:1[6-9]|[2-9]\\d)\\d{2}|(?:[13579][26]|[2468][048]|0[48])00)|(?:0[1-9]|1\\d|2[0-8])([/-])(?:0[1-9]|1[0-2])\\4(?:1[0-9]{3}|[2-9][0-9]{3}))\\b",
+    "consumption_two": {
+        "elapsed": 7.753327369689941,
+        "prompt_tokens": 1246,
+        "completion_tokens": 401,
+        "total_tokens": 1647
+    },
+    "unpass_positive_examples_two": [
+        "12/12/2003",
+        "29-02-2004",
+        "03/02-9939",
+        "30/11/4290",
+        "16/02/2270",
+        "19-12/2585",
+        "02/08-8347",
+        "26-02/6604",
+        "15/02/6288",
+        "06-02/2800",
+        "29-07-3911",
+        "17/02/1620"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\b(?:(?:31([/-])(0[13578]|1[02])\\1|(?:29|30)([/-])(0[1,3-9]|1[0-2])\\2)([/-])(?:1[0-9]{3}|[2-9][0-9]{3})|29([/-])02\\3(?:(?:(?:1[6-9]|[2-9]\\d)\\d{2})|(?:[13579][26]|[2468][048]|0[48])00)|(?:0[1-9]|1\\d|2[0-8])([/-])(?:0[1-9]|1[0-2])\\4([/-])(?:1[0-9]{3}|[2-9][0-9]{3}))\\b",
+    "consumption_three": {
+        "elapsed": 4.118614673614502,
+        "prompt_tokens": 1527,
+        "completion_tokens": 279,
+        "total_tokens": 1806
+    },
+    "unpass_positive_examples_three": [
+        "12/12/2003",
+        "29-02-2004",
+        "31-03-1980",
+        "03/02-9939",
+        "30/11/4290",
+        "16/02/2270",
+        "19-12/2585",
+        "02/08-8347",
+        "26-02/6604",
+        "15/02/6288",
+        "06-02/2800",
+        "29-07-3911",
+        "17/02/1620"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\b(?:(?:31([/-])(0[13578]|1[02])\\1|(?:29|30)([/-])(0[13-9]|1[0-2])\\2|(?:0[1-9]|1\\d|2[0-8])([/-])(?:0[1-9]|1[0-2])\\3)([/-])(?:1[0-9]{3}|[2-9][0-9]{3})|29([/-])02\\4(?:(?:(?:1[6-9]|[2-9]\\d)\\d{2})|(?:[13579][26]|[2468][048]|0[48])00))\\b",
+    "consumption_four": {
+        "elapsed": 2.2142724990844727,
+        "prompt_tokens": 1287,
+        "completion_tokens": 158,
+        "total_tokens": 1445
+    },
+    "unpass_positive_examples_four": [
+        "12/12/2003",
+        "29-02-2004",
+        "31-03-1980",
+        "03/02-9939",
+        "30/11/4290",
+        "16/02/2270",
+        "19-12/2585",
+        "02/08-8347",
+        "26-02/6604",
+        "15/02/6288",
+        "06-02/2800",
+        "29-07-3911",
+        "17/02/1620"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\b",
+        "(",
+        "(31([/-])(0[13578]|1[02])\\1",
+        "|",
+        "(29|30)([/-])(0[13-9]|1[0-2])\\2",
+        "|",
+        "(0[1-9]|1\\d|2[0-8])([/-])(0[1-9]|1[0-2])\\3)",
+        "([/-])(1[0-9]{3}|[2-9][0-9]{3})",
+        "|",
+        "29([/-])02\\4",
+        "(",
+        "((1[6-9]|[2-9]\\d)\\d{2})",
+        "|",
+        "([13579][26]|[2468][048]|0[48])00)",
+        ")",
+        "\\b"
+    ],
+    "completion_split": {
+        "elapsed": 2.1135265827178955,
+        "prompt_tokens": 409,
+        "completion_tokens": 169,
+        "total_tokens": 578
+    },
+    "refactor_pattern": "\\b\\b||(?P<gap_0>.*)([/-])(1[0-9]{3}|[2-9][0-9]{3})||((1[6-9]|[2-9]\\d)\\d{2})(29|30)([/-])(0[13-9]|1[0-2])\\2",
+    "regex_refactor": "\\b(0[1-9]|[12][0-9]|3[01])[/-](0[13578]|1[02])[/-](1[0-9]{3}|[2-9][0-9]{3})\\b|\\b(0[1-9]|[12][0-9]|30)[/-](0[469]|11)[/-](1[0-9]{3}|[2-9][0-9]{3})\\b|\\b(0[1-9]|1[0-9]|2[0-8])[/-]02[/-](1[0-9]{3}|[2-9][0-9]{3})\\b|\\b29[/-]02[/-]((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|([2468][048]00|[3579][26]00))\\b",
+    "consumption_refactor": {
+        "elapsed": 2.5696170330047607,
+        "prompt_tokens": 472,
+        "completion_tokens": 213,
+        "total_tokens": 685
+    },
+    "regex_pass": "\\b(0[1-9]|[12][0-9]|3[01])[/-](0[13578]|1[02])[/-](1[0-9]{3}|[2-9][0-9]{3})\\b|\\b(0[1-9]|[12][0-9]|30)[/-](0[469]|11)[/-](1[0-9]{3}|[2-9][0-9]{3})\\b|\\b(0[1-9]|1[0-9]|2[0-8])[/-]02[/-](1[0-9]{3}|[2-9][0-9]{3})\\b|\\b29[/-]02[/-]((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|([2468][048]00|[3579][26]00))\\b"
+},{
+    "expression": "^(0{0,1}[1-9]|[12][0-9]|3[01])[- /.](0{0,1}[1-9]|1[012])[- /.](\\d{2}|\\d{4})$",
+    "raw_prompt": "Validates dates formatted like &quot;dd.mm.yyyy&quot; or &quot;dd.mm.yy&quot;. Also the separators &quot;/&quot; and &quot;-&quot; are validated &quot;ok&quot;. This expression does not check leap years!\nI did this expression cause I could hardly find any date regex that supports those &quot;dot-formats&quot;.",
+    "refined_prompt": "Validates dates formatted like &quot;dd.mm.yyyy&quot; or &quot;dd.mm.yy&quot;. Also the separators &quot;/&quot; and &quot;-&quot; are validated &quot;ok&quot;. This expression does not check leap years!\nMatch examples:\n- \"1.1.2004\"\n- \"03.07.04\"\n- \"1-03-03\"\nNon-match examples:\n- \"0.13.2004\"\n- \"1.1.200\"",
+    "matches": [
+        "1.1.2004",
+        "03.07.04",
+        "1-03-03",
+        "29 12/5199",
+        "21.08.29",
+        "31/7/22",
+        "30.11-93",
+        "30.02.99",
+        "30.12.83",
+        "30.11/37",
+        "21.10-50",
+        "6-11/02",
+        "30.5.4056"
+    ],
+    "non_matches": [
+        "0.13.2004",
+        "1.1.200",
+        "32.0.03",
+        "12/123/4322",
+        "2346-2345-2435",
+        "43.v234",
+        "/5/5/5",
+        "/5/5/20022",
+        "000-000",
+        "1-1-2",
+        "(0xx12) 62509",
+        "12/132/90"
+    ],
+    "id": 205,
+    "regex_one": "\\b(0?[1-9]|[12][0-9]|3[01])[./-](0?[1-9]|1[0-2])[./-](\\d{4}|\\d{2})\\b",
+    "consumption_one": {
+        "elapsed": 1.8380589485168457,
+        "prompt_tokens": 992,
+        "completion_tokens": 53,
+        "total_tokens": 1045
+    },
+    "unpass_positive_examples_one": [
+        "29 12/5199"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "\\b(0?[1-9]|[12][0-9]|3[01])\\s*[./-]\\s*(0?[1-9]|1[0-2])\\s*[./-]\\s*(\\d{4}|\\d{2})\\b",
+    "consumption_two": {
+        "elapsed": 4.059402227401733,
+        "prompt_tokens": 992,
+        "completion_tokens": 180,
+        "total_tokens": 1172
+    },
+    "unpass_positive_examples_two": [
+        "29 12/5199"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\b(0?[1-9]|[12][0-9]|3[01])\\s*[./-]\\s*(0?[1-9]|1[0-2])\\s*[./-]\\s*(\\d{4}|\\d{2})\\b",
+    "consumption_three": {
+        "elapsed": 2.903769016265869,
+        "prompt_tokens": 1060,
+        "completion_tokens": 196,
+        "total_tokens": 1256
+    },
+    "unpass_positive_examples_three": [
+        "29 12/5199"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(0?[1-9]|[12][0-9]|3[01])\\s*[./-]\\s*(0?[1-9]|1[0-2])\\s*[./-]\\s*(\\d{4}|\\d{2})",
+    "consumption_four": {
+        "elapsed": 2.6611266136169434,
+        "prompt_tokens": 1162,
+        "completion_tokens": 157,
+        "total_tokens": 1319
+    },
+    "unpass_positive_examples_four": [
+        "29 12/5199"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(0?[1-9]|[12][0-9]|3[01])",
+        "\\s*[./-]\\s*",
+        "(0?[1-9]|1[0-2])",
+        "\\s*[./-]\\s*",
+        "(\\d{4}|\\d{2})"
+    ],
+    "completion_split": {
+        "elapsed": 1.3331716060638428,
+        "prompt_tokens": 365,
+        "completion_tokens": 64,
+        "total_tokens": 429
+    },
+    "refactor_pattern": "(?P<gap_0>.*)\\s*[./-]\\s*\\s*[./-]\\s*(0?[1-9]|[12][0-9]|3[01])(0?[1-9]|1[0-2])(?P<gap_1>.*)(?P<gap_2>.*)(\\d{4}|\\d{2})",
+    "regex_refactor": "(0?[1-9]|[12][0-9]|3[01])[./\\-\\s](0?[1-9]|1[0-2])[./\\-\\s](\\d{4}|\\d{2})",
+    "consumption_refactor": {
+        "elapsed": 1.3043112754821777,
+        "prompt_tokens": 512,
+        "completion_tokens": 53,
+        "total_tokens": 565
+    },
+    "regex_pass": "(0?[1-9]|[12][0-9]|3[01])[./\\-\\s](0?[1-9]|1[0-2])[./\\-\\s](\\d{4}|\\d{2})"
+},{
+    "expression": "^\\.{1}",
+    "raw_prompt": "simply checks to see if the first charactor is a . (dot)",
+    "refined_prompt": "simply checks to see if the first charactor is a . (dot)\nMatch examples:\n- \".net\"\n- \".blah\"\n- \".anything\"\nNon-match examples:\n- \"net\"\n- \"net.stuff\"",
+    "matches": [
+        ".net",
+        ".blah",
+        ".anything",
+        ".gvy",
+        ".vyuhbj",
+        ".g7yu",
+        ".8g7uihbj",
+        ".cytgv",
+        ".yfgu",
+        ".yftugh",
+        ".tyyf7gy8",
+        ".yg",
+        ".ctfytgv"
+    ],
+    "non_matches": [
+        "net",
+        "net.stuff",
+        "netstuff.",
+        "12/123/4322",
+        "2346-2345-2435",
+        "43.v234",
+        "/5/5/5",
+        "98iojk",
+        "432/524/2435",
+        "adfa2",
+        "dfg",
+        "0j0jweBBBB"
+    ],
+    "id": 241,
+    "regex_one": "^\\.",
+    "consumption_one": {
+        "elapsed": 1.2747166156768799,
+        "prompt_tokens": 764,
+        "completion_tokens": 5,
+        "total_tokens": 769
+    },
+    "unpass_positive_examples_one": [
+        ".net",
+        ".blah",
+        ".anything",
+        ".gvy",
+        ".vyuhbj",
+        ".g7yu",
+        ".8g7uihbj",
+        ".cytgv",
+        ".yfgu",
+        ".yftugh",
+        ".tyyf7gy8",
+        ".yg",
+        ".ctfytgv"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^\\.",
+    "consumption_two": {
+        "elapsed": 13.69569444656372,
+        "prompt_tokens": 766,
+        "completion_tokens": 78,
+        "total_tokens": 844
+    },
+    "unpass_positive_examples_two": [
+        ".net",
+        ".blah",
+        ".anything",
+        ".gvy",
+        ".vyuhbj",
+        ".g7yu",
+        ".8g7uihbj",
+        ".cytgv",
+        ".yfgu",
+        ".yftugh",
+        ".tyyf7gy8",
+        ".yg",
+        ".ctfytgv"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^\\.",
+    "consumption_three": {
+        "elapsed": 3.518134117126465,
+        "prompt_tokens": 884,
+        "completion_tokens": 122,
+        "total_tokens": 1006
+    },
+    "unpass_positive_examples_three": [
+        ".net",
+        ".blah",
+        ".anything",
+        ".gvy",
+        ".vyuhbj",
+        ".g7yu",
+        ".8g7uihbj",
+        ".cytgv",
+        ".yfgu",
+        ".yftugh",
+        ".tyyf7gy8",
+        ".yg",
+        ".ctfytgv"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^\\.(?!\\s)",
+    "consumption_four": {
+        "elapsed": 3.3314907550811768,
+        "prompt_tokens": 821,
+        "completion_tokens": 164,
+        "total_tokens": 985
+    },
+    "unpass_positive_examples_four": [
+        ".net",
+        ".blah",
+        ".anything",
+        ".gvy",
+        ".vyuhbj",
+        ".g7yu",
+        ".8g7uihbj",
+        ".cytgv",
+        ".yfgu",
+        ".yftugh",
+        ".tyyf7gy8",
+        ".yg",
+        ".ctfytgv"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\.",
+        "(?!\\s)"
+    ],
+    "completion_split": {
+        "elapsed": 1.1243493556976318,
+        "prompt_tokens": 251,
+        "completion_tokens": 9,
+        "total_tokens": 260
+    },
+    "refactor_pattern": "\\.(?!\\s)(?P<gap_0>.*)",
+    "regex_refactor": "^\\.[^\\s]*$",
+    "consumption_refactor": {
+        "elapsed": 1.2782673835754395,
+        "prompt_tokens": 335,
+        "completion_tokens": 9,
+        "total_tokens": 344
+    },
+    "regex_pass": "^\\.[^\\s]*$"
+},{
+    "expression": "^(((0?[1-9]|[12]\\d|3[01])\\.(0[13578]|[13578]|1[02])\\.((1[6-9]|[2-9]\\d)\\d{2}))|((0?[1-9]|[12]\\d|30)\\.(0[13456789]|[13456789]|1[012])\\.((1[6-9]|[2-9]\\d)\\d{2}))|((0?[1-9]|1\\d|2[0-8])\\.0?2\\.((1[6-9]|[2-9]\\d)\\d{2}))|(29\\.0?2\\.((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|((16|[2468][048]|[3579][26])00))))$",
+    "raw_prompt": "I did not found a Regex for german date, so I created my own. This RE validate dates in the dd.MM.yyyy format with leap years 100% integrated valid years from 1600 to 9999. As usual, many tests have been made. I think this one should be fine.",
+    "refined_prompt": "This RE validate dates in the dd.MM.yyyy format with leap years 100% integrated valid years from 1600 to 9999.\nMatch examples:\n- \"1.1.2004\"\n- \"01.01.2004\"\n- \"29.2.2004\"\nNon-match examples:\n- \"1/1/2004\"\n- \"1-1-2004\"",
+    "matches": [
+        "1.1.2004",
+        "01.01.2004",
+        "29.2.2004",
+        "29.2.1600",
+        "30.12.6216",
+        "20.06.1676",
+        "14.03.6471",
+        "16.02.1943",
+        "20.06.2797",
+        "01.3.1884",
+        "2.08.1886",
+        "29.02.3984",
+        "30.12.3337"
+    ],
+    "non_matches": [
+        "1/1/2004",
+        "1-1-2004",
+        "2534/52435234/2453",
+        "12/123/4322",
+        "2346-2345-2435",
+        "$23.454",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "1-1-2",
+        "(0xx12) 62509",
+        "12/132/90"
+    ],
+    "id": 253,
+    "regex_one": "^(?:(?:31\\.(?:0?[13578]|1[02])\\.)|(?:(?:29|30)\\.(?:0?[1,3-9]|1[0-2])\\.)|(?:29\\.0?2\\.(?:(?:1[6-9]|[2-9]\\d)(?:0[48]|[2468][048]|[13579][26])|(?:[2468][048]00|[3579][26]00)))|(?:0?[1-9]|1\\d|2[0-8])\\.(?:0?[1-9]|1[0-2])\\.)|(?:29\\.0?2\\.(?:(?:1[6-9]|[2-9]\\d)\\d{2})))\\d{4}$",
+    "consumption_one": {
+        "elapsed": 5.003144979476929,
+        "prompt_tokens": 1039,
+        "completion_tokens": 178,
+        "total_tokens": 1217
+    },
+    "unpass_positive_examples_one": [
+        "1.1.2004",
+        "01.01.2004",
+        "29.2.2004",
+        "29.2.1600",
+        "30.12.6216",
+        "20.06.1676",
+        "14.03.6471",
+        "16.02.1943",
+        "20.06.2797",
+        "01.3.1884",
+        "2.08.1886",
+        "29.02.3984",
+        "30.12.3337"
+    ],
+    "unpass_negative_examples_one": [
+        "1/1/2004",
+        "1-1-2004",
+        "2534/52435234/2453",
+        "12/123/4322",
+        "2346-2345-2435",
+        "$23.454",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "1-1-2",
+        "(0xx12) 62509",
+        "12/132/90"
+    ],
+    "regex_two": "^(?:(?:31\\.(?:0?[13578]|1[02])\\.)|(?:(?:29|30)\\.(?:0?[1,3-9]|1[0-2])\\.)|(?:29\\.0?2\\.(?:(?:1[6-9]|[2-9]\\d)(?:0[48]|[2468][048]|[13579][26])|(?:[2468][048]00|[3579][26]00)))|(?:0?[1-9]|1\\d|2[0-8])\\.(?:0?[1-9]|1[0-2])\\.)\\d{4})$",
+    "consumption_two": {
+        "elapsed": 5.616186618804932,
+        "prompt_tokens": 1454,
+        "completion_tokens": 402,
+        "total_tokens": 1856
+    },
+    "unpass_positive_examples_two": [
+        "1.1.2004",
+        "01.01.2004",
+        "29.2.2004",
+        "29.2.1600",
+        "30.12.6216",
+        "20.06.1676",
+        "14.03.6471",
+        "16.02.1943",
+        "20.06.2797",
+        "01.3.1884",
+        "2.08.1886",
+        "29.02.3984",
+        "30.12.3337"
+    ],
+    "unpass_negative_examples_two": [
+        "1/1/2004",
+        "1-1-2004",
+        "2534/52435234/2453",
+        "12/123/4322",
+        "2346-2345-2435",
+        "$23.454",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "1-1-2",
+        "(0xx12) 62509",
+        "12/132/90"
+    ],
+    "regex_three": "^(?:(?:31\\.(?:0?[13578]|1[02])\\.)|(?:30\\.(?:0?[13-9]|1[0-2])\\.)|(?:29\\.0?2\\.(?:(?:1[6-9]|[2-9]\\d)(?:0[48]|[2468][048]|[13579][26])|(?:(?:1600|[2468][048]00|[3579][26]00)))))|(?:0?[1-9]|1\\d|2[0-8])\\.(?:0?[1-9]|1[0-2])\\.)\\d{4}$",
+    "consumption_three": {
+        "elapsed": 2.6209702491760254,
+        "prompt_tokens": 1630,
+        "completion_tokens": 149,
+        "total_tokens": 1779
+    },
+    "unpass_positive_examples_three": [
+        "1.1.2004",
+        "01.01.2004",
+        "29.2.2004",
+        "29.2.1600",
+        "30.12.6216",
+        "20.06.1676",
+        "14.03.6471",
+        "16.02.1943",
+        "20.06.2797",
+        "01.3.1884",
+        "2.08.1886",
+        "29.02.3984",
+        "30.12.3337"
+    ],
+    "unpass_negative_examples_three": [
+        "1/1/2004",
+        "1-1-2004",
+        "2534/52435234/2453",
+        "12/123/4322",
+        "2346-2345-2435",
+        "$23.454",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "1-1-2",
+        "(0xx12) 62509",
+        "12/132/90"
+    ],
+    "regex_four": "^(?:(?:31\\.(?:0?[13578]|1[02])\\.)|(?:30\\.(?:0?[13-9]|1[0-2])\\.)|(?:29\\.0?2\\.(?:(?:1[6-9]|[2-9]\\d)(?:0[48]|[2468][048]|[13579][26])|(?:16(?:00)|[2468][048]00|[3579][26]00))))|(?:0?[1-9]|1\\d|2[0-8])\\.(?:0?[1-9]|1[0-2])\\.)\\d{4}$",
+    "consumption_four": {
+        "elapsed": 1.8766229152679443,
+        "prompt_tokens": 1450,
+        "completion_tokens": 147,
+        "total_tokens": 1597
+    },
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(31\\.(0?[13578]|1[02])\\.)",
+        "|",
+        "(30\\.(0?[13-9]|1[0-2])\\.)",
+        "|",
+        "(29\\.0?2\\.((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|(16(00)|[2468][048]00|[3579][26]00)))",
+        "|",
+        "(0?[1-9]|1\\d|2[0-8])\\.(0?[1-9]|1[0-2])\\.)",
+        "\\d{4}"
+    ],
+    "completion_split": {
+        "elapsed": 1.829514741897583,
+        "prompt_tokens": 420,
+        "completion_tokens": 141,
+        "total_tokens": 561
+    },
+    "refactor_pattern": "|||(?P<gap_0>.*)\\d{4}(30\\.(0?[13-9]|1[0-2])\\.)(29\\.0?2\\.((1[6-9]|[2-9]\\d)(0[48]|[2468][048]|[13579][26])|(16(00)|[2468][048]00|[3579][26]00)))",
+    "regex_refactor": "^(0?[1-9]|[12]\\d|3[01])\\.(0?[1-9]|1[0-2])\\.(1[6-9]\\d{2}|[2-9]\\d{3})$",
+    "consumption_refactor": {
+        "elapsed": 1.4834957122802734,
+        "prompt_tokens": 522,
+        "completion_tokens": 55,
+        "total_tokens": 577
+    },
+    "regex_pass": "^(0?[1-9]|[12]\\d|3[01])\\.(0?[1-9]|1[0-2])\\.(1[6-9]\\d{2}|[2-9]\\d{3})$"
+},{
+    "expression": "^(([+]31|0031)\\s\\(0\\)([0-9]{9})|([+]31|0031)\\s0([0-9]{9})|0([0-9]{9}))$",
+    "raw_prompt": "Expression to check Dutch phone numbers. Number must start with zero and number of digits should be 10. Different area and country codes are allowed.",
+    "refined_prompt": "Expression to check Dutch phone numbers. Number must start with zero and number of digits should be 10. Different area and country codes are allowed.\nMatch examples:\n- \"+31 0205315386\"\n- \"0031 (0)205315386\"\n- \"0205315386\"\nNon-match examples:\n- \"020531538\"\n- \"1205315386\"",
+    "matches": [
+        "+31 0205315386",
+        "0031 (0)205315386",
+        "0205315386",
+        "0742040766",
+        "0930386633",
+        "+31 (0)509476475",
+        "0402503841",
+        "+31 0820214360",
+        "0728972798",
+        "0763565474",
+        "+31 0592427952",
+        "0970012708",
+        "0031 0201473409"
+    ],
+    "non_matches": [
+        "020531538",
+        "1205315386",
+        "020531538677",
+        "(12) 324 653210",
+        "234/423/5243",
+        "$23.454",
+        "AAAAAAA",
+        "254627g.256",
+        "245/524/12",
+        "354/243/542",
+        "(0xx12) 62509@",
+        "$12/132/90"
+    ],
+    "id": 343,
+    "regex_one": "^(?:\\+31\\s*(?:\\(\\s*0\\s*\\))?|0031\\s*(?:\\(\\s*0\\s*\\))?)?\\s*0\\d{9}$",
+    "consumption_one": {
+        "elapsed": 4.571092128753662,
+        "prompt_tokens": 1020,
+        "completion_tokens": 459,
+        "total_tokens": 1479
+    },
+    "unpass_positive_examples_one": [
+        "0031 (0)205315386",
+        "+31 (0)509476475"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?:\\+31[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*\\(?0\\)?|0031[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*\\(?0\\)?)?\\s*0?\\d{9}$",
+    "consumption_two": {
+        "elapsed": 7.075188159942627,
+        "prompt_tokens": 1152,
+        "completion_tokens": 388,
+        "total_tokens": 1540
+    },
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "020531538"
+    ],
+    "regex_three": "^(?:\\+31[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*\\(?0\\)?|0031[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*\\(?0\\)?)?\\s*0\\d{9}$",
+    "consumption_three": {
+        "elapsed": 2.2436463832855225,
+        "prompt_tokens": 1099,
+        "completion_tokens": 186,
+        "total_tokens": 1285
+    },
+    "unpass_positive_examples_three": [
+        "+31 0205315386",
+        "0031 (0)205315386",
+        "+31 (0)509476475",
+        "+31 0820214360",
+        "+31 0592427952",
+        "0031 0201473409"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?:\\+31[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*\\(?0\\)?|0031[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*\\(?0\\)?)?[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*0\\d{9}$",
+    "consumption_four": {
+        "elapsed": 1.682058334350586,
+        "prompt_tokens": 1104,
+        "completion_tokens": 99,
+        "total_tokens": 1203
+    },
+    "unpass_positive_examples_four": [
+        "+31 0205315386",
+        "0031 (0)205315386",
+        "+31 (0)509476475",
+        "+31 0820214360",
+        "+31 0592427952",
+        "0031 0201473409"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(\\+31[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*\\(?0\\)?|0031[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*\\(?0\\)?)?",
+        "[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*",
+        "0",
+        "\\d{9}"
+    ],
+    "completion_split": {
+        "elapsed": 1.7794172763824463,
+        "prompt_tokens": 351,
+        "completion_tokens": 119,
+        "total_tokens": 470
+    },
+    "refactor_pattern": "(?P<gap_0>.*)\\d{9}0[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*(\\+31[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*\\(?0\\)?|0031[\\s\\u00A0\\u2000-\\u200A\\u202F\\u205F\\u3000]*\\(?0\\)?)?(?P<gap_1>.*)",
+    "regex_refactor": "^(?:\\+31\\s*\\(?0\\)?|0031\\s*\\(?0\\)?|0)\\d{9}$",
+    "consumption_refactor": {
+        "elapsed": 1.2627818584442139,
+        "prompt_tokens": 492,
+        "completion_tokens": 31,
+        "total_tokens": 523
+    },
+    "regex_pass": "^(?:\\+31\\s*\\(?0\\)?|0031\\s*\\(?0\\)?|0)\\d{9}$"
+},{
+    "expression": "^(((((0[1-9])|(1\\d)|(2[0-8]))\\/((0[1-9])|(1[0-2])))|((31\\/((0[13578])|(1[02])))|((29|30)\\/((0[1,3-9])|(1[0-2])))))\\/((20[0-9][0-9])|(19[0-9][0-9])))|((29\\/02\\/(19|20)(([02468][048])|([13579][26]))))$",
+    "raw_prompt": "matches a date in dd/mm/yyyy format",
+    "refined_prompt": "matches a date in dd/mm/yyyy format\nMatch examples:\n- \"01/01/2001\"\n- \"29/02/2004\"\n- \"17/12/2098\"\nNon-match examples:\n- \"32/12/2001\"\n- \"29/02/2005\"",
+    "matches": [
+        "01/01/2001",
+        "29/02/2004",
+        "17/12/2098",
+        "30/01/2072",
+        "30/08/2035",
+        "16/02/1903",
+        "27/11/2086",
+        "29/02/1912",
+        "30/12/2049",
+        "29/02/2096",
+        "31/07/2079",
+        "30/08/2088",
+        "29/02/1928"
+    ],
+    "non_matches": [
+        "32/12/2001",
+        "29/02/2005",
+        "05/13/2005",
+        "(12) 324 653210",
+        "234/423/5243",
+        "$23.454",
+        "43-5432",
+        "254627g.256",
+        "245/524/12",
+        "354/243/542",
+        "(0xx12) 62509@",
+        "3409fjg43"
+    ],
+    "id": 349,
+    "regex_one": "^(?:(?:31/(?:0[13578]|1[02]))|(?:30/(?:0[13-9]|1[0-2]))|(?:29/02/(?:(?:19|20)(?:0[48]|[2468][048]|[13579][26])|2000))|(?:29/(?:0[1-9]|1[0-2])/(?:19|20)\\d\\d)|(?:0[1-9]|1\\d|2[0-8])/(?:0[1-9]|1[0-2])/(?:19|20)\\d\\d)$",
+    "consumption_one": {
+        "elapsed": 9.596579790115356,
+        "prompt_tokens": 978,
+        "completion_tokens": 135,
+        "total_tokens": 1113
+    },
+    "unpass_positive_examples_one": [
+        "30/01/2072",
+        "30/08/2035",
+        "30/12/2049",
+        "31/07/2079",
+        "30/08/2088"
+    ],
+    "unpass_negative_examples_one": [
+        "29/02/2005"
+    ],
+    "regex_two": "^(?:(?:31/(?:0[13578]|1[02]))|(?:30/(?:0[1-9]|1[0-2]))|(?:29/02/(?:(?:19|20)(?:0[48]|[2468][048]|[13579][26])|2000))|(?:0[1-9]|1\\d|2[0-8])/(?:0[1-9]|1[0-2])/(?:19|20)\\d\\d)$",
+    "consumption_two": {
+        "elapsed": 2.5202724933624268,
+        "prompt_tokens": 1382,
+        "completion_tokens": 110,
+        "total_tokens": 1492
+    },
+    "unpass_positive_examples_two": [
+        "30/01/2072",
+        "30/08/2035",
+        "30/12/2049",
+        "31/07/2079",
+        "30/08/2088"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?:(?:31/(?:0[13578]|1[02])|(?:30/(?:0[13-9]|1[0-2]))|(?:29/02/(?:(?:19|20)(?:0[48]|[2468][048]|[13579][26])|2000))|(?:0[1-9]|1\\d|2[0-8])/(?:0[1-9]|1[0-2]))/(?:19|20)\\d\\d)$",
+    "consumption_three": {
+        "elapsed": 2.591975212097168,
+        "prompt_tokens": 1244,
+        "completion_tokens": 110,
+        "total_tokens": 1354
+    },
+    "unpass_positive_examples_three": [
+        "29/02/2004",
+        "29/02/1912",
+        "29/02/2096",
+        "29/02/1928"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?:(?:31/(?:0[13578]|1[02]))|(?:30/(?:0[13-9]|1[0-2]))|(?:29/02/(?:(?:19|20)(?:[02468][048]|[13579][26])|2000))|(?:0[1-9]|1\\d|2[0-8])/(?:0[1-9]|1[0-2]))/(?:19|20)\\d\\d$",
+    "consumption_four": {
+        "elapsed": 1.744570016860962,
+        "prompt_tokens": 1162,
+        "completion_tokens": 106,
+        "total_tokens": 1268
+    },
+    "unpass_positive_examples_four": [
+        "29/02/2004",
+        "29/02/1912",
+        "29/02/2096",
+        "29/02/1928"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(31/(0[13578]|1[02]))",
+        "|",
+        "(30/(0[13-9]|1[0-2]))",
+        "|",
+        "(29/02/((19|20)([02468][048]|[13579][26])|2000))",
+        "|",
+        "(0[1-9]|1\\d|2[0-8])/(0[1-9]|1[0-2])",
+        "/",
+        "(19|20)\\d\\d"
+    ],
+    "completion_split": {
+        "elapsed": 1.541409969329834,
+        "prompt_tokens": 329,
+        "completion_tokens": 105,
+        "total_tokens": 434
+    },
+    "refactor_pattern": "(0[1-9]|1\\d|2[0-8])/(0[1-9]|1[0-2])/|||(19|20)\\d\\d(31/(0[13578]|1[02]))(30/(0[13-9]|1[0-2]))(29/02/((19|20)([02468][048]|[13579][26])|2000))",
+    "regex_refactor": "^(0[1-9]|1\\d|2[0-8])/(0[1-9]|1[0-2])/((19|20)\\d\\d)$|^29/02/((19|20)([02468][048]|[13579][26])|2000)$|^(30/(0[13-9]|1[0-2]))/((19|20)\\d\\d)$|^(31/(0[13578]|1[02]))/((19|20)\\d\\d)$",
+    "consumption_refactor": {
+        "elapsed": 1.956256628036499,
+        "prompt_tokens": 463,
+        "completion_tokens": 115,
+        "total_tokens": 578
+    },
+    "regex_pass": "^(0[1-9]|1\\d|2[0-8])/(0[1-9]|1[0-2])/((19|20)\\d\\d)$|^29/02/((19|20)([02468][048]|[13579][26])|2000)$|^(30/(0[13-9]|1[0-2]))/((19|20)\\d\\d)$|^(31/(0[13578]|1[02]))/((19|20)\\d\\d)$"
+},{
+    "expression": "^([0-1]?[0-9]{1}/[0-3]?[0-9]{1}/20[0-9]{2})$",
+    "raw_prompt": "This regular expression will validate most (current & future) date options. The weaknesses with this one is that it will allow the days to go up to 39 and does not account for leap year. Also, the months can go up to 19, instead of our commonly accepted 12 month year. :) I designed this expression to validate dates from the year 2000 to 2099. I do not plan on this same code being in place in 2099, so I hope this is sufficient enough...",
+    "refined_prompt": "This regular expression will validate most (current & future) date options. The weaknesses with this one is that it will allow the days to go up to 39 and does not account for leap year. Also, the months can go up to 19, instead of our commonly accepted 12 month year.\nMatch examples:\n- \"2/14/2001\"\n- \"12/29/2099\"\n- \"19/39/2000\"\nNon-match examples:\n- \"12/29/1999\"\n- \"20/40/2100\"",
+    "matches": [
+        "2/14/2001",
+        "12/29/2099",
+        "19/39/2000",
+        "4/5/2089",
+        "8/27/2010",
+        "11/7/2058",
+        "6/12/2084",
+        "13/24/2016",
+        "7/18/2077",
+        "6/5/2055",
+        "16/03/2054",
+        "2/14/2082",
+        "03/2/2096"
+    ],
+    "non_matches": [
+        "12/29/1999",
+        "20/40/2100",
+        "2534/52435234/2453",
+        "(12) 324 653210",
+        "234/423/5243",
+        "$23.454",
+        "43-5432",
+        "254627g.256",
+        "245/524/12",
+        "897-",
+        "34.31",
+        "3409fjg43"
+    ],
+    "id": 402,
+    "regex_one": "^(1[0-9]|0?[1-9])/(3[0-9]|[12]?[0-9])/(20[0-9]{2})$",
+    "consumption_one": {
+        "elapsed": 2.053706407546997,
+        "prompt_tokens": 1048,
+        "completion_tokens": 41,
+        "total_tokens": 1089
+    },
+    "unpass_positive_examples_one": [
+        "16/03/2054"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(1[0-2]|0?[1-9])/(3[0-1]|[12]?[0-9])/(20[0-9]{2})$",
+    "consumption_two": {
+        "elapsed": 4.4972453117370605,
+        "prompt_tokens": 1089,
+        "completion_tokens": 263,
+        "total_tokens": 1352
+    },
+    "unpass_positive_examples_two": [
+        "19/39/2000",
+        "13/24/2016",
+        "16/03/2054"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(1[0-9]|0?[1-9])/(3[0-9]|[12]?[0-9])/(20[0-9]{2})$",
+    "consumption_three": {
+        "elapsed": 3.41552472114563,
+        "prompt_tokens": 1144,
+        "completion_tokens": 231,
+        "total_tokens": 1375
+    },
+    "unpass_positive_examples_three": [
+        "16/03/2054"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(0?[1-9]|1[0-2])/(0?[1-9]|[12][0-9]|3[01])/(20[0-9]{2})$",
+    "consumption_four": {
+        "elapsed": 4.136728525161743,
+        "prompt_tokens": 1191,
+        "completion_tokens": 355,
+        "total_tokens": 1546
+    },
+    "unpass_positive_examples_four": [
+        "19/39/2000",
+        "13/24/2016",
+        "16/03/2054"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(0?[1-9]|1[0-2])",
+        "/",
+        "(0?[1-9]|[12][0-9]|3[01])",
+        "/",
+        "(20[0-9]{2})"
+    ],
+    "completion_split": {
+        "elapsed": 1.37809157371521,
+        "prompt_tokens": 374,
+        "completion_tokens": 46,
+        "total_tokens": 420
+    },
+    "refactor_pattern": "(?P<gap_0>.*)//(0?[1-9]|1[0-2])(0?[1-9]|[12][0-9]|3[01])(?P<gap_1>.*)(?P<gap_2>.*)(20[0-9]{2})",
+    "regex_refactor": "^(0?[1-9]|1[0-9])/(0?[1-9]|[12][0-9]|3[0-9])/20[0-9]{2}$",
+    "consumption_refactor": {
+        "elapsed": 2.079545736312866,
+        "prompt_tokens": 529,
+        "completion_tokens": 45,
+        "total_tokens": 574
+    },
+    "regex_pass": "^(0?[1-9]|1[0-9])/(0?[1-9]|[12][0-9]|3[0-9])/20[0-9]{2}$"
+},{
+    "expression": "^([0-9]{4})-([0-1][0-9])-([0-3][0-9])\\s([0-1][0-9]|[2][0-3]):([0-5][0-9]):([0-5][0-9])$",
+    "raw_prompt": "SQL datetime format tester YYYY-MM-DD HH:MM:SS",
+    "refined_prompt": "Structured query language (SQL) date and time format. In the format: YYYY-MM-DD HH:MM:SS (YEAR-MONTH-DAY HOUR-MINUTE-SECOND). Accepts some logically invalid months and date configurations.\nMatch examples:\n- \"2007-07-01 01:01:01\"\n- \"2007-08-04 18:01:01\"\n- \"2003-01-26 09:26:01\"\nNon-match examples:\n- \"2007-07-01\"\n- \"2007/07/01\"",
+    "matches": [
+        "2007-07-01 01:01:01",
+        "2007-08-04 18:01:01",
+        "2003-01-26 09:26:01",
+        "0000-00-00 00:00:00",
+        "9999-19-23 00:00:00",
+        "9009-06-23 23:00:00",
+        "1111-19-35 23:59:59",
+        "0000-00-00 00:00:01",
+        "0405-06-07 08:09:10",
+        "0788-14-39 22:23:49",
+        "0334-15-35 10:56:07",
+        "0420-05-05 20:15:07",
+        "9599-15-28 22:16:29"
+    ],
+    "non_matches": [
+        "2007-07-01",
+        "2007/07/01",
+        "2007-08-04 24:00:00",
+        "2007/07/01 12:12",
+        "23/4/26",
+        "8/1/03",
+        "24:00:33",
+        "23-01 12:12",
+        "11:11",
+        "9-21 00:00",
+        "2023/08/03 12:34",
+        "22:16:29 0420-05-05"
+    ],
+    "id": 414,
+    "regex_one": "\\b\\d{4}-(0[0-9]|1[0-9])-(0[0-3][0-9])\\s(0[0-9]|1[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])\\b",
+    "consumption_one": {
+        "elapsed": 5.253902912139893,
+        "prompt_tokens": 1195,
+        "completion_tokens": 74,
+        "total_tokens": 1269
+    },
+    "unpass_positive_examples_one": [
+        "2007-07-01 01:01:01",
+        "2007-08-04 18:01:01",
+        "2003-01-26 09:26:01",
+        "0000-00-00 00:00:00",
+        "9999-19-23 00:00:00",
+        "9009-06-23 23:00:00",
+        "1111-19-35 23:59:59",
+        "0000-00-00 00:00:01",
+        "0405-06-07 08:09:10",
+        "0788-14-39 22:23:49",
+        "0334-15-35 10:56:07",
+        "0420-05-05 20:15:07",
+        "9599-15-28 22:16:29"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "\\b\\d{4}-(0[0-9]|1[0-9])-(0[0-3][0-9])\\s(0[0-9]|1[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])\\b",
+    "consumption_two": {
+        "elapsed": 3.292252540588379,
+        "prompt_tokens": 1416,
+        "completion_tokens": 173,
+        "total_tokens": 1589
+    },
+    "unpass_positive_examples_two": [
+        "2007-07-01 01:01:01",
+        "2007-08-04 18:01:01",
+        "2003-01-26 09:26:01",
+        "0000-00-00 00:00:00",
+        "9999-19-23 00:00:00",
+        "9009-06-23 23:00:00",
+        "1111-19-35 23:59:59",
+        "0000-00-00 00:00:01",
+        "0405-06-07 08:09:10",
+        "0788-14-39 22:23:49",
+        "0334-15-35 10:56:07",
+        "0420-05-05 20:15:07",
+        "9599-15-28 22:16:29"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\d{4}-(0[0-9]|1[0-9])-(0[0-3][0-9])\\s(0[0-9]|1[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])",
+    "consumption_three": {
+        "elapsed": 2.230393648147583,
+        "prompt_tokens": 1381,
+        "completion_tokens": 72,
+        "total_tokens": 1453
+    },
+    "unpass_positive_examples_three": [
+        "2007-07-01 01:01:01",
+        "2007-08-04 18:01:01",
+        "2003-01-26 09:26:01",
+        "0000-00-00 00:00:00",
+        "9999-19-23 00:00:00",
+        "9009-06-23 23:00:00",
+        "1111-19-35 23:59:59",
+        "0000-00-00 00:00:01",
+        "0405-06-07 08:09:10",
+        "0788-14-39 22:23:49",
+        "0334-15-35 10:56:07",
+        "0420-05-05 20:15:07",
+        "9599-15-28 22:16:29"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\d{4}-(0[0-9]|1[0-9])-(0[0-3][0-9])\\s(0[0-9]|1[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])",
+    "consumption_four": {
+        "elapsed": 1.5415594577789307,
+        "prompt_tokens": 1318,
+        "completion_tokens": 71,
+        "total_tokens": 1389
+    },
+    "unpass_positive_examples_four": [
+        "2007-07-01 01:01:01",
+        "2007-08-04 18:01:01",
+        "2003-01-26 09:26:01",
+        "0000-00-00 00:00:00",
+        "9999-19-23 00:00:00",
+        "9009-06-23 23:00:00",
+        "1111-19-35 23:59:59",
+        "0000-00-00 00:00:01",
+        "0405-06-07 08:09:10",
+        "0788-14-39 22:23:49",
+        "0334-15-35 10:56:07",
+        "0420-05-05 20:15:07",
+        "9599-15-28 22:16:29"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\d{4}",
+        "-",
+        "(0[0-9]|1[0-9])",
+        "-",
+        "(0[0-3][0-9])",
+        "\\s",
+        "(0[0-9]|1[0-9]|2[0-3])",
+        ":",
+        "([0-5][0-9])",
+        ":",
+        "([0-5][0-9])"
+    ],
+    "completion_split": {
+        "elapsed": 1.5552184581756592,
+        "prompt_tokens": 312,
+        "completion_tokens": 83,
+        "total_tokens": 395
+    },
+    "refactor_pattern": "\\d{4}(0[0-3][0-9])(?P<gap_0>.*)--(0[0-9]|1[0-9]|2[0-3])([0-5][0-9])([0-5][0-9])(0[0-9]|1[0-9])\\s::",
+    "regex_refactor": "\\d{4}-(0[0-9]|1[0-9])-([0-2][0-9]|3[0-9])\\s(0[0-9]|1[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])",
+    "consumption_refactor": {
+        "elapsed": 2.0723111629486084,
+        "prompt_tokens": 554,
+        "completion_tokens": 74,
+        "total_tokens": 628
+    },
+    "regex_pass": "\\d{4}-(0[0-9]|1[0-9])-([0-2][0-9]|3[0-9])\\s(0[0-9]|1[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])"
+},{
+    "expression": "(?:\\([2-9][0-8]\\d\\)\\ ?|[2-9][0-8]\\d[\\-\\ \\.\\/]?)[2-9]\\d{2}[- \\.\\/]?\\d{4}\\b",
+    "raw_prompt": "Matches NANP requirements for valid telephone numbers in the USA, its territories, Canada, Bermuda, and 16 Caribbean nations.<br>\nArea code: [2-9][0-8][0-9]<br>\nExchange code: [2-9][0-9][0-9]<br>\nStation code: [0-9][0-9][0-9][0-9]<br>\nAccepts common phone number separators like parentheses, dash/hyphen, slash, period, and space. Stops matching at any word boundary, including end of line. Adapted from Don Johnston's pattern.",
+    "refined_prompt": "Matches Northern American Numbering Plan (NANP) requirements for valid telephone numbers in the USA, its territories, Canada, Bermuda, and 16 Caribbean nations.\r\nArea code: [2-9][0-8][0-9]\r\nExchange code: [2-9][0-9][0-9]\r\nStation code: [0-9][0-9][0-9][0-9]<\r\nAccepts common phone number separators like parentheses, dash/hyphen, slash, period, and space. Stops match at any word boundary, including the end of the line. Adapted from Don Johnston's pattern.\nMatch examples:\n- \"8296399623\"\n- \"741 556-4630\"\n- \"319.380.3232\"\nNon-match examples:\n- \"(195)979-5873\"\n- \"763 027 5552\"",
+    "matches": [
+        "8296399623",
+        "741 556-4630",
+        "319.380.3232",
+        "(859)673.5793",
+        "660/471.5749",
+        "9369137535",
+        "425.248-9472",
+        "712397.3181",
+        "(870) 5968518",
+        "523722/0174",
+        "(403) 376.7985",
+        "(369)601-2988",
+        "(989) 535/1195"
+    ],
+    "non_matches": [
+        "(195)979-5873",
+        "763 027 5552",
+        "596 270.0326",
+        "8915551212",
+        "(137)6197955",
+        "(063)763.8654",
+        "(149)943.2546",
+        "(080)008.0996",
+        "(186)117 7777",
+        "602",
+        "(007)0548217",
+        "(177)0235914"
+    ],
+    "id": 422,
+    "regex_one": "\\b(?:\\(?[2-9][0-8][0-9]\\)?[-./\\s]?)?[2-9][0-9]{2}[-./\\s]?[0-9]{4}\\b",
+    "consumption_one": {
+        "elapsed": 5.296582460403442,
+        "prompt_tokens": 1041,
+        "completion_tokens": 53,
+        "total_tokens": 1094
+    },
+    "unpass_positive_examples_one": [
+        "(859)673.5793",
+        "(870) 5968518",
+        "(403) 376.7985",
+        "(369)601-2988",
+        "(989) 535/1195"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "\\b(?:\\(?[2-9][0-8][0-9]\\)?[-./\\s]*)?[2-9][0-9]{2}[-./\\s]*[0-9]{4}\\b",
+    "consumption_two": {
+        "elapsed": 2.028783082962036,
+        "prompt_tokens": 1272,
+        "completion_tokens": 52,
+        "total_tokens": 1324
+    },
+    "unpass_positive_examples_two": [
+        "(859)673.5793",
+        "(870) 5968518",
+        "(403) 376.7985",
+        "(369)601-2988",
+        "(989) 535/1195"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\b(?:\\(?[2-9][0-8][0-9]\\)?[-./\\s]?)?[2-9][0-9]{2}[-./\\s]?[0-9]{4}\\b",
+    "consumption_three": {
+        "elapsed": 3.6973485946655273,
+        "prompt_tokens": 1384,
+        "completion_tokens": 228,
+        "total_tokens": 1612
+    },
+    "unpass_positive_examples_three": [
+        "(859)673.5793",
+        "(870) 5968518",
+        "(403) 376.7985",
+        "(369)601-2988",
+        "(989) 535/1195"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\b(?:\\(?[2-9][0-8][0-9]\\)?[-./\\s]*)?[2-9][0-9]{2}[-./\\s]?[0-9]{4}\\b",
+    "consumption_four": {
+        "elapsed": 3.7014191150665283,
+        "prompt_tokens": 1245,
+        "completion_tokens": 200,
+        "total_tokens": 1445
+    },
+    "unpass_positive_examples_four": [
+        "(859)673.5793",
+        "(870) 5968518",
+        "(403) 376.7985",
+        "(369)601-2988",
+        "(989) 535/1195"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\b",
+        "(\\(?[2-9][0-8][0-9]\\)?[-./\\s]*)?",
+        "[2-9][0-9]{2}",
+        "[-./\\s]?",
+        "[0-9]{4}",
+        "\\b"
+    ],
+    "completion_split": {
+        "elapsed": 1.551285743713379,
+        "prompt_tokens": 404,
+        "completion_tokens": 55,
+        "total_tokens": 459
+    },
+    "refactor_pattern": "[0-9]{4}[2-9][0-9]{2}\\b[-./\\s]?\\b(\\(?[2-9][0-8][0-9]\\)?[-./\\s]*)?(?P<gap_0>.*)",
+    "regex_refactor": "(?:(?:\\(?[2-9][0-8][0-9]\\)?[-./\\s]?)?[2-9][0-9]{2}[-./\\s]?[0-9]{4})",
+    "consumption_refactor": {
+        "elapsed": 1.6095356941223145,
+        "prompt_tokens": 539,
+        "completion_tokens": 52,
+        "total_tokens": 591
+    },
+    "regex_pass": "(?:(?:\\(?[2-9][0-8][0-9]\\)?[-./\\s]?)?[2-9][0-9]{2}[-./\\s]?[0-9]{4})"
+},{
+    "expression": "^Content-Type:\\s*(\\w+)\\s*/?\\s*(\\w*)?\\s*;\\s*((\\w+)?\\s*=\\s*((\".+\")|(\\S+)))?",
+    "raw_prompt": "Matches the Content-Type for a MIME Mail Message and a Non-Mime Mail Message",
+    "refined_prompt": "\nMatch examples:\n- \"Content-Type: multipart/mixed; boundary=\"---myboundary\"\"\n- \"Content-Type: multipart/mixed;boundary=---myBoundarysi3cds\"\n- \"Content-Type: text/plain;\"\nNon-match examples:\n- \"Content Type: multipart/mixed\"\n- \"Content-Type: text/plain\"",
+    "matches": [
+        "Content-Type: multipart/mixed; boundary=\"---myboundary\"",
+        "Content-Type: multipart/mixed;boundary=---myBoundarysi3cds",
+        "Content-Type: text/plain;"
+    ],
+    "non_matches": [
+        "Content Type: multipart/mixed",
+        "Content-Type: text/plain",
+        "Content-Type image/jpeg;"
+    ],
+    "id": 560,
+    "regex_one": "(?i)^Content-Type:\\s+[a-z]+/[a-z]+(?:;[a-z]+=[^;\\s]+)?$",
+    "consumption_one": {
+        "elapsed": 4.919939756393433,
+        "prompt_tokens": 848,
+        "completion_tokens": 32,
+        "total_tokens": 880
+    },
+    "unpass_positive_examples_one": [
+        "Content-Type: multipart/mixed; boundary=\"---myboundary\"",
+        "Content-Type: text/plain;"
+    ],
+    "unpass_negative_examples_one": [
+        "Content-Type: text/plain"
+    ],
+    "regex_two": "(?i)^Content-Type:\\s+[a-z]+/[a-z]+(?:;\\s*[a-z]+=(?:[^;\\s\"]+|\"[^\"]*\"))?;?$",
+    "consumption_two": {
+        "elapsed": 2.497187852859497,
+        "prompt_tokens": 877,
+        "completion_tokens": 42,
+        "total_tokens": 919
+    },
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "Content-Type: text/plain"
+    ],
+    "regex_three": "(?i)^Content-Type:\\s+[a-z]+/[a-z]+(?:;\\s*[a-z]+=(?:[^;\\s\"]+|\"[^\"]*\"))+;?$",
+    "consumption_three": {
+        "elapsed": 3.745751142501831,
+        "prompt_tokens": 897,
+        "completion_tokens": 223,
+        "total_tokens": 1120
+    },
+    "unpass_positive_examples_three": [
+        "Content-Type: text/plain;"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?i)^Content-Type:\\s+[a-z]+/[a-z]+(?:;\\s*[a-z]+=(?:[^;\\s\"]+|\"[^\"]*\"))*;?$",
+    "consumption_four": {
+        "elapsed": 1.8122684955596924,
+        "prompt_tokens": 771,
+        "completion_tokens": 41,
+        "total_tokens": 812
+    },
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "Content-Type: text/plain"
+    ],
+    "splitRegex": [
+        "(?i)",
+        "Content-Type:",
+        "\\s+",
+        "[a-z]+",
+        "/",
+        "[a-z]+",
+        "(;\\s*[a-z]+=([;\\s\"]+|\"[\"]*\"))*",
+        ";?"
+    ],
+    "completion_split": {
+        "elapsed": 1.2327134609222412,
+        "prompt_tokens": 282,
+        "completion_tokens": 49,
+        "total_tokens": 331
+    },
+    "refactor_pattern": "Content-Type:[a-z]+[a-z]+(?P<gap_0>.*)\\s+(?P<gap_1>.*)/(;\\s*[a-z]+=([;\\s\"]+|\"[\"]*\"))*(?i);?(?P<gap_2>.*)(?P<gap_3>.*)",
+    "regex_refactor": "Content-Type:\\s*(multipart\\/mixed|text\\/plain);\\s*(boundary=\"[^\"]+\"|boundary=[-\\w]+)?;?",
+    "consumption_refactor": {
+        "elapsed": 1.3768694400787354,
+        "prompt_tokens": 317,
+        "completion_tokens": 32,
+        "total_tokens": 349
+    },
+    "regex_pass": "Content-Type:\\s*(multipart\\/mixed|text\\/plain);\\s*(boundary=\"[^\"]+\"|boundary=[-\\w]+)?;?"
+}]
