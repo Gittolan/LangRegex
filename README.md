@@ -14,7 +14,7 @@ LangREGEX 的核心优势在于其互补的 **S1-S2-S3 三阶段工作流**：
    - 利用大模型（如 GPT-4o）主动出去用户意图进行对齐澄清，从源头确保自然语言描述的精准转换。
 2. **S2: 反思机制 **
    - 在合成过程中，结合测试用例的运行结果进行动态反思，评估当前正则的正确性，并捕捉漏报（False Negatives）与误报（False Positives）的根本原因。
-3. **S3: 局部修复机制**
+3. **S3: 修复机制**
    - 拒绝低效的“全局重写”，采用局部精细化修复策略。结合验证器的反馈，针对性地调整出错的子表达式或边界条件，极大提升了长正则和复杂正则的修复成功率。
 
 
@@ -36,3 +36,9 @@ LangREGEX 的核心优势在于其互补的 **S1-S2-S3 三阶段工作流**：
    git clone [https://github.com/Gittolan/LangREGEX.git](https://github.com/Gittolan/LangREGEX.git)
    cd LangREGEX
    ```
+## 代码解释 
+- DFA_EQ为DFA等价校验
+- step0 为直接通过大模型生成正则表达式
+- step1 为理解机制相关代码
+- step2 为反思机制相关代码
+- step3 为修复机制有关代码
