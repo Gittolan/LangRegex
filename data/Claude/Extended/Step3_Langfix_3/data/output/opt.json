@@ -1,0 +1,66 @@
+[{
+    "nl": "match ONLY the part of the word after a qu",
+    "ans_regex": "(?<=\\bqu).*?\\b",
+    "matches": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "non_matches": [
+        "Quickest way to the city",
+        "She was inquisitive",
+        "I am not acquainted with that Quantum physics",
+        "Equator is an imaginary line",
+        "Quit smoking"
+    ],
+    "note": null,
+    "id": 164,
+    "regex_one": "(?<=\\bqu)[a-z]+",
+    "unpass_positive_examples_one": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<=\\b[Qq]u)[a-zA-Z]+",
+    "unpass_positive_examples_two": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<=\\b[Qq]u)[a-zA-Z]+",
+    "unpass_positive_examples_three": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?<=\\b[Qq]u)[a-zA-Z]+",
+    "unpass_positive_examples_four": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?<=\\b[Qq]u)",
+        "[a-zA-Z]+"
+    ],
+    "regex_pass": "[a-zA-Z]+"
+}]

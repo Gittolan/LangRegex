@@ -1,0 +1,1333 @@
+[{
+    "nl": "match a character with all letters (including chinese) and some chosen punctuations (also including chinese)\n",
+    "ans_regex": "(:|[A-Z]|_|[a-z]|[\\xC0-\\xD6]|[\\xD8-\\xF6]|[\\xF8-\\u02FF]|[\\u0370-\\u037D]|[\\u037F-\\u1FFF]|[\\u200C-\\u200D]|[\\u2070-\\u218F]|[\\u2C00-\\u2FEF]|[\\u3001-\\uD7FF]|[\\uF900-\\uFDCF]|[\\uFDF0-\\uFFFD]|[\\u10000-\\uEFFFF])",
+    "matches": [
+        "�",
+        "_",
+        "b",
+        "Ͱ",
+        "῿",
+        "豈"
+    ],
+    "non_matches": [
+        "!",
+        "#",
+        "$",
+        "%",
+        "&",
+        "*"
+    ],
+    "note": null,
+    "id": 2,
+    "regex_one": "[\\p{L}_\\u3000-\\u303F\\uFF00-\\uFFEF]",
+    "unpass_positive_examples_one": [
+        "�",
+        "_",
+        "b",
+        "Ͱ",
+        "῿",
+        "豈"
+    ],
+    "unpass_negative_examples_one": [
+        "!",
+        "#",
+        "$",
+        "%",
+        "&",
+        "*"
+    ],
+    "regex_two": "[\\p{L}_\\u3000-\\u303F\\uFF00-\\uFFEF]",
+    "unpass_positive_examples_two": [
+        "�",
+        "_",
+        "b",
+        "Ͱ",
+        "῿",
+        "豈"
+    ],
+    "unpass_negative_examples_two": [
+        "!",
+        "#",
+        "$",
+        "%",
+        "&",
+        "*"
+    ],
+    "regex_three": "[\\p{L}_\\u3000-\\u303F\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFF9F\\uFFFD]",
+    "unpass_positive_examples_three": [
+        "�",
+        "_",
+        "b",
+        "Ͱ",
+        "῿",
+        "豈"
+    ],
+    "unpass_negative_examples_three": [
+        "!",
+        "#",
+        "$",
+        "%",
+        "&",
+        "*"
+    ],
+    "regex_four": "[\\p{L}\\p{M}_\\u3000-\\u303F\\uFF21-\\uFF3A\\uFF41-\\uFF5A\\uFF66-\\uFF9F\\uFFFD]",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match any sequence of one or more consecutive digits from the Latin script (0-9), Devanagari script (०-९), or Thai script (๐-๙).",
+    "ans_regex": "[\\d\\u0966-\\u096F\\u0E50-\\u0E59]+",
+    "matches": [
+        "०",
+        "९",
+        "๐",
+        "๙",
+        "२२",
+        "1"
+    ],
+    "non_matches": [
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "你好，世界",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "note": null,
+    "id": 10,
+    "regex_one": "^[0-9०-९๐-๙]$",
+    "unpass_positive_examples_one": [
+        "२२"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[0-9०-९๐-๙]+$",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "12345"
+    ],
+    "regex_three": "^[0-9०-९๐-๙]$",
+    "unpass_positive_examples_three": [
+        "२२"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[0-9०-९๐-๙]+$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "12345"
+    ]
+},{
+    "nl": "match emoji using Unicode blocks and ES6.",
+    "ans_regex": "[\\u{1f300}-\\u{1f5ff}\\u{1f900}-\\u{1f9ff}\\u{1f600}-\\u{1f64f}\\u{1f680}-\\u{1f6ff}\\u{2600}-\\u{26ff}\\u{2700}-\\u{27bf}\\u{1f1e6}-\\u{1f1ff}\\u{1f191}-\\u{1f251}\\u{1f004}\\u{1f0cf}\\u{1f170}-\\u{1f171}\\u{1f17e}-\\u{1f17f}\\u{1f18e}\\u{3030}\\u{2b50}\\u{2b55}\\u{2934}-\\u{2935}\\u{2b05}-\\u{2b07}\\u{2b1b}-\\u{2b1c}\\u{3297}\\u{3299}\\u{303d}\\u{00a9}\\u{00ae}\\u{2122}\\u{23f3}\\u{24c2}\\u{23e9}-\\u{23ef}\\u{25b6}\\u{23f8}-\\u{23fa}]",
+    "matches": [
+        "🌍💰🕧👨👩",
+        "👧🤔🈂️",
+        "😘",
+        "☃♨️🗺️📄🐥⚒️🌀",
+        "🦁🈷️🈵🆚🀄",
+        "⭐️❤️➡️➰️⤴️➿️⭕️㊙️",
+        "🀄🃏🅱️🆎〰️⤵️⬜️〽️⭐️🆒⏩️©️Ⓜ️☪️☕️⏺️▶️®️™️⏳️"
+    ],
+    "non_matches": [
+        "Hello",
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "note": null,
+    "id": 17,
+    "regex_one": "/[\\u{1F600}-\\u{1F64F}\\u{1F300}-\\u{1F5FF}\\u{1F680}-\\u{1F6FF}\\u{1F700}-\\u{1F77F}\\u{1F780}-\\u{1F7FF}\\u{1F800}-\\u{1F8FF}\\u{1F900}-\\u{1F9FF}\\u{1FA00}-\\u{1FA6F}\\u{1FA70}-\\u{1FAFF}\\u{2600}-\\u{26FF}\\u{2700}-\\u{27BF}\\u{1F100}-\\u{1F1FF}\\u{1F200}-\\u{1F2FF}\\u{FE0F}\\u{200D}\\u{20E3}]+/gu",
+    "unpass_positive_examples_one": [
+        "🌍💰🕧👨👩",
+        "👧🤔🈂️",
+        "😘",
+        "☃♨️🗺️📄🐥⚒️🌀",
+        "🦁🈷️🈵🆚🀄",
+        "⭐️❤️➡️➰️⤴️➿️⭕️㊙️",
+        "🀄🃏🅱️🆎〰️⤵️⬜️〽️⭐️🆒⏩️©️Ⓜ️☪️☕️⏺️▶️®️™️⏳️"
+    ],
+    "unpass_negative_examples_one": [
+        "Hello",
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "regex_two": "/(?:[\\u{1F600}-\\u{1F64F}]|[\\u{1F300}-\\u{1F5FF}]|[\\u{1F680}-\\u{1F6FF}]|[\\u{1F700}-\\u{1F77F}]|[\\u{1F780}-\\u{1F7FF}]|[\\u{1F800}-\\u{1F8FF}]|[\\u{1F900}-\\u{1F9FF}]|[\\u{1FA00}-\\u{1FA6F}]|[\\u{1FA70}-\\u{1FAFF}]|[\\u{2600}-\\u{26FF}]|[\\u{2700}-\\u{27BF}]|[\\u{1F100}-\\u{1F1FF}]|[\\u{1F200}-\\u{1F2FF}]|\\u{FE0F}|\\u{200D}|\\u{20E3})+/gu",
+    "unpass_positive_examples_two": [
+        "🌍💰🕧👨👩",
+        "👧🤔🈂️",
+        "😘",
+        "☃♨️🗺️📄🐥⚒️🌀",
+        "🦁🈷️🈵🆚🀄",
+        "⭐️❤️➡️➰️⤴️➿️⭕️㊙️",
+        "🀄🃏🅱️🆎〰️⤵️⬜️〽️⭐️🆒⏩️©️Ⓜ️☪️☕️⏺️▶️®️™️⏳️"
+    ],
+    "unpass_negative_examples_two": [
+        "Hello",
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "regex_three": "/^(?:[\\u{1F600}-\\u{1F64F}]|[\\u{1F300}-\\u{1F5FF}]|[\\u{1F680}-\\u{1F6FF}]|[\\u{1F700}-\\u{1F77F}]|[\\u{1F780}-\\u{1F7FF}]|[\\u{1F800}-\\u{1F8FF}]|[\\u{1F900}-\\u{1F9FF}]|[\\u{1FA00}-\\u{1FA6F}]|[\\u{1FA70}-\\u{1FAFF}]|[\\u{2600}-\\u{26FF}]|[\\u{2700}-\\u{27BF}]|[\\u{1F100}-\\u{1F1FF}]|[\\u{1F200}-\\u{1F2FF}]|[\\u{2000}-\\u{206F}]|[\\u{2190}-\\u{21FF}]|[\\u{2300}-\\u{23FF}]|[\\u{2460}-\\u{24FF}]|[\\u{25A0}-\\u{25FF}]|[\\u{2B00}-\\u{2BFF}]|[\\u{3030}]|[\\u{303D}]|[\\u{3297}]|[\\u{3299}]|\\u{FE0F}|\\u{200D}|\\u{20E3})+$/u",
+    "unpass_positive_examples_three": [
+        "🌍💰🕧👨👩",
+        "👧🤔🈂️",
+        "😘",
+        "☃♨️🗺️📄🐥⚒️🌀",
+        "🦁🈷️🈵🆚🀄",
+        "⭐️❤️➡️➰️⤴️➿️⭕️㊙️",
+        "🀄🃏🅱️🆎〰️⤵️⬜️〽️⭐️🆒⏩️©️Ⓜ️☪️☕️⏺️▶️®️™️⏳️"
+    ],
+    "unpass_negative_examples_three": [
+        "Hello",
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "regex_four": "/^[\\u{1F600}-\\u{1F64F}\\u{1F300}-\\u{1F5FF}\\u{1F680}-\\u{1F6FF}\\u{1F700}-\\u{1F77F}\\u{1F780}-\\u{1F7FF}\\u{1F800}-\\u{1F8FF}\\u{1F900}-\\u{1F9FF}\\u{1FA00}-\\u{1FA6F}\\u{1FA70}-\\u{1FAFF}\\u{2600}-\\u{26FF}\\u{2700}-\\u{27BF}\\u{1F100}-\\u{1F1FF}\\u{1F200}-\\u{1F2FF}\\u{2190}-\\u{21FF}\\u{2300}-\\u{23FF}\\u{2460}-\\u{24FF}\\u{25A0}-\\u{25FF}\\u{2B00}-\\u{2BFF}\\u{3030}\\u{303D}\\u{3297}\\u{3299}\\u{FE0F}\\u{200D}\\u{20E3}]+$/u",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match all of the anchor tags and extract anchor text and URL",
+    "ans_regex": "[^<]*(<a href=\"([^\"]+)\">([^<]+)<\\/a>)",
+    "matches": [
+        "<a",
+        "href=\"123\">1</a>",
+        "<a",
+        "href=\"asdc\">1</a>",
+        "<a",
+        "href=\"asdc\">qefcv</a>",
+        "<a",
+        "href=\"fd2df\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">3411</a>"
+    ],
+    "non_matches": [
+        "jkfuird",
+        "1239374",
+        "AHSJXHU",
+        "hsjSHZ1",
+        "jf34UId",
+        "qwdfasfc"
+    ],
+    "note": null,
+    "id": 45,
+    "regex_one": "<a\\s+href=\"([^\"]+)\">([^<]+)</a>",
+    "unpass_positive_examples_one": [
+        "<a",
+        "href=\"123\">1</a>",
+        "<a",
+        "href=\"asdc\">1</a>",
+        "<a",
+        "href=\"asdc\">qefcv</a>",
+        "<a",
+        "href=\"fd2df\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">3411</a>"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "<a\\s*href=\"([^\"]+)\">([^<]+)</a>",
+    "unpass_positive_examples_two": [
+        "<a",
+        "href=\"123\">1</a>",
+        "<a",
+        "href=\"asdc\">1</a>",
+        "<a",
+        "href=\"asdc\">qefcv</a>",
+        "<a",
+        "href=\"fd2df\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">3411</a>"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "<a\\s+href=\"([^\"]+)\">([^<]+)</a>",
+    "unpass_positive_examples_three": [
+        "<a",
+        "href=\"123\">1</a>",
+        "<a",
+        "href=\"asdc\">1</a>",
+        "<a",
+        "href=\"asdc\">qefcv</a>",
+        "<a",
+        "href=\"fd2df\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">3411</a>"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "<a\\s*href=\"([^\"]+)\">([^<]+)</a>",
+    "unpass_positive_examples_four": [
+        "<a",
+        "href=\"123\">1</a>",
+        "<a",
+        "href=\"asdc\">1</a>",
+        "<a",
+        "href=\"asdc\">qefcv</a>",
+        "<a",
+        "href=\"fd2df\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">3411</a>"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match all lines starting with white space and ending with carriage return (in this case a windows crlf)",
+    "ans_regex": "^[ \\t]*$\\r?\\n",
+    "matches": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "non_matches": [
+        "abc",
+        "123\\r\\n",
+        "\\tabc\\r\\n",
+        "\\r\\n\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\nabc",
+        "\\t\\r\\n\\t\\r\\n"
+    ],
+    "note": null,
+    "id": 61,
+    "regex_one": "^(\\s+\\r\\n|\\r\\n|\\s+)$",
+    "unpass_positive_examples_one": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(\\s*\\r\\n|\\s+)$",
+    "unpass_positive_examples_two": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(\\s*\\r\\n|\\s+)$",
+    "unpass_positive_examples_three": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(\\s*\\r\\n|\\s+)$",
+    "unpass_positive_examples_four": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match strings that are composed entirely of alphabetic characters, whether they are uppercase or lowercase, from the beginning to the end of the string.",
+    "ans_regex": "\\A[[:alpha:]]+\\z",
+    "matches": [
+        "Hello",
+        "World",
+        "OpenAI",
+        "GPT",
+        "Example",
+        "Text"
+    ],
+    "non_matches": [
+        "12345",
+        "Hello123",
+        "Mixed123Text",
+        "special-character!",
+        "email@example.com",
+        "ThisIsCamelCase"
+    ],
+    "note": null,
+    "id": 103,
+    "regex_one": "^[a-zA-Z]+$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "ThisIsCamelCase"
+    ],
+    "regex_two": "^[a-zA-Z]+$",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "ThisIsCamelCase"
+    ],
+    "regex_three": "^[a-z]+$",
+    "unpass_positive_examples_three": [
+        "Hello",
+        "World",
+        "OpenAI",
+        "GPT",
+        "Example",
+        "Text"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[a-zA-Z]+$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "ThisIsCamelCase"
+    ]
+},{
+    "nl": "match strings that consist of zero or more non-whitespace characters from the beginning of the string. ",
+    "ans_regex": "^\\S*",
+    "matches": [
+        "Hello",
+        "World",
+        "3.12345",
+        "ThisIsAString",
+        "123_ABC",
+        "特殊字符!"
+    ],
+    "non_matches": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "note": null,
+    "id": 104,
+    "regex_one": "^\\S*$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "regex_two": "^\\S+$",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "regex_three": "^\\S*$",
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "regex_four": "^[^\\s]*$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ]
+},{
+    "nl": "match only lines beginning with stop",
+    "ans_regex": "^stop.*",
+    "matches": [
+        "stop",
+        "stopsign",
+        "stopwatch",
+        "stoplight",
+        "stopandgo",
+        "stopmotion"
+    ],
+    "non_matches": [
+        "it",
+        "now",
+        "here",
+        "the",
+        "car",
+        "sign"
+    ],
+    "note": null,
+    "id": 110,
+    "regex_one": "^stop",
+    "unpass_positive_examples_one": [
+        "stopsign",
+        "stopwatch",
+        "stoplight",
+        "stopandgo",
+        "stopmotion"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^stop",
+    "unpass_positive_examples_two": [
+        "stopsign",
+        "stopwatch",
+        "stoplight",
+        "stopandgo",
+        "stopmotion"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^stop",
+    "unpass_positive_examples_three": [
+        "stopsign",
+        "stopwatch",
+        "stoplight",
+        "stopandgo",
+        "stopmotion"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^stop",
+    "unpass_positive_examples_four": [
+        "stopsign",
+        "stopwatch",
+        "stoplight",
+        "stopandgo",
+        "stopmotion"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match strings that start with one or more alphanumeric characters and extend from the beginning to the end of the string.",
+    "ans_regex": "^[a-zA-Z0-9]+",
+    "matches": [
+        "Hello123",
+        "42Example",
+        "AbCdEf",
+        "123456",
+        "XYZ789",
+        "Test001"
+    ],
+    "non_matches": [
+        "!NotMatch",
+        "-NoMatch",
+        "*NoMatch",
+        "!Space",
+        "Not",
+        "Match",
+        "$NoMatch",
+        "%No"
+    ],
+    "note": null,
+    "id": 114,
+    "regex_one": "^[A-Za-z0-9]+$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "Not",
+        "Match"
+    ],
+    "regex_two": "^[A-Za-z0-9]*[^A-Za-z0-9]|^$",
+    "unpass_positive_examples_two": [
+        "Hello123",
+        "42Example",
+        "AbCdEf",
+        "123456",
+        "XYZ789",
+        "Test001"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[A-Za-z0-9]+$",
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "Not",
+        "Match"
+    ],
+    "regex_four": "^[A-Za-z0-9]*[0-9][A-Za-z0-9]*$",
+    "unpass_positive_examples_four": [
+        "AbCdEf"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match anything not starting with \"foo\"",
+    "ans_regex": "^(?!foo).*$",
+    "matches": [
+        "bar",
+        "baz",
+        "qux",
+        "hello",
+        "world",
+        "test",
+        "this",
+        "is",
+        "a",
+        "long",
+        "sentence",
+        "without",
+        "foo"
+    ],
+    "non_matches": [
+        "foo",
+        "foobar",
+        "foofoo",
+        "foobar",
+        "foobaz",
+        "fooa"
+    ],
+    "note": null,
+    "id": 126,
+    "regex_one": "^(?!foo).*$",
+    "unpass_positive_examples_one": [
+        "foo"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?!foo$).*$",
+    "unpass_positive_examples_two": [
+        "foo"
+    ],
+    "unpass_negative_examples_two": [
+        "foobar",
+        "foofoo",
+        "foobar",
+        "foobaz",
+        "fooa"
+    ],
+    "regex_three": "^(?!foo).*$",
+    "unpass_positive_examples_three": [
+        "foo"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(foo|(?!foo).*)$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "foo"
+    ]
+},{
+    "nl": "match any 'r' that is preceded by two different vowels using (?<=...)r.",
+    "ans_regex": "(?<=a[eiou]|e[aiou]|i[aeou]|o[aeiu]|u[aeio])r",
+    "matches": [
+        "aer",
+        "eir",
+        "eroar",
+        "our",
+        "uor",
+        "aroar"
+    ],
+    "non_matches": [
+        "car",
+        "bar",
+        "far",
+        "door",
+        "drum",
+        "bat"
+    ],
+    "note": "部分匹配",
+    "id": 134,
+    "regex_one": "(?<=[aeiou](?!\\1)[aeiou])r",
+    "unpass_positive_examples_one": [
+        "aer",
+        "eir",
+        "eroar",
+        "our",
+        "uor",
+        "aroar"
+    ],
+    "unpass_negative_examples_one": [
+        "car",
+        "bar",
+        "far",
+        "door",
+        "drum",
+        "bat"
+    ],
+    "regex_two": "(?<=([aeiou])(?!\\1)[aeiou])r",
+    "unpass_positive_examples_two": [
+        "aer",
+        "eir",
+        "eroar",
+        "our",
+        "uor",
+        "aroar"
+    ],
+    "unpass_negative_examples_two": [
+        "car",
+        "bar",
+        "far",
+        "door",
+        "drum",
+        "bat"
+    ],
+    "regex_three": "(?<=[aeiou](?<![aeiou]\\1)[aeiou])r",
+    "unpass_positive_examples_three": [
+        "aer",
+        "eir",
+        "eroar",
+        "our",
+        "uor",
+        "aroar"
+    ],
+    "unpass_negative_examples_three": [
+        "car",
+        "bar",
+        "far",
+        "door",
+        "drum",
+        "bat"
+    ],
+    "regex_four": "(?<=([aeiou])(?!\\1)[aeiou])r",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match any 'r' that is preceded by two different vowels and quickly exclude \"r\" not preceded by two vowels",
+    "ans_regex": "r(?<=[aeiou][aeiou]r)(?<=a[eiou]r|e[aiou]r|i[aeou]r|o[aeiu]r|u[aeio]r)",
+    "matches": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "non_matches": [
+        "aar",
+        "eer",
+        "iir",
+        "oor",
+        "uur",
+        "arar"
+    ],
+    "note": "部分匹配",
+    "id": 135,
+    "regex_one": "(?<=[aeiou](?!\\1)[aeiou])r",
+    "unpass_positive_examples_one": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "unpass_negative_examples_one": [
+        "aar",
+        "eer",
+        "iir",
+        "oor",
+        "uur",
+        "arar"
+    ],
+    "regex_two": "(?<=[aeiou][aeiou])r(?<!([aeiou])\\1r)",
+    "unpass_positive_examples_two": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "unpass_negative_examples_two": [
+        "aar",
+        "eer",
+        "iir",
+        "oor",
+        "uur",
+        "arar"
+    ],
+    "regex_three": "(?<=[aeiou](?!\\1)[aeiou])r",
+    "unpass_positive_examples_three": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "unpass_negative_examples_three": [
+        "aar",
+        "eer",
+        "iir",
+        "oor",
+        "uur",
+        "arar"
+    ],
+    "regex_four": "(?<=[aeiou][aeiou])r(?<!([aeiou])\\1r)",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match if bar is not preceded by foo",
+    "ans_regex": "\\w*bar(?<!foobar)",
+    "matches": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "non_matches": [
+        "foobar",
+        "foo",
+        "foo_b",
+        "foo_b_baz",
+        "afoobar",
+        "arfoo"
+    ],
+    "note": null,
+    "id": 147,
+    "regex_one": "(?<!foo)bar",
+    "unpass_positive_examples_one": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<!foo)bar",
+    "unpass_positive_examples_two": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<!foo)bar",
+    "unpass_positive_examples_three": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?<!foo)bar",
+    "unpass_positive_examples_four": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match the left and right position of the \".\"",
+    "ans_regex": "(?=\\.)|(?<=\\.)",
+    "matches": [
+        "Hello.world",
+        "This.is.a.test",
+        "123.456",
+        "I.have.a.dot.in.my.email@example.com",
+        "www.example.com",
+        "IP address: 192.168.1.1"
+    ],
+    "non_matches": [
+        "NoDots",
+        "12345A",
+        "dot at the end",
+        "dotot",
+        "otAtStart",
+        "Multipledotsinarow"
+    ],
+    "note": "部分匹配",
+    "id": 151,
+    "regex_one": "\\w\\.\\w",
+    "unpass_positive_examples_one": [
+        "Hello.world",
+        "This.is.a.test",
+        "123.456",
+        "I.have.a.dot.in.my.email@example.com",
+        "www.example.com",
+        "IP address: 192.168.1.1"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?=\\w\\.\\w)",
+    "unpass_positive_examples_two": [
+        "Hello.world",
+        "This.is.a.test",
+        "123.456",
+        "I.have.a.dot.in.my.email@example.com",
+        "www.example.com",
+        "IP address: 192.168.1.1"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<=\\w)\\.(?=\\w)",
+    "unpass_positive_examples_three": [
+        "Hello.world",
+        "This.is.a.test",
+        "123.456",
+        "I.have.a.dot.in.my.email@example.com",
+        "www.example.com",
+        "IP address: 192.168.1.1"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?<=\\w)\\.(?=\\w)",
+    "unpass_positive_examples_four": [
+        "Hello.world",
+        "This.is.a.test",
+        "123.456",
+        "I.have.a.dot.in.my.email@example.com",
+        "www.example.com",
+        "IP address: 192.168.1.1"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match the text between \"1***\" and \"2***\" or \"3***\" and \"4***\"",
+    "ans_regex": "(?<=1\\*\\*\\*\\s).*(?=\\s2\\*\\*\\*)|(?<=3\\*\\*\\*\\s).*(?=\\s4\\*\\*\\*)",
+    "matches": [
+        "1*** Text between 1*** and 2***",
+        "3** Some more text 4***",
+        "1*** This is a test 2***",
+        "3*** ABC12345DEF 4***",
+        "1*** Multiple lines of text\\nAnd more lines 2***",
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "non_matches": [
+        "0*** Not a match",
+        "10*** Not a match",
+        "This is a test 1***",
+        "Only starts with 1***",
+        "Only ends with 4***",
+        "No pattern present in the text"
+    ],
+    "note": null,
+    "id": 162,
+    "regex_one": "(?:1\\*{2,3}(.*?)2\\*{3}|3\\*{2,3}(.*?)4\\*{3})",
+    "unpass_positive_examples_one": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?:1\\*{2,3}([\\s\\S]*?)2\\*{3}|3\\*{2,3}([\\s\\S]*?)4\\*{3})",
+    "unpass_positive_examples_two": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?:1\\*{3}([\\s\\S]*?)2\\*{3}|3\\*{2,3}([\\s\\S]*?)4\\*{3})",
+    "unpass_positive_examples_three": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?:1\\*{3}([\\s\\S]*?)2\\*{3}|3\\*{3}([\\s\\S]*?)4\\*{3})",
+    "unpass_positive_examples_four": [
+        "3** Some more text 4***",
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match the text between \"d***\" and \"d***\". D is the digit which can be 1-4.",
+    "ans_regex": "(?<=1\\*\\*\\*\\s)(.*)(?=\\s2\\*\\*\\*).*?(?<=3\\*\\*\\*\\s)(.*)(?=\\s4\\*\\*\\*)",
+    "matches": [
+        "1*** Text between 1*** and 2***",
+        "3*** Some more text 4***",
+        "1*** This is a test 2***",
+        "3*** ABC12345DEF 4***",
+        "1*** Multiple lines of text\\nAnd more lines 2***",
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "non_matches": [
+        "0*** Not a match",
+        "10*** Not a match",
+        "This is a test 1***",
+        "Only starts with 1***",
+        "Only ends with 4***",
+        "No pattern present in the text"
+    ],
+    "note": null,
+    "id": 163,
+    "regex_one": "[1-4]\\*\\*\\*.*[1-4]\\*\\*\\*",
+    "unpass_positive_examples_one": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "[1-4]\\*\\*\\*[\\s\\S]*[1-4]\\*\\*\\*",
+    "unpass_positive_examples_two": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "[1-4]\\*\\*\\*[\\s\\S]*?[1-4]\\*\\*\\*",
+    "unpass_positive_examples_three": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "[1-4]\\*\\*\\*[\\s\\S]*[1-4]\\*\\*\\*",
+    "unpass_positive_examples_four": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match ONLY the part of the word after a qu",
+    "ans_regex": "(?<=\\bqu).*?\\b",
+    "matches": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "non_matches": [
+        "Quickest way to the city",
+        "She was inquisitive",
+        "I am not acquainted with that Quantum physics",
+        "Equator is an imaginary line",
+        "Quit smoking"
+    ],
+    "note": null,
+    "id": 164,
+    "regex_one": "(?<=\\bqu)[a-z]+",
+    "unpass_positive_examples_one": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<=\\b[Qq]u)[a-zA-Z]+",
+    "unpass_positive_examples_two": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<=\\b[Qq]u)[a-zA-Z]+",
+    "unpass_positive_examples_three": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?<=\\b[Qq]u)[a-zA-Z]+",
+    "unpass_positive_examples_four": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match the literal (128 Kbps) where it is not followed by (128 Kbps) anywhere after it",
+    "ans_regex": "\\(128 Kbps\\)(?!.*\\(128 Kbps\\))",
+    "matches": [
+        "Audio quality: (128 Kbps)",
+        "Song bitrate: (128 Kbps)",
+        "Video codec: H.264, Audio codec: (128 Kbps)",
+        "(128 Kbps) Stereo sound",
+        "Music (128 Kbps) format",
+        "(128 Kbps) audio stream"
+    ],
+    "non_matches": [
+        "(128 Kbs) (128 Kps)",
+        "(128 bps) music",
+        "(128 Kbps",
+        "(128 bps) and (256 Kbps)",
+        "(256 Kbps) audio quality",
+        "(192 Kbps) song",
+        "(128 Kps) and (192 Kbps) video"
+    ],
+    "note": null,
+    "id": 165,
+    "regex_one": "\\(128 Kbps\\)(?!.*\\(128 Kbps\\))",
+    "unpass_positive_examples_one": [
+        "Audio quality: (128 Kbps)",
+        "Song bitrate: (128 Kbps)",
+        "Video codec: H.264, Audio codec: (128 Kbps)",
+        "(128 Kbps) Stereo sound",
+        "Music (128 Kbps) format",
+        "(128 Kbps) audio stream"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "\\(128 Kbps\\)(?!.*\\(128 Kbps\\))",
+    "unpass_positive_examples_two": [
+        "Audio quality: (128 Kbps)",
+        "Song bitrate: (128 Kbps)",
+        "Video codec: H.264, Audio codec: (128 Kbps)",
+        "(128 Kbps) Stereo sound",
+        "Music (128 Kbps) format",
+        "(128 Kbps) audio stream"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\(128 Kbps\\)(?!.*\\(128 Kbps\\))",
+    "unpass_positive_examples_three": [
+        "Audio quality: (128 Kbps)",
+        "Song bitrate: (128 Kbps)",
+        "Video codec: H.264, Audio codec: (128 Kbps)",
+        "(128 Kbps) Stereo sound",
+        "Music (128 Kbps) format",
+        "(128 Kbps) audio stream"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\(128 Kbps\\)",
+    "unpass_positive_examples_four": [
+        "Audio quality: (128 Kbps)",
+        "Song bitrate: (128 Kbps)",
+        "Video codec: H.264, Audio codec: (128 Kbps)",
+        "(128 Kbps) Stereo sound",
+        "Music (128 Kbps) format",
+        "(128 Kbps) audio stream"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "matching the characters that are between the two lookarounds ((?<=class-) and (?=_sample)). And the extract characters is not a _ (based on the example) preceded by class- and succeded by _sample.",
+    "ans_regex": "(?<=class-)[^_]+(?=_sample)",
+    "matches": [
+        "class-example_sample",
+        "class-test_sample",
+        "class-123_sample",
+        "class-abcd_sample",
+        "class-xyz123_sample",
+        "class-abcdef_sample"
+    ],
+    "non_matches": [
+        "class-examplesample_extr",
+        "test_sample_class-example",
+        "sample_class-example",
+        "class-123_",
+        "_sample_classample",
+        "class-xzsample"
+    ],
+    "note": null,
+    "id": 166,
+    "regex_one": "(?<=class-)[^_]+(?=_sample)",
+    "unpass_positive_examples_one": [
+        "class-example_sample",
+        "class-test_sample",
+        "class-123_sample",
+        "class-abcd_sample",
+        "class-xyz123_sample",
+        "class-abcdef_sample"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<=class-)[^_]+(?=_sample)",
+    "unpass_positive_examples_two": [
+        "class-example_sample",
+        "class-test_sample",
+        "class-123_sample",
+        "class-abcd_sample",
+        "class-xyz123_sample",
+        "class-abcdef_sample"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<=class-)[^_]+(?=_sample)",
+    "unpass_positive_examples_three": [
+        "class-example_sample",
+        "class-test_sample",
+        "class-123_sample",
+        "class-abcd_sample",
+        "class-xyz123_sample",
+        "class-abcdef_sample"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?<=class-)[^_]+(?=_sample)",
+    "unpass_positive_examples_four": [
+        "class-example_sample",
+        "class-test_sample",
+        "class-123_sample",
+        "class-abcd_sample",
+        "class-xyz123_sample",
+        "class-abcdef_sample"
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match standalone single i.",
+    "ans_regex": "(?<=\\W)i(?=\\W)",
+    "matches": [
+        "This is an i in a sentence.",
+        "The word \"in\" has an i.",
+        "The letter 'i' is in the word.",
+        "(i)",
+        "i",
+        "\"i\""
+    ],
+    "non_matches": [
+        "This is not",
+        "The word \"inside\" has an",
+        "I'm not sure.",
+        "It's raining.",
+        "The word \"I\" is not matched.",
+        "Ii"
+    ],
+    "note": "部分匹配",
+    "id": 174,
+    "regex_one": "\\bi\\b",
+    "unpass_positive_examples_one": [
+        "This is an i in a sentence.",
+        "The word \"in\" has an i.",
+        "The letter 'i' is in the word.",
+        "(i)",
+        "\"i\""
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<!\\w)i(?!\\w)",
+    "unpass_positive_examples_two": [
+        "This is an i in a sentence.",
+        "The word \"in\" has an i.",
+        "The letter 'i' is in the word.",
+        "(i)",
+        "\"i\""
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\bi\\b",
+    "unpass_positive_examples_three": [
+        "This is an i in a sentence.",
+        "The word \"in\" has an i.",
+        "The letter 'i' is in the word.",
+        "(i)",
+        "\"i\""
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\bi\\b",
+    "unpass_positive_examples_four": [
+        "This is an i in a sentence.",
+        "The word \"in\" has an i.",
+        "The letter 'i' is in the word.",
+        "(i)",
+        "\"i\""
+    ],
+    "unpass_negative_examples_four": []
+},{
+    "nl": "match the color after \"Car: \"",
+    "ans_regex": "(?<=Car: )\\w+",
+    "matches": [
+        "Car: red",
+        "Car: blue",
+        "I have a Car: blue sedan.",
+        "The Car: blue is parked outside.",
+        "This is a short text.",
+        "Bus: red and Car: blue are available."
+    ],
+    "non_matches": [
+        "Bus: green",
+        "Cr: re",
+        "This is a longer text that exceeds the character limit.",
+        "Bus: red",
+        "Ca: lue",
+        "This is a ar: blue vehicle.",
+        "Bus: red and green"
+    ],
+    "note": "部分匹配",
+    "id": 187,
+    "regex_one": "Car: (\\w+)",
+    "unpass_positive_examples_one": [
+        "I have a Car: blue sedan.",
+        "The Car: blue is parked outside.",
+        "This is a short text.",
+        "Bus: red and Car: blue are available."
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "Car: (\\w+)",
+    "unpass_positive_examples_two": [
+        "I have a Car: blue sedan.",
+        "The Car: blue is parked outside.",
+        "This is a short text.",
+        "Bus: red and Car: blue are available."
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "Car: (\\w+)",
+    "unpass_positive_examples_three": [
+        "I have a Car: blue sedan.",
+        "The Car: blue is parked outside.",
+        "This is a short text.",
+        "Bus: red and Car: blue are available."
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "Car:\\s*(\\w+)",
+    "unpass_positive_examples_four": [
+        "I have a Car: blue sedan.",
+        "The Car: blue is parked outside.",
+        "This is a short text.",
+        "Bus: red and Car: blue are available."
+    ],
+    "unpass_negative_examples_four": []
+}]

@@ -1,0 +1,403 @@
+[
+    {
+        "nl": "match ONLY the part of the word after a qu",
+        "ans_regex": "(?<=\\bqu).*?\\b",
+        "matches": [
+            "quick",
+            "quite",
+            "quench",
+            "query",
+            "quicksand",
+            "quarterly"
+        ],
+        "non_matches": [
+            "Quickest way to the city",
+            "She was inquisitive",
+            "I am not acquainted with that Quantum physics",
+            "Equator is an imaginary line",
+            "Quit smoking"
+        ],
+        "note": null,
+        "id": 164,
+        "regex_one": "(?<=\\bqu)[a-z]+",
+        "unpass_positive_examples_one": [
+            "quick",
+            "quite",
+            "quench",
+            "query",
+            "quicksand",
+            "quarterly"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "(?<=\\b[Qq]u)[a-zA-Z]+",
+        "unpass_positive_examples_two": [
+            "quick",
+            "quite",
+            "quench",
+            "query",
+            "quicksand",
+            "quarterly"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "(?<=\\b[Qq]u)[a-zA-Z]+",
+        "unpass_positive_examples_three": [
+            "quick",
+            "quite",
+            "quench",
+            "query",
+            "quicksand",
+            "quarterly"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "(?<=\\b[Qq]u)[a-zA-Z]+",
+        "unpass_positive_examples_four": [
+            "quick",
+            "quite",
+            "quench",
+            "query",
+            "quicksand",
+            "quarterly"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "(?<=\\b[Qq]u)",
+            "[a-zA-Z]+"
+        ],
+        "regex_pass": "[a-zA-Z]+"
+    },
+    {
+        "nl": "match the left and right position of the \".\"",
+        "ans_regex": "(?=\\.)|(?<=\\.)",
+        "matches": [
+            "Hello.world",
+            "This.is.a.test",
+            "123.456",
+            "I.have.a.dot.in.my.email@example.com",
+            "www.example.com",
+            "IP address: 192.168.1.1"
+        ],
+        "non_matches": [
+            "NoDots",
+            "12345A",
+            "dot at the end",
+            "dotot",
+            "otAtStart",
+            "Multipledotsinarow"
+        ],
+        "note": "部分匹配",
+        "id": 151,
+        "regex_one": "\\w\\.\\w",
+        "unpass_positive_examples_one": [
+            "Hello.world",
+            "This.is.a.test",
+            "123.456",
+            "I.have.a.dot.in.my.email@example.com",
+            "www.example.com",
+            "IP address: 192.168.1.1"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "(?=\\w\\.\\w)",
+        "unpass_positive_examples_two": [
+            "Hello.world",
+            "This.is.a.test",
+            "123.456",
+            "I.have.a.dot.in.my.email@example.com",
+            "www.example.com",
+            "IP address: 192.168.1.1"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "(?<=\\w)\\.(?=\\w)",
+        "unpass_positive_examples_three": [
+            "Hello.world",
+            "This.is.a.test",
+            "123.456",
+            "I.have.a.dot.in.my.email@example.com",
+            "www.example.com",
+            "IP address: 192.168.1.1"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "(?<=\\w)\\.(?=\\w)",
+        "unpass_positive_examples_four": [
+            "Hello.world",
+            "This.is.a.test",
+            "123.456",
+            "I.have.a.dot.in.my.email@example.com",
+            "www.example.com",
+            "IP address: 192.168.1.1"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "(?<=\\w)",
+            "\\.",
+            "(?=\\w)"
+        ],
+        "refactor_pattern": "(?P<gap_0>.*)\\.(?=\\w)(?<=\\w)(?P<gap_1>.*)(?P<gap_2>.*)",
+        "regex_refactor": ".*\\w\\.\\w.*"
+    },
+    {
+        "nl": "matching the characters that are between the two lookarounds ((?<=class-) and (?=_sample)). And the extract characters is not a _ (based on the example) preceded by class- and succeded by _sample.",
+        "ans_regex": "(?<=class-)[^_]+(?=_sample)",
+        "matches": [
+            "class-example_sample",
+            "class-test_sample",
+            "class-123_sample",
+            "class-abcd_sample",
+            "class-xyz123_sample",
+            "class-abcdef_sample"
+        ],
+        "non_matches": [
+            "class-examplesample_extr",
+            "test_sample_class-example",
+            "sample_class-example",
+            "class-123_",
+            "_sample_classample",
+            "class-xzsample"
+        ],
+        "note": null,
+        "id": 166,
+        "regex_one": "(?<=class-)[^_]+(?=_sample)",
+        "unpass_positive_examples_one": [
+            "class-example_sample",
+            "class-test_sample",
+            "class-123_sample",
+            "class-abcd_sample",
+            "class-xyz123_sample",
+            "class-abcdef_sample"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "(?<=class-)[^_]+(?=_sample)",
+        "unpass_positive_examples_two": [
+            "class-example_sample",
+            "class-test_sample",
+            "class-123_sample",
+            "class-abcd_sample",
+            "class-xyz123_sample",
+            "class-abcdef_sample"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "(?<=class-)[^_]+(?=_sample)",
+        "unpass_positive_examples_three": [
+            "class-example_sample",
+            "class-test_sample",
+            "class-123_sample",
+            "class-abcd_sample",
+            "class-xyz123_sample",
+            "class-abcdef_sample"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "(?<=class-)[^_]+(?=_sample)",
+        "unpass_positive_examples_four": [
+            "class-example_sample",
+            "class-test_sample",
+            "class-123_sample",
+            "class-abcd_sample",
+            "class-xyz123_sample",
+            "class-abcdef_sample"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "(?<=class-)",
+            "[_]+",
+            "(?=_sample)"
+        ],
+        "refactor_pattern": "(?P<gap_0>.*)(?<=class-)(?P<gap_1>.*)[_]+(?=_sample)(?P<gap_2>.*)",
+        "regex_refactor": "^class-([^_]+)_sample$"
+    },
+    {
+        "nl": "match any 'r' that is preceded by two different vowels using (?<=...)r.",
+        "ans_regex": "(?<=a[eiou]|e[aiou]|i[aeou]|o[aeiu]|u[aeio])r",
+        "matches": [
+            "aer",
+            "eir",
+            "eroar",
+            "our",
+            "uor",
+            "aroar"
+        ],
+        "non_matches": [
+            "car",
+            "bar",
+            "far",
+            "door",
+            "drum",
+            "bat"
+        ],
+        "note": "部分匹配",
+        "id": 134,
+        "regex_one": "(?<=[aeiou](?!\\1)[aeiou])r",
+        "unpass_positive_examples_one": [
+            "aer",
+            "eir",
+            "eroar",
+            "our",
+            "uor",
+            "aroar"
+        ],
+        "unpass_negative_examples_one": [
+            "car",
+            "bar",
+            "far",
+            "door",
+            "drum",
+            "bat"
+        ],
+        "regex_two": "(?<=([aeiou])(?!\\1)[aeiou])r",
+        "unpass_positive_examples_two": [
+            "aer",
+            "eir",
+            "eroar",
+            "our",
+            "uor",
+            "aroar"
+        ],
+        "unpass_negative_examples_two": [
+            "car",
+            "bar",
+            "far",
+            "door",
+            "drum",
+            "bat"
+        ],
+        "regex_three": "(?<=[aeiou](?<![aeiou]\\1)[aeiou])r",
+        "unpass_positive_examples_three": [
+            "aer",
+            "eir",
+            "eroar",
+            "our",
+            "uor",
+            "aroar"
+        ],
+        "unpass_negative_examples_three": [
+            "car",
+            "bar",
+            "far",
+            "door",
+            "drum",
+            "bat"
+        ],
+        "regex_four": "(?<=([aeiou])(?!\\1)[aeiou])r",
+        "unpass_positive_examples_four": [],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "(?<=([aeiou])(?!\u0001)[aeiou])",
+            "r"
+        ],
+        "regex_pass": "[aeiou]+r(?:[aeiou]+r)*"
+    },
+    {
+        "nl": "match the text between \"d***\" and \"d***\". D is the digit which can be 1-4.",
+        "ans_regex": "(?<=1\\*\\*\\*\\s)(.*)(?=\\s2\\*\\*\\*).*?(?<=3\\*\\*\\*\\s)(.*)(?=\\s4\\*\\*\\*)",
+        "matches": [
+            "1*** Text between 1*** and 2***",
+            "3*** Some more text 4***",
+            "1*** This is a test 2***",
+            "3*** ABC12345DEF 4***",
+            "1*** Multiple lines of text\\nAnd more lines 2***",
+            "3*** Text with 1***\\nAnd 4***patterns"
+        ],
+        "non_matches": [
+            "0*** Not a match",
+            "10*** Not a match",
+            "This is a test 1***",
+            "Only starts with 1***",
+            "Only ends with 4***",
+            "No pattern present in the text"
+        ],
+        "note": null,
+        "id": 163,
+        "regex_one": "[1-4]\\*\\*\\*.*[1-4]\\*\\*\\*",
+        "unpass_positive_examples_one": [
+            "3*** Text with 1***\\nAnd 4***patterns"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "[1-4]\\*\\*\\*[\\s\\S]*[1-4]\\*\\*\\*",
+        "unpass_positive_examples_two": [
+            "3*** Text with 1***\\nAnd 4***patterns"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "[1-4]\\*\\*\\*[\\s\\S]*?[1-4]\\*\\*\\*",
+        "unpass_positive_examples_three": [
+            "3*** Text with 1***\\nAnd 4***patterns"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "[1-4]\\*\\*\\*[\\s\\S]*[1-4]\\*\\*\\*",
+        "unpass_positive_examples_four": [
+            "3*** Text with 1***\\nAnd 4***patterns"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "[1-4]",
+            "\\*\\*\\*",
+            "[\\s\\S]*",
+            "[1-4]",
+            "\\*\\*\\*"
+        ],
+        "regex_pass": "[1-4]\\*\\*\\*[\\s\\S]*[1-4]\\*\\*\\*[a-zA-Z]*"
+    },
+    {
+        "nl": "match ONLY the part of the word after a qu",
+        "ans_regex": "(?<=\\bqu).*?\\b",
+        "matches": [
+            "quick",
+            "quite",
+            "quench",
+            "query",
+            "quicksand",
+            "quarterly"
+        ],
+        "non_matches": [
+            "Quickest way to the city",
+            "She was inquisitive",
+            "I am not acquainted with that Quantum physics",
+            "Equator is an imaginary line",
+            "Quit smoking"
+        ],
+        "note": null,
+        "id": 164,
+        "regex_one": "(?<=\\bqu)[a-z]+",
+        "unpass_positive_examples_one": [
+            "quick",
+            "quite",
+            "quench",
+            "query",
+            "quicksand",
+            "quarterly"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "(?<=\\b[Qq]u)[a-zA-Z]+",
+        "unpass_positive_examples_two": [
+            "quick",
+            "quite",
+            "quench",
+            "query",
+            "quicksand",
+            "quarterly"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "(?<=\\b[Qq]u)[a-zA-Z]+",
+        "unpass_positive_examples_three": [
+            "quick",
+            "quite",
+            "quench",
+            "query",
+            "quicksand",
+            "quarterly"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "(?<=\\b[Qq]u)[a-zA-Z]+",
+        "unpass_positive_examples_four": [
+            "quick",
+            "quite",
+            "quench",
+            "query",
+            "quicksand",
+            "quarterly"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "(?<=\\b[Qq]u)",
+            "[a-zA-Z]+"
+        ],
+        "regex_pass": "qu[a-zA-Z]+"
+    }
+]

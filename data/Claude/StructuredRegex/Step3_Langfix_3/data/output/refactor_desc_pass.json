@@ -1,0 +1,194 @@
+[{
+    "description": "A line that does not begin with letters, but contains a capital letter. Do not end with a special character followed by a capital letter.",
+    "ans_regex": "((~([a-z].*))&(~(.*[-!@#$%^&*():;_,\\.=+{}|`~?<>][A-Z]))&(~([A-Z].*))&(.*([A-Z]).*)).*",
+    "matches": [
+        "@!@+x!;6=!K;",
+        ":,_Z#",
+        "@IL=*=.=a@69R@5s,",
+        "!2*,H^_!+._",
+        "*@f8Y@c",
+        "$!@=7P"
+    ],
+    "non_matches": [
+        "_ttgj60%7bot*",
+        "^s;#",
+        "An-^2&@2@^",
+        "D2:_&:",
+        "^qbr240",
+        "9kj8ov6t0vy3"
+    ],
+    "id": 61,
+    "regex_one": "^[^a-zA-Z][^A-Z]*[A-Z][^A-Z]*[^A-Za-z]?[^A-Z]$|^[^a-zA-Z][^A-Z]*[A-Z][^A-Z]*[A-Za-z]$",
+    "unpass_positive_examples_one": [
+        "@IL=*=.=a@69R@5s,",
+        "$!@=7P"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[^a-zA-Z].*[A-Z](?![^A-Za-z0-9]*$).*$",
+    "unpass_positive_examples_two": [
+        "@!@+x!;6=!K;",
+        ":,_Z#",
+        "!2*,H^_!+._",
+        "$!@=7P"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[^a-zA-Z].*[A-Z](?![^A-Za-z0-9]*[A-Z]\\s*$)",
+    "unpass_positive_examples_three": [
+        "@!@+x!;6=!K;",
+        ":,_Z#",
+        "@IL=*=.=a@69R@5s,",
+        "!2*,H^_!+._",
+        "*@f8Y@c"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[^a-zA-Z].*[A-Z](?![^A-Za-z0-9][A-Z]\\s*$)",
+    "unpass_positive_examples_four": [
+        "@!@+x!;6=!K;",
+        ":,_Z#",
+        "@IL=*=.=a@69R@5s,",
+        "!2*,H^_!+._",
+        "*@f8Y@c"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-zA-Z]",
+        ".*",
+        "[A-Z]",
+        "(?![A-Za-z0-9][A-Z]\\s*)"
+    ],
+    "refactor_pattern": ".*(?![A-Za-z0-9][A-Z]\\s*)[a-zA-Z][A-Z]",
+    "match_rate": 0.0,
+    "regex_refactor": "^[^A-Za-z].*[A-Z].*(?![^A-Za-z][A-Z]$)"
+},{
+    "description": "the string must begin with one or two letters followed by any of the following characters \".,+\" or \",_$\" then followed by one or two letters and ends with any of the following characters \".,+\" or \",_$\"",
+    "ans_regex": "[a-zA-Z]{1,2}(\\.,\\+|,_\\$)[a-zA-Z]{1,2}(\\.,\\+|,_\\$)",
+    "matches": [
+        "K,_$Sn,_$",
+        "cu.,+CN.,+",
+        "K,_$SW,_$",
+        "w.,+z,_$",
+        "cu.,+Co.,+",
+        "w.,+z.,+"
+    ],
+    "non_matches": [
+        "X,_$,_$",
+        "mYu.,+L.,+",
+        "zV$.hN.,+",
+        "X.,+,_$",
+        "p-=ZK.,+",
+        "Ez.,+,_$"
+    ],
+    "id": 559,
+    "regex_one": "^[a-zA-Z]{1,2}(?:,_\\$|\\.\\+)[a-zA-Z]{1,2}(?:,_\\$|\\.\\+)$",
+    "unpass_positive_examples_one": [
+        "cu.,+CN.,+",
+        "w.,+z,_$",
+        "cu.,+Co.,+",
+        "w.,+z.,+"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[a-zA-Z]{1,2}[.,+_$][a-zA-Z]{1,2}[.,+_$]$",
+    "unpass_positive_examples_two": [
+        "K,_$Sn,_$",
+        "cu.,+CN.,+",
+        "K,_$SW,_$",
+        "w.,+z,_$",
+        "cu.,+Co.,+",
+        "w.,+z.,+"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[a-zA-Z]{1,2}(.,+|,_\\$)[a-zA-Z]{1,2}(.,+|,_\\$)$",
+    "unpass_positive_examples_three": [
+        "cu.,+CN.,+",
+        "w.,+z,_$",
+        "cu.,+Co.,+",
+        "w.,+z.,+"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[a-zA-Z]{1,2}[.,+_$][a-zA-Z]{1,2}[.,+_$]$",
+    "unpass_positive_examples_four": [
+        "K,_$Sn,_$",
+        "cu.,+CN.,+",
+        "K,_$SW,_$",
+        "w.,+z,_$",
+        "cu.,+Co.,+",
+        "w.,+z.,+"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-zA-Z]{1,2}",
+        "[.,+_]",
+        "[a-zA-Z]{1,2}",
+        "[.,+_]"
+    ],
+    "refactor_pattern": "[a-zA-Z]{1,2}[a-zA-Z]{1,2}(?P<gap_0>.*)[.,+_][.,+_](?P<gap_1>.*)",
+    "match_rate": 0.3333333333333333,
+    "regex_refactor": "^[a-zA-Z]{1,2}(.,\\+|,_\\$)[a-zA-Z]{1,2}(.,\\+|,_\\$)$"
+},{
+    "description": "A list of 3 comma separated strings. The first and third string may contain letters and digits. The second string may contain letters and digits, the number of letters can't be 3 and the string cannot end with a digit.",
+    "ans_regex": "([a-zA-Z]|[0-9]){1,},(?!.*[a-zA-Z]{3}.*)(([a-zA-Z]|[0-9]){1,})(?<![0-9]),([a-zA-Z]|[0-9]){1,}",
+    "matches": [
+        "JqBOLTH,5q,Mos0ogeZ0",
+        "dbM,h,3",
+        "dbM,h,T",
+        "Rg,A,X",
+        "X8,v,773l21JU",
+        "h8gBa,MZ,D"
+    ],
+    "non_matches": [
+        "uH,46Jy3,Za6e4r",
+        "1,Hv1o5t7sg4,lEE",
+        "2u,4,MV0",
+        "M,VU8JE4,1u",
+        "Jr4m,2,5LS",
+        "SOk,aH1Pu4,iM4B"
+    ],
+    "id": 876,
+    "regex_one": "^[a-zA-Z0-9]+,(?!.*\\d$)(?!(?:[^a-zA-Z]*[a-zA-Z]){3}[^a-zA-Z]*$)[a-zA-Z0-9]+,[a-zA-Z0-9]+$",
+    "unpass_positive_examples_one": [
+        "JqBOLTH,5q,Mos0ogeZ0",
+        "dbM,h,3",
+        "h8gBa,MZ,D"
+    ],
+    "unpass_negative_examples_one": [
+        "uH,46Jy3,Za6e4r",
+        "1,Hv1o5t7sg4,lEE",
+        "M,VU8JE4,1u",
+        "Jr4m,2,5LS",
+        "SOk,aH1Pu4,iM4B"
+    ],
+    "regex_two": "^[a-zA-Z0-9]+,(?!.*\\d)(?!(?:[^a-zA-Z]*[a-zA-Z]){3}(?![a-zA-Z]))[a-zA-Z0-9]+,[a-zA-Z0-9]+$",
+    "unpass_positive_examples_two": [
+        "JqBOLTH,5q,Mos0ogeZ0",
+        "dbM,h,3",
+        "X8,v,773l21JU",
+        "h8gBa,MZ,D"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[a-zA-Z0-9]+,(?!(?:[^a-zA-Z]*[a-zA-Z]){3}(?![a-zA-Z]))[a-zA-Z0-9]*[a-zA-Z][a-zA-Z0-9]*,[a-zA-Z0-9]+$",
+    "unpass_positive_examples_three": [
+        "h8gBa,MZ,D"
+    ],
+    "unpass_negative_examples_three": [
+        "uH,46Jy3,Za6e4r",
+        "M,VU8JE4,1u",
+        "SOk,aH1Pu4,iM4B"
+    ],
+    "regex_four": "^[a-zA-Z0-9]+,(?!(?:[^0-9]*[a-zA-Z]){3}(?![a-zA-Z]))[a-zA-Z0-9]*[a-zA-Z],[a-zA-Z0-9]+$",
+    "unpass_positive_examples_four": [
+        "h8gBa,MZ,D"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-zA-Z0-9]+",
+        ",",
+        "(?!([0-9]*[a-zA-Z]){3}(?![a-zA-Z]))",
+        "[a-zA-Z0-9]*",
+        "[a-zA-Z]",
+        ",",
+        "[a-zA-Z0-9]+"
+    ],
+    "refactor_pattern": "[a-zA-Z0-9]+[a-zA-Z0-9]+(?P<gap_0>.*),,[a-zA-Z][a-zA-Z0-9]*(?!([0-9]*[a-zA-Z]){3}(?![a-zA-Z]))(?P<gap_1>.*)",
+    "match_rate": 0.0,
+    "regex_refactor": "^[a-zA-Z0-9]+,(?![a-zA-Z]{3}(?![a-zA-Z]))[a-zA-Z0-9]*[a-zA-Z],[a-zA-Z0-9]+$"
+}]
