@@ -1,0 +1,2649 @@
+[{
+    "nl": "match a character with all letters (including chinese) and some chosen punctuations (also including chinese)\n",
+    "ans_regex": "(:|[A-Z]|_|[a-z]|[\\xC0-\\xD6]|[\\xD8-\\xF6]|[\\xF8-\\u02FF]|[\\u0370-\\u037D]|[\\u037F-\\u1FFF]|[\\u200C-\\u200D]|[\\u2070-\\u218F]|[\\u2C00-\\u2FEF]|[\\u3001-\\uD7FF]|[\\uF900-\\uFDCF]|[\\uFDF0-\\uFFFD]|[\\u10000-\\uEFFFF])",
+    "matches": [
+        "�",
+        "_",
+        "b",
+        "Ͱ",
+        "῿",
+        "豈"
+    ],
+    "non_matches": [
+        "!",
+        "#",
+        "$",
+        "%",
+        "&",
+        "*"
+    ],
+    "note": null,
+    "id": 2,
+    "regex_one": "[\\p{L}_�Ͱ豈\\u1FFF]",
+    "consumption_one": {
+        "elapsed": 3.1527974605560303,
+        "prompt_tokens": 786,
+        "completion_tokens": 208,
+        "total_tokens": 994
+    },
+    "unpass_positive_examples_one": [
+        "�",
+        "_",
+        "b",
+        "Ͱ",
+        "῿",
+        "豈"
+    ],
+    "unpass_negative_examples_one": [
+        "!",
+        "#",
+        "$",
+        "%",
+        "&",
+        "*"
+    ],
+    "regex_two": "[\\p{L}_Ͱ豈\\u1FFF]",
+    "consumption_two": {
+        "elapsed": 4.12993049621582,
+        "prompt_tokens": 901,
+        "completion_tokens": 193,
+        "total_tokens": 1094
+    },
+    "unpass_positive_examples_two": [
+        "�",
+        "_",
+        "b",
+        "Ͱ",
+        "῿",
+        "豈"
+    ],
+    "unpass_negative_examples_two": [
+        "!",
+        "#",
+        "$",
+        "%",
+        "&",
+        "*"
+    ],
+    "regex_three": "[\\p{L}_Ͱ豈\\u1FFF\\uFFFD]",
+    "consumption_three": {
+        "elapsed": 3.0506887435913086,
+        "prompt_tokens": 940,
+        "completion_tokens": 203,
+        "total_tokens": 1143
+    },
+    "unpass_positive_examples_three": [
+        "�",
+        "_",
+        "b",
+        "Ͱ",
+        "῿",
+        "豈"
+    ],
+    "unpass_negative_examples_three": [
+        "!",
+        "#",
+        "$",
+        "%",
+        "&",
+        "*"
+    ],
+    "regex_four": "[\\p{L}_Ͱ豈\\u1FFF\\uFFFD]",
+    "consumption_four": {
+        "elapsed": 2.3961262702941895,
+        "prompt_tokens": 982,
+        "completion_tokens": 133,
+        "total_tokens": 1115
+    }
+},{
+    "nl": "match numbers in different scripts and formats, including full-width digits commonly used in East Asian languages and include an optional plus sign at the beginning, Integer or decimal values and a minimum of 5 digits (0-9 or full-width digits).",
+    "ans_regex": "[+0-9\\uFF10-\\uFF19]+(?:\\.[0-9\\uFF10-\\uFF19]*)?[0-9\\uFF10-\\uFF19]{5,}",
+    "matches": [
+        "22.011111111",
+        "+.55555",
+        "+.644444",
+        "５６685.９6２４9２4８",
+        "6.２１８５2７０５",
+        "22.01111"
+    ],
+    "non_matches": [
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "你好，世界",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "note": null,
+    "id": 11,
+    "regex_one": "\\+?(?:[0-9０-９]*\\.[0-9０-９]+|[0-9０-９]+\\.[0-9０-９]*|[0-9０-９]{5,})",
+    "consumption_one": {
+        "elapsed": 1.9694654941558838,
+        "prompt_tokens": 843,
+        "completion_tokens": 54,
+        "total_tokens": 897
+    },
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "12345"
+    ],
+    "regex_two": "\\+?(?:[0-9０-９]+\\.[0-9０-９]{4,}|[0-9０-９]{4,}\\.[0-9０-９]+|[0-9０-９]{6,})",
+    "consumption_two": {
+        "elapsed": 3.375464677810669,
+        "prompt_tokens": 994,
+        "completion_tokens": 269,
+        "total_tokens": 1263
+    },
+    "unpass_positive_examples_two": [
+        "+.55555",
+        "+.644444"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\+?(?:[0-9０-９]*\\.[0-9０-９]{5,}|[0-9０-９]{5,}\\.[0-9０-９]*|[0-9０-９]{5,})",
+    "consumption_three": {
+        "elapsed": 1.714759111404419,
+        "prompt_tokens": 1036,
+        "completion_tokens": 59,
+        "total_tokens": 1095
+    },
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "12345"
+    ],
+    "regex_four": "\\+?(?:(?:[0-9０-９]{1,}\\.[0-9０-９]{4,})|(?:[0-9０-９]{5,}\\.[0-9０-９]+))",
+    "consumption_four": {
+        "elapsed": 5.062620162963867,
+        "prompt_tokens": 989,
+        "completion_tokens": 281,
+        "total_tokens": 1270
+    }
+},{
+    "nl": "match any characters which is not included ASCII characters.",
+    "ans_regex": "[^\\u0000-\\u007F]+",
+    "matches": [
+        "身份",
+        "󔬑",
+        "򉅇򉅇",
+        "๐๗",
+        "๗",
+        "๙"
+    ],
+    "non_matches": [
+        "Hello",
+        "12345",
+        "English",
+        "!@#",
+        "Hello",
+        ","
+    ],
+    "note": null,
+    "id": 15,
+    "regex_one": "[^\\x00-\\x7F]",
+    "consumption_one": {
+        "elapsed": 1.4411838054656982,
+        "prompt_tokens": 832,
+        "completion_tokens": 12,
+        "total_tokens": 844
+    },
+    "unpass_positive_examples_one": [
+        "身份",
+        "򉅇򉅇",
+        "๐๗"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "javascript\n/[^\\x00-\\x7F]/u",
+    "consumption_two": {
+        "elapsed": 3.2669677734375,
+        "prompt_tokens": 702,
+        "completion_tokens": 253,
+        "total_tokens": 955
+    },
+    "unpass_positive_examples_two": [
+        "身份",
+        "󔬑",
+        "򉅇򉅇",
+        "๐๗",
+        "๗",
+        "๙"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "javascript\n/[^\\u0000-\\u007F]/u",
+    "consumption_three": {
+        "elapsed": 1.5185484886169434,
+        "prompt_tokens": 759,
+        "completion_tokens": 16,
+        "total_tokens": 775
+    },
+    "unpass_positive_examples_three": [
+        "身份",
+        "󔬑",
+        "򉅇򉅇",
+        "๐๗",
+        "๗",
+        "๙"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "javascript\n/[^\\x00-\\x7F]/u",
+    "consumption_four": {
+        "elapsed": 2.8062076568603516,
+        "prompt_tokens": 869,
+        "completion_tokens": 231,
+        "total_tokens": 1100
+    }
+},{
+    "nl": "match emoji using Unicode blocks and ES6.",
+    "ans_regex": "[\\u{1f300}-\\u{1f5ff}\\u{1f900}-\\u{1f9ff}\\u{1f600}-\\u{1f64f}\\u{1f680}-\\u{1f6ff}\\u{2600}-\\u{26ff}\\u{2700}-\\u{27bf}\\u{1f1e6}-\\u{1f1ff}\\u{1f191}-\\u{1f251}\\u{1f004}\\u{1f0cf}\\u{1f170}-\\u{1f171}\\u{1f17e}-\\u{1f17f}\\u{1f18e}\\u{3030}\\u{2b50}\\u{2b55}\\u{2934}-\\u{2935}\\u{2b05}-\\u{2b07}\\u{2b1b}-\\u{2b1c}\\u{3297}\\u{3299}\\u{303d}\\u{00a9}\\u{00ae}\\u{2122}\\u{23f3}\\u{24c2}\\u{23e9}-\\u{23ef}\\u{25b6}\\u{23f8}-\\u{23fa}]",
+    "matches": [
+        "🌍💰🕧👨👩",
+        "👧🤔🈂️",
+        "😘",
+        "☃♨️🗺️📄🐥⚒️🌀",
+        "🦁🈷️🈵🆚🀄",
+        "⭐️❤️➡️➰️⤴️➿️⭕️㊙️",
+        "🀄🃏🅱️🆎〰️⤵️⬜️〽️⭐️🆒⏩️©️Ⓜ️☪️☕️⏺️▶️®️™️⏳️"
+    ],
+    "non_matches": [
+        "Hello",
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "note": null,
+    "id": 17,
+    "regex_one": "/[\\p{Emoji}]/u",
+    "consumption_one": {
+        "elapsed": 2.310889959335327,
+        "prompt_tokens": 984,
+        "completion_tokens": 141,
+        "total_tokens": 1125
+    },
+    "unpass_positive_examples_one": [
+        "🌍💰🕧👨👩",
+        "👧🤔🈂️",
+        "😘",
+        "☃♨️🗺️📄🐥⚒️🌀",
+        "🦁🈷️🈵🆚🀄",
+        "⭐️❤️➡️➰️⤴️➿️⭕️㊙️",
+        "🀄🃏🅱️🆎〰️⤵️⬜️〽️⭐️🆒⏩️©️Ⓜ️☪️☕️⏺️▶️®️™️⏳️"
+    ],
+    "unpass_negative_examples_one": [
+        "Hello",
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "regex_two": "/[\\u{1F600}-\\u{1F64F}\\u{1F300}-\\u{1F5FF}\\u{1F680}-\\u{1F6FF}\\u{1F700}-\\u{1F77F}\\u{1F780}-\\u{1F7FF}\\u{1F800}-\\u{1F8FF}\\u{1F900}-\\u{1F9FF}\\u{1FA70}-\\u{1FAFF}\\u{2600}-\\u{26FF}\\u{2700}-\\u{27BF}\\u{2B50}\\u{2B55}\\u{2934}\\u{2935}\\u{3030}\\u{303D}\\u{3297}\\u{3299}\\u{1F004}\\u{1F0CF}\\u{1F18E}\\u{1F191}-\\u{1F19A}\\u{1F201}-\\u{1F251}\\u{1F004}\\u{1F0CF}\\u{1F300}-\\u{1F5FF}\\u{1F600}-\\u{1F64F}\\u{1F680}-\\u{1F6FF}\\u{1F700}-\\u{1F77F}\\u{1F780}-\\u{1F7FF}\\u{1F800}-\\u{1F8FF}\\u{1F900}-\\u{1F9FF}\\u{1FA70}-\\u{1FAFF}\\u{2600}-\\u{26FF}\\u{2700}-\\u{27BF}\\u{1F004}\\u{1F0CF}\\u{1F18E}\\u{1F191}-\\u{1F19A}\\u{1F201}-\\u{1F251}]/gu",
+    "consumption_two": {
+        "elapsed": 10.31770396232605,
+        "prompt_tokens": 1005,
+        "completion_tokens": 532,
+        "total_tokens": 1537
+    },
+    "unpass_positive_examples_two": [
+        "🌍💰🕧👨👩",
+        "👧🤔🈂️",
+        "😘",
+        "☃♨️🗺️📄🐥⚒️🌀",
+        "🦁🈷️🈵🆚🀄",
+        "⭐️❤️➡️➰️⤴️➿️⭕️㊙️",
+        "🀄🃏🅱️🆎〰️⤵️⬜️〽️⭐️🆒⏩️©️Ⓜ️☪️☕️⏺️▶️®️™️⏳️"
+    ],
+    "unpass_negative_examples_two": [
+        "Hello",
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "regex_three": "/(?:\\p{Emoji_Presentation}|\\p{Emoji}\\uFE0F)/gu",
+    "consumption_three": {
+        "elapsed": 1.2851834297180176,
+        "prompt_tokens": 1471,
+        "completion_tokens": 24,
+        "total_tokens": 1495
+    },
+    "unpass_positive_examples_three": [
+        "🌍💰🕧👨👩",
+        "👧🤔🈂️",
+        "😘",
+        "☃♨️🗺️📄🐥⚒️🌀",
+        "🦁🈷️🈵🆚🀄",
+        "⭐️❤️➡️➰️⤴️➿️⭕️㊙️",
+        "🀄🃏🅱️🆎〰️⤵️⬜️〽️⭐️🆒⏩️©️Ⓜ️☪️☕️⏺️▶️®️™️⏳️"
+    ],
+    "unpass_negative_examples_three": [
+        "Hello",
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "regex_four": "/\\p{Extended_Pictographic}/gu",
+    "consumption_four": {
+        "elapsed": 1.9489161968231201,
+        "prompt_tokens": 1064,
+        "completion_tokens": 152,
+        "total_tokens": 1216
+    }
+},{
+    "nl": "match all of the anchor tags and extract anchor text and URL",
+    "ans_regex": "[^<]*(<a href=\"([^\"]+)\">([^<]+)<\\/a>)",
+    "matches": [
+        "<a",
+        "href=\"123\">1</a>",
+        "<a",
+        "href=\"asdc\">1</a>",
+        "<a",
+        "href=\"asdc\">qefcv</a>",
+        "<a",
+        "href=\"fd2df\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">3411</a>"
+    ],
+    "non_matches": [
+        "jkfuird",
+        "1239374",
+        "AHSJXHU",
+        "hsjSHZ1",
+        "jf34UId",
+        "qwdfasfc"
+    ],
+    "note": null,
+    "id": 45,
+    "regex_one": "<a\\s+href=\"([^\"]+)\">([^<]+)</a>",
+    "consumption_one": {
+        "elapsed": 1.6839184761047363,
+        "prompt_tokens": 730,
+        "completion_tokens": 18,
+        "total_tokens": 748
+    },
+    "unpass_positive_examples_one": [
+        "<a",
+        "href=\"123\">1</a>",
+        "<a",
+        "href=\"asdc\">1</a>",
+        "<a",
+        "href=\"asdc\">qefcv</a>",
+        "<a",
+        "href=\"fd2df\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">3411</a>"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "<a\\s*[^>]*?href=\"([^\"]+)\"[^>]*?>([^<]+)</a>",
+    "consumption_two": {
+        "elapsed": 2.5406007766723633,
+        "prompt_tokens": 968,
+        "completion_tokens": 153,
+        "total_tokens": 1121
+    },
+    "unpass_positive_examples_two": [
+        "<a",
+        "href=\"123\">1</a>",
+        "<a",
+        "href=\"asdc\">1</a>",
+        "<a",
+        "href=\"asdc\">qefcv</a>",
+        "<a",
+        "href=\"fd2df\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">3411</a>"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "<a\\s*href=\"([^\"]+)\"[^>]*?>([^<]+)</a>",
+    "consumption_three": {
+        "elapsed": 3.7894299030303955,
+        "prompt_tokens": 975,
+        "completion_tokens": 205,
+        "total_tokens": 1180
+    },
+    "unpass_positive_examples_three": [
+        "<a",
+        "href=\"123\">1</a>",
+        "<a",
+        "href=\"asdc\">1</a>",
+        "<a",
+        "href=\"asdc\">qefcv</a>",
+        "<a",
+        "href=\"fd2df\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">qefcv</a>",
+        "<a",
+        "href=\"90sdqcv\">3411</a>"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "<a\\s*href=\"([^\"]+)\">([^<]+)<\\/a>",
+    "consumption_four": {
+        "elapsed": 3.4959142208099365,
+        "prompt_tokens": 961,
+        "completion_tokens": 231,
+        "total_tokens": 1192
+    }
+},{
+    "nl": "match only when the contained string is all number and can contains decimal point and thousand marker",
+    "ans_regex": "^-?[0-9][0-9,\\.]+$",
+    "matches": [
+        "1.3",
+        "123124.1123",
+        "1324345.3",
+        "-1.3",
+        "5623452",
+        "63867852.2"
+    ],
+    "non_matches": [
+        "2",
+        "-1",
+        "4",
+        "fe",
+        "efw21",
+        "34-"
+    ],
+    "note": null,
+    "id": 47,
+    "regex_one": "^-?\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?$",
+    "consumption_one": {
+        "elapsed": 2.498882293701172,
+        "prompt_tokens": 719,
+        "completion_tokens": 25,
+        "total_tokens": 744
+    },
+    "unpass_positive_examples_one": [
+        "123124.1123",
+        "1324345.3",
+        "5623452",
+        "63867852.2"
+    ],
+    "unpass_negative_examples_one": [
+        "2",
+        "-1",
+        "4"
+    ],
+    "regex_two": "^-?(?:\\d{1,3}(?:,\\d{3})*|\\d+)(?:\\.\\d+)?$",
+    "consumption_two": {
+        "elapsed": 1.31837797164917,
+        "prompt_tokens": 938,
+        "completion_tokens": 31,
+        "total_tokens": 969
+    },
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "2",
+        "-1",
+        "4"
+    ],
+    "regex_three": "^-?(?:\\d{1,3}(?:,\\d{3})+|\\d{1,3}(?:\\.\\d+))$",
+    "consumption_three": {
+        "elapsed": 1.5801076889038086,
+        "prompt_tokens": 801,
+        "completion_tokens": 78,
+        "total_tokens": 879
+    },
+    "unpass_positive_examples_three": [
+        "123124.1123",
+        "1324345.3",
+        "5623452",
+        "63867852.2"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^-?\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?$",
+    "consumption_four": {
+        "elapsed": 1.4249253273010254,
+        "prompt_tokens": 909,
+        "completion_tokens": 26,
+        "total_tokens": 935
+    }
+},{
+    "nl": "uses positive lookaheads to check for the presence of multiple words (\"word1,\" \"word2,\" and \"word3\") in a string. ",
+    "ans_regex": "^(?=.*word1)(?=.*word2)(?=.*word3).*$",
+    "matches": [
+        "这是word1的文本，也包含word2和word3。",
+        "word2在这个句子中是第二个，word1和word3也在其中。",
+        "word1,word2,和word3都在这个段落中。",
+        "这句话包含了word3和word2，然后才是word1。",
+        "word3、word1和word2都在这个文本中。",
+        "word2，word3，word1，还有其他一些文字。"
+    ],
+    "non_matches": [
+        "word1word2",
+        "There is only word1 in this text.",
+        "word3 and word1 are here, but not word.",
+        "word1 word3",
+        "word1word2word1word",
+        "No words are present in this text"
+    ],
+    "note": null,
+    "id": 52,
+    "regex_one": "(?=.*\\bword1\\b)(?=.*\\bword2\\b)(?=.*\\bword3\\b)",
+    "consumption_one": {
+        "elapsed": 1.2171409130096436,
+        "prompt_tokens": 958,
+        "completion_tokens": 27,
+        "total_tokens": 985
+    },
+    "unpass_positive_examples_one": [
+        "这是word1的文本，也包含word2和word3。",
+        "word2在这个句子中是第二个，word1和word3也在其中。",
+        "word1,word2,和word3都在这个段落中。",
+        "这句话包含了word3和word2，然后才是word1。",
+        "word3、word1和word2都在这个文本中。",
+        "word2，word3，word1，还有其他一些文字。"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?=.*word1)(?=.*word2)(?=.*word3)",
+    "consumption_two": {
+        "elapsed": 3.9441440105438232,
+        "prompt_tokens": 1034,
+        "completion_tokens": 102,
+        "total_tokens": 1136
+    },
+    "unpass_positive_examples_two": [
+        "这是word1的文本，也包含word2和word3。",
+        "word2在这个句子中是第二个，word1和word3也在其中。",
+        "word1,word2,和word3都在这个段落中。",
+        "这句话包含了word3和word2，然后才是word1。",
+        "word3、word1和word2都在这个文本中。",
+        "word2，word3，word1，还有其他一些文字。"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?=.*\\bword1\\b)(?=.*\\bword2\\b)(?=.*\\bword3\\b)",
+    "consumption_three": {
+        "elapsed": 3.2408640384674072,
+        "prompt_tokens": 897,
+        "completion_tokens": 121,
+        "total_tokens": 1018
+    },
+    "unpass_positive_examples_three": [
+        "这是word1的文本，也包含word2和word3。",
+        "word2在这个句子中是第二个，word1和word3也在其中。",
+        "word1,word2,和word3都在这个段落中。",
+        "这句话包含了word3和word2，然后才是word1。",
+        "word3、word1和word2都在这个文本中。",
+        "word2，word3，word1，还有其他一些文字。"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?=.*word1)(?=.*word2)(?=.*word3)",
+    "consumption_four": {
+        "elapsed": 2.524785280227661,
+        "prompt_tokens": 1092,
+        "completion_tokens": 122,
+        "total_tokens": 1214
+    }
+},{
+    "nl": "match all lines starting with white space and ending with carriage return (in this case a windows crlf)",
+    "ans_regex": "^[ \\t]*$\\r?\\n",
+    "matches": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "non_matches": [
+        "abc",
+        "123\\r\\n",
+        "\\tabc\\r\\n",
+        "\\r\\n\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\nabc",
+        "\\t\\r\\n\\t\\r\\n"
+    ],
+    "note": null,
+    "id": 61,
+    "regex_one": "^[ \\t]*\\r\\n$",
+    "consumption_one": {
+        "elapsed": 1.2256526947021484,
+        "prompt_tokens": 863,
+        "completion_tokens": 11,
+        "total_tokens": 874
+    },
+    "unpass_positive_examples_one": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[ \\t]*\\\\r\\\\n$",
+    "consumption_two": {
+        "elapsed": 3.2665414810180664,
+        "prompt_tokens": 843,
+        "completion_tokens": 144,
+        "total_tokens": 987
+    },
+    "unpass_positive_examples_two": [
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[ \\t]*\\r\\n$",
+    "consumption_three": {
+        "elapsed": 2.2049756050109863,
+        "prompt_tokens": 951,
+        "completion_tokens": 94,
+        "total_tokens": 1045
+    },
+    "unpass_positive_examples_three": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[ \\t]*\\r?\\n$",
+    "consumption_four": {
+        "elapsed": 2.6693766117095947,
+        "prompt_tokens": 929,
+        "completion_tokens": 209,
+        "total_tokens": 1138
+    }
+},{
+    "nl": "matches strings that contain both \"Jack\" and \"James\" as whole words, regardless of their order within the string.",
+    "ans_regex": "^(?=.*\\bJack\\b)(?=.*\\bJames\\b).*$",
+    "matches": [
+        "Jack and James are friends.",
+        "James, John, and Jack went to the park.",
+        "Jack is taller than James.",
+        "James and Jack are the best.",
+        "Jack and James.",
+        "Hello, my name is James, and this is Jack."
+    ],
+    "non_matches": [
+        "jack's friend is not James.",
+        "john and Jill went to the store, not james and Jack.",
+        "jackie is not James or jack.",
+        "JJames and Jack.",
+        "JackandJames.",
+        "No names mentioned."
+    ],
+    "note": null,
+    "id": 68,
+    "regex_one": "(?=.*\\bJack\\b)(?=.*\\bJames\\b)",
+    "consumption_one": {
+        "elapsed": 4.928313732147217,
+        "prompt_tokens": 804,
+        "completion_tokens": 17,
+        "total_tokens": 821
+    },
+    "unpass_positive_examples_one": [
+        "Jack and James are friends.",
+        "James, John, and Jack went to the park.",
+        "Jack is taller than James.",
+        "James and Jack are the best.",
+        "Jack and James.",
+        "Hello, my name is James, and this is Jack."
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?i)(?=.*\\bJack\\b)(?=.*\\bJames\\b)",
+    "consumption_two": {
+        "elapsed": 1.2179980278015137,
+        "prompt_tokens": 752,
+        "completion_tokens": 21,
+        "total_tokens": 773
+    },
+    "unpass_positive_examples_two": [
+        "Jack and James are friends.",
+        "James, John, and Jack went to the park.",
+        "Jack is taller than James.",
+        "James and Jack are the best.",
+        "Jack and James.",
+        "Hello, my name is James, and this is Jack."
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?i)(?=.*\\bJack\\b(?=\\W|$))(?=.*\\bJames\\b(?=\\W|$))",
+    "consumption_three": {
+        "elapsed": 2.077406406402588,
+        "prompt_tokens": 976,
+        "completion_tokens": 153,
+        "total_tokens": 1129
+    },
+    "unpass_positive_examples_three": [
+        "Jack and James are friends.",
+        "James, John, and Jack went to the park.",
+        "Jack is taller than James.",
+        "James and Jack are the best.",
+        "Jack and James.",
+        "Hello, my name is James, and this is Jack."
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?i)(?=.*\\bJack\\b)(?=.*\\bJames\\b)",
+    "consumption_four": {
+        "elapsed": 1.3553056716918945,
+        "prompt_tokens": 1038,
+        "completion_tokens": 20,
+        "total_tokens": 1058
+    }
+},{
+    "nl": "match validated email address in JavaScript",
+    "ans_regex": "^(([^<>()[\\]\\\\.,;:\\s@\"]+(\\.[^<>()[\\]\\\\.,;:\\s@\"]+)*)|.(\".+\"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$",
+    "matches": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "non_matches": [
+        "invalid.email",
+        "missingat@examplecom",
+        "@domain.com",
+        "user@subdomain",
+        "user@.com",
+        "user@website."
+    ],
+    "note": null,
+    "id": 76,
+    "regex_one": "/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/",
+    "consumption_one": {
+        "elapsed": 1.3514790534973145,
+        "prompt_tokens": 738,
+        "completion_tokens": 36,
+        "total_tokens": 774
+    },
+    "unpass_positive_examples_one": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/",
+    "consumption_two": {
+        "elapsed": 5.804680347442627,
+        "prompt_tokens": 903,
+        "completion_tokens": 144,
+        "total_tokens": 1047
+    },
+    "unpass_positive_examples_two": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/",
+    "consumption_three": {
+        "elapsed": 3.061631202697754,
+        "prompt_tokens": 997,
+        "completion_tokens": 164,
+        "total_tokens": 1161
+    },
+    "unpass_positive_examples_three": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/",
+    "consumption_four": {
+        "elapsed": 4.484116315841675,
+        "prompt_tokens": 875,
+        "completion_tokens": 269,
+        "total_tokens": 1144
+    }
+},{
+    "nl": "match the line does not contain red, green or blue anywhere in it but contains the word \"engine\" but without any of those colors",
+    "ans_regex": "^(?!.*(red|green|blue)).*engine",
+    "matches": [
+        "search",
+        "engine",
+        "game",
+        "engine",
+        "jet",
+        "engine",
+        "steam",
+        "engine",
+        "car",
+        "engine",
+        "rocket",
+        "engine"
+    ],
+    "non_matches": [
+        "red",
+        "green",
+        "blue",
+        "greenery",
+        "reddish",
+        "blueberry"
+    ],
+    "note": null,
+    "id": 100,
+    "regex_one": "^(?=.*\\bengine\\b)(?!.*\\b(?:red|green|blue)\\b).*",
+    "consumption_one": {
+        "elapsed": 1.924748182296753,
+        "prompt_tokens": 703,
+        "completion_tokens": 25,
+        "total_tokens": 728
+    },
+    "unpass_positive_examples_one": [
+        "search",
+        "game",
+        "jet",
+        "steam",
+        "car",
+        "rocket"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?:(?!.*\\b(?:red|green|blue)\\b).*$|.*\\bengine\\b.*)$",
+    "consumption_two": {
+        "elapsed": 4.088618040084839,
+        "prompt_tokens": 779,
+        "completion_tokens": 284,
+        "total_tokens": 1063
+    },
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "greenery",
+        "reddish",
+        "blueberry"
+    ],
+    "regex_three": "^(?=.*\\bengine\\b)(?!.*(?:red|green|blue)).*$",
+    "consumption_three": {
+        "elapsed": 6.577112674713135,
+        "prompt_tokens": 831,
+        "completion_tokens": 196,
+        "total_tokens": 1027
+    },
+    "unpass_positive_examples_three": [
+        "search",
+        "game",
+        "jet",
+        "steam",
+        "car",
+        "rocket"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "Given that the positive examples such as 'search', 'game', 'jet', 'steam', 'car', 'rocket' are meant to be matched only when they are paired with 'engine', the examples need to be adjusted to include \"engine\" in the context you want. However, based on your description, the  should match any line containing \"engine\" without any of those colors. Here is the corrected regular expression:",
+    "consumption_four": {
+        "elapsed": 4.459233522415161,
+        "prompt_tokens": 753,
+        "completion_tokens": 299,
+        "total_tokens": 1052
+    }
+},{
+    "nl": "match Unicode characters",
+    "ans_regex": "^\\p{L}+$",
+    "matches": [
+        "Hello",
+        "Привет",
+        "こんにちは",
+        "Bonjour",
+        "Cześć",
+        "Χαίρετε"
+    ],
+    "non_matches": [
+        "12345",
+        "Hello123",
+        "Mixed123Text",
+        "special-character!",
+        "email@example.com",
+        "ThisIsCamelCase1"
+    ],
+    "note": null,
+    "id": 102,
+    "regex_one": "",
+    "consumption_one": {
+        "elapsed": 187.7587492465973,
+        "prompt_tokens": 768,
+        "completion_tokens": 16384,
+        "total_tokens": 17152
+    },
+    "unpass_positive_examples_one": [
+        "Hello",
+        "Привет",
+        "こんにちは",
+        "Bonjour",
+        "Cześć",
+        "Χαίρετε"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "/^\\p{L}+$/u",
+    "consumption_two": {
+        "elapsed": 2.6390151977539062,
+        "prompt_tokens": 807,
+        "completion_tokens": 117,
+        "total_tokens": 924
+    },
+    "unpass_positive_examples_two": [
+        "Hello",
+        "Привет",
+        "こんにちは",
+        "Bonjour",
+        "Cześć",
+        "Χαίρετε"
+    ],
+    "unpass_negative_examples_two": [
+        "12345",
+        "Hello123",
+        "Mixed123Text",
+        "special-character!",
+        "email@example.com",
+        "ThisIsCamelCase1"
+    ],
+    "regex_three": "/^\\p{L}+$/u",
+    "consumption_three": {
+        "elapsed": 4.451889276504517,
+        "prompt_tokens": 746,
+        "completion_tokens": 148,
+        "total_tokens": 894
+    },
+    "unpass_positive_examples_three": [
+        "Hello",
+        "Привет",
+        "こんにちは",
+        "Bonjour",
+        "Cześć",
+        "Χαίρετε"
+    ],
+    "unpass_negative_examples_three": [
+        "12345",
+        "Hello123",
+        "Mixed123Text",
+        "special-character!",
+        "email@example.com",
+        "ThisIsCamelCase1"
+    ],
+    "regex_four": "/^[\\p{L}]+$/u",
+    "consumption_four": {
+        "elapsed": 5.296193599700928,
+        "prompt_tokens": 868,
+        "completion_tokens": 203,
+        "total_tokens": 1071
+    }
+},{
+    "nl": "match strings that are composed entirely of alphabetic characters, whether they are uppercase or lowercase, from the beginning to the end of the string.",
+    "ans_regex": "\\A[[:alpha:]]+\\z",
+    "matches": [
+        "Hello",
+        "World",
+        "OpenAI",
+        "GPT",
+        "Example",
+        "Text"
+    ],
+    "non_matches": [
+        "12345",
+        "Hello123",
+        "Mixed123Text",
+        "special-character!",
+        "email@example.com",
+        "ThisIsCamelCase"
+    ],
+    "note": null,
+    "id": 103,
+    "regex_one": "^[a-zA-Z]+$",
+    "consumption_one": {
+        "elapsed": 1.2278797626495361,
+        "prompt_tokens": 835,
+        "completion_tokens": 10,
+        "total_tokens": 845
+    },
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "ThisIsCamelCase"
+    ],
+    "regex_two": "^(?:[a-z]+|[A-Z]+)$",
+    "consumption_two": {
+        "elapsed": 3.0061466693878174,
+        "prompt_tokens": 665,
+        "completion_tokens": 198,
+        "total_tokens": 863
+    },
+    "unpass_positive_examples_two": [
+        "Hello",
+        "World",
+        "OpenAI",
+        "Example",
+        "Text"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[a-zA-Z]+$",
+    "consumption_three": {
+        "elapsed": 1.1839489936828613,
+        "prompt_tokens": 725,
+        "completion_tokens": 10,
+        "total_tokens": 735
+    },
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "ThisIsCamelCase"
+    ],
+    "regex_four": "^(?:[a-z]+|[A-Z]+)$",
+    "consumption_four": {
+        "elapsed": 6.5303356647491455,
+        "prompt_tokens": 651,
+        "completion_tokens": 264,
+        "total_tokens": 915
+    }
+},{
+    "nl": "match strings that consist of zero or more non-whitespace characters from the beginning of the string. ",
+    "ans_regex": "^\\S*",
+    "matches": [
+        "Hello",
+        "World",
+        "3.12345",
+        "ThisIsAString",
+        "123_ABC",
+        "特殊字符!"
+    ],
+    "non_matches": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "note": null,
+    "id": 104,
+    "regex_one": "^\\S*",
+    "consumption_one": {
+        "elapsed": 1.018467664718628,
+        "prompt_tokens": 774,
+        "completion_tokens": 6,
+        "total_tokens": 780
+    },
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "regex_two": "^\\S+",
+    "consumption_two": {
+        "elapsed": 1.0696086883544922,
+        "prompt_tokens": 729,
+        "completion_tokens": 6,
+        "total_tokens": 735
+    },
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "regex_three": "^\\S*",
+    "consumption_three": {
+        "elapsed": 4.142549753189087,
+        "prompt_tokens": 910,
+        "completion_tokens": 146,
+        "total_tokens": 1056
+    },
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "regex_four": "^\\S+$",
+    "consumption_four": {
+        "elapsed": 1.6973638534545898,
+        "prompt_tokens": 803,
+        "completion_tokens": 7,
+        "total_tokens": 810
+    }
+},{
+    "nl": "capture the first sequence of non-whitespace characters at the beginning of the string.",
+    "ans_regex": "^([\\S]+)",
+    "matches": [
+        "Hello",
+        "World",
+        "3.12345",
+        "ThisIsAString",
+        "123_ABC",
+        "特殊字符!"
+    ],
+    "non_matches": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "note": null,
+    "id": 105,
+    "regex_one": "^\\S+",
+    "consumption_one": {
+        "elapsed": 6.4432830810546875,
+        "prompt_tokens": 836,
+        "completion_tokens": 6,
+        "total_tokens": 842
+    },
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "regex_two": "^\\S+",
+    "consumption_two": {
+        "elapsed": 3.9890875816345215,
+        "prompt_tokens": 864,
+        "completion_tokens": 169,
+        "total_tokens": 1033
+    },
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "regex_three": "^\\S+",
+    "consumption_three": {
+        "elapsed": 4.5068981647491455,
+        "prompt_tokens": 788,
+        "completion_tokens": 227,
+        "total_tokens": 1015
+    },
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "\\r\\n",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t\\t\\t\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t\\r\\n",
+        "\\t",
+        "\\t",
+        "\\t",
+        "\\r\\n"
+    ],
+    "regex_four": "^\\S+",
+    "consumption_four": {
+        "elapsed": 3.330544948577881,
+        "prompt_tokens": 813,
+        "completion_tokens": 237,
+        "total_tokens": 1050
+    }
+},{
+    "nl": "match first and last name and support international names with super sweet unicode",
+    "ans_regex": "^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$",
+    "matches": [
+        "Hello,",
+        "World",
+        "Café",
+        "Björn",
+        "Żółć",
+        "José"
+    ],
+    "non_matches": [
+        "12345",
+        "Special!",
+        "email@example.com",
+        "This_is_text",
+        "你好",
+        "word_with_underscore"
+    ],
+    "note": null,
+    "id": 107,
+    "regex_one": "(?i)\\b[\\p{L}]+\\b",
+    "consumption_one": {
+        "elapsed": 1.497473955154419,
+        "prompt_tokens": 781,
+        "completion_tokens": 16,
+        "total_tokens": 797
+    },
+    "unpass_positive_examples_one": [
+        "Hello,",
+        "World",
+        "Café",
+        "Björn",
+        "Żółć",
+        "José"
+    ],
+    "unpass_negative_examples_one": [
+        "12345",
+        "Special!",
+        "email@example.com",
+        "This_is_text",
+        "你好",
+        "word_with_underscore"
+    ],
+    "regex_two": "(?i)\\b[\\p{L}\\p{M}]+(?:['-][\\p{L}\\p{M}]+)*\\b",
+    "consumption_two": {
+        "elapsed": 8.766751289367676,
+        "prompt_tokens": 836,
+        "completion_tokens": 259,
+        "total_tokens": 1095
+    },
+    "unpass_positive_examples_two": [
+        "Hello,",
+        "World",
+        "Café",
+        "Björn",
+        "Żółć",
+        "José"
+    ],
+    "unpass_negative_examples_two": [
+        "12345",
+        "Special!",
+        "email@example.com",
+        "This_is_text",
+        "你好",
+        "word_with_underscore"
+    ],
+    "regex_three": "(?i)\\b[\\p{L}\\p{M}]+(?:['-][\\p{L}\\p{M}]+)*\\b(?=[^\\w]|$)",
+    "consumption_three": {
+        "elapsed": 2.4206812381744385,
+        "prompt_tokens": 996,
+        "completion_tokens": 42,
+        "total_tokens": 1038
+    },
+    "unpass_positive_examples_three": [
+        "Hello,",
+        "World",
+        "Café",
+        "Björn",
+        "Żółć",
+        "José"
+    ],
+    "unpass_negative_examples_three": [
+        "12345",
+        "Special!",
+        "email@example.com",
+        "This_is_text",
+        "你好",
+        "word_with_underscore"
+    ],
+    "regex_four": "(?i)\\b[\\p{L}\\p{M}]+(?:['-][\\p{L}\\p{M}]+)*\\b(?![\\w_])",
+    "consumption_four": {
+        "elapsed": 3.3291897773742676,
+        "prompt_tokens": 1046,
+        "completion_tokens": 256,
+        "total_tokens": 1302
+    }
+},{
+    "nl": "match only lines beginning with stop",
+    "ans_regex": "^stop.*",
+    "matches": [
+        "stop",
+        "stopsign",
+        "stopwatch",
+        "stoplight",
+        "stopandgo",
+        "stopmotion"
+    ],
+    "non_matches": [
+        "it",
+        "now",
+        "here",
+        "the",
+        "car",
+        "sign"
+    ],
+    "note": null,
+    "id": 110,
+    "regex_one": "^stop",
+    "consumption_one": {
+        "elapsed": 3.3966925144195557,
+        "prompt_tokens": 696,
+        "completion_tokens": 6,
+        "total_tokens": 702
+    },
+    "unpass_positive_examples_one": [
+        "stopsign",
+        "stopwatch",
+        "stoplight",
+        "stopandgo",
+        "stopmotion"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^stop",
+    "consumption_two": {
+        "elapsed": 1.2041699886322021,
+        "prompt_tokens": 655,
+        "completion_tokens": 6,
+        "total_tokens": 661
+    },
+    "unpass_positive_examples_two": [
+        "stopsign",
+        "stopwatch",
+        "stoplight",
+        "stopandgo",
+        "stopmotion"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^\\s*stop\n```\n\nThis version allows for optional leading whitespace before \"stop\". If leading spaces are not a concern, and the strings are correctly treated as separate lines, `^stop` should work.\n\nPlease verify that your testing setup treats each string as a separate line and that there are no unexpected leading characters. If the issue persists after ensuring correct setup, use the adjusted  with optional leading whitespace handling.\n\nIf you need the  adjusted for your specific setup without any assumptions:\n\n```\n^stop",
+    "consumption_three": {
+        "elapsed": 3.6856465339660645,
+        "prompt_tokens": 693,
+        "completion_tokens": 286,
+        "total_tokens": 979
+    },
+    "unpass_positive_examples_three": [
+        "stop",
+        "stopsign",
+        "stopwatch",
+        "stoplight",
+        "stopandgo",
+        "stopmotion"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^\\s*stop",
+    "consumption_four": {
+        "elapsed": 1.151928424835205,
+        "prompt_tokens": 777,
+        "completion_tokens": 8,
+        "total_tokens": 785
+    }
+},{
+    "nl": "matches a string that consists of a comma-separated list of unique numbers between 1 and 20. ",
+    "ans_regex": "^(?:(0[1-9]|[1-9]|1[0-9]|20),(?!.*\\b\\1\\b))*(?:0[1-9]|[1-9]|1[0-9]|20)$",
+    "matches": [
+        "1,2,3,4",
+        "9,8,7,6,5,4,3,2,1",
+        "5,15,10,20",
+        "6",
+        "20",
+        "11,12,13,14,15,16,17,18,19,20"
+    ],
+    "non_matches": [
+        "1,2,3,3,4",
+        "10,10,20,30",
+        "5,15,10,20,5",
+        "0",
+        "21",
+        "1,2,2,3,4,5,6,7,8,9,10"
+    ],
+    "note": null,
+    "id": 123,
+    "regex_one": "^(?:(?:1[0-9]|20|[1-9]),)*(?:1[0-9]|20|[1-9])$",
+    "consumption_one": {
+        "elapsed": 10.689604043960571,
+        "prompt_tokens": 844,
+        "completion_tokens": 390,
+        "total_tokens": 1234
+    },
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "1,2,3,3,4",
+        "5,15,10,20,5",
+        "1,2,2,3,4,5,6,7,8,9,10"
+    ],
+    "regex_two": "^(?:(?:1[0-9]|20|[1-9]),)*(?:1[0-9]|20|[1-9])$\n```\n\nFor the task of ensuring uniqueness, you will need to utilize a programming language. Here's a conceptual example in Python:\n\n```\ndef is_unique_number_list(s):\n    numbers = s.split(',')\n    number_set = set(numbers)\n    return (\n        len(numbers) == len(number_set)  # Check for uniqueness\n        and all(1 <= int(n) <= 20 for n in numbers)  # Check range\n    )\n\n# Test examples\nprint(is_unique_number_list('1,2,3,4'))  # True\nprint(is_unique_number_list('1,2,3,3,4'))  # False",
+    "consumption_two": {
+        "elapsed": 5.824370861053467,
+        "prompt_tokens": 868,
+        "completion_tokens": 261,
+        "total_tokens": 1129
+    },
+    "unpass_positive_examples_two": [
+        "1,2,3,4",
+        "9,8,7,6,5,4,3,2,1",
+        "5,15,10,20",
+        "6",
+        "20",
+        "11,12,13,14,15,16,17,18,19,20"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?:1[0-9]|20|[1-9])(,(?:1[0-9]|20|[1-9]))*$",
+    "consumption_three": {
+        "elapsed": 8.402214765548706,
+        "prompt_tokens": 1085,
+        "completion_tokens": 343,
+        "total_tokens": 1428
+    },
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "1,2,3,3,4",
+        "5,15,10,20,5",
+        "1,2,2,3,4,5,6,7,8,9,10"
+    ],
+    "regex_four": "^(?:1[0-9]|20|[1-9])(,(?:1[0-9]|20|[1-9]))*$\n```\n\nTo enforce uniqueness, you would need to split the string by commas and check if all numbers are unique using a programming language. Here's an example of how you might implement this in Python:\n\n```\nimport re\n\ndef is_valid_list(s):\n     = r\"^(?:1[0-9]|20|[1-9])(,(?:1[0-9]|20|[1-9]))*$\"\n    if re.match(, s):\n        numbers = s.split(',')\n        if len(numbers) == len(set(numbers)):  # Check for uniqueness\n            return True\n    return False\n\n# Test examples\nprint(is_valid_list('1,2,3,4'))  # True\nprint(is_valid_list('1,2,3,3,4'))  # False",
+    "consumption_four": {
+        "elapsed": 2.758723020553589,
+        "prompt_tokens": 863,
+        "completion_tokens": 279,
+        "total_tokens": 1142
+    }
+},{
+    "nl": "match anything not starting with \"foo\"",
+    "ans_regex": "^(?!foo).*$",
+    "matches": [
+        "bar",
+        "baz",
+        "qux",
+        "hello",
+        "world",
+        "test",
+        "this",
+        "is",
+        "a",
+        "long",
+        "sentence",
+        "without",
+        "foo"
+    ],
+    "non_matches": [
+        "foo",
+        "foobar",
+        "foofoo",
+        "foobar",
+        "foobaz",
+        "fooa"
+    ],
+    "note": null,
+    "id": 126,
+    "regex_one": "^(?!foo).*",
+    "consumption_one": {
+        "elapsed": 2.202319622039795,
+        "prompt_tokens": 681,
+        "completion_tokens": 8,
+        "total_tokens": 689
+    },
+    "unpass_positive_examples_one": [
+        "foo"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?!foo).*",
+    "consumption_two": {
+        "elapsed": 3.4473180770874023,
+        "prompt_tokens": 638,
+        "completion_tokens": 209,
+        "total_tokens": 847
+    },
+    "unpass_positive_examples_two": [
+        "foo"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^foo.*",
+    "consumption_three": {
+        "elapsed": 5.907028675079346,
+        "prompt_tokens": 584,
+        "completion_tokens": 186,
+        "total_tokens": 770
+    },
+    "unpass_positive_examples_three": [
+        "bar",
+        "baz",
+        "qux",
+        "hello",
+        "world",
+        "test",
+        "this",
+        "is",
+        "a",
+        "long",
+        "sentence",
+        "without"
+    ],
+    "unpass_negative_examples_three": [
+        "foo",
+        "foobar",
+        "foofoo",
+        "foobar",
+        "foobaz",
+        "fooa"
+    ],
+    "regex_four": "^(?!foo).*$",
+    "consumption_four": {
+        "elapsed": 1.405540943145752,
+        "prompt_tokens": 780,
+        "completion_tokens": 8,
+        "total_tokens": 788
+    }
+},{
+    "nl": "match any 'r' that is preceded by two different vowels using (?<=...)r.",
+    "ans_regex": "(?<=a[eiou]|e[aiou]|i[aeou]|o[aeiu]|u[aeio])r",
+    "matches": [
+        "aer",
+        "eir",
+        "eroar",
+        "our",
+        "uor",
+        "aroar"
+    ],
+    "non_matches": [
+        "car",
+        "bar",
+        "far",
+        "door",
+        "drum",
+        "bat"
+    ],
+    "note": "部分匹配",
+    "id": 134,
+    "regex_one": "(?<=([aeiou])(?!\\1)[aeiou])r",
+    "consumption_one": {
+        "elapsed": 7.961700916290283,
+        "prompt_tokens": 786,
+        "completion_tokens": 19,
+        "total_tokens": 805
+    },
+    "unpass_positive_examples_one": [
+        "aer",
+        "eir",
+        "eroar",
+        "our",
+        "uor",
+        "aroar"
+    ],
+    "unpass_negative_examples_one": [
+        "car",
+        "bar",
+        "far",
+        "door",
+        "drum",
+        "bat"
+    ],
+    "regex_two": "To correct the regular expression so that it matches an 'r' preceded by two different vowels, we can use a lookbehind assertion that captures two vowels and ensures they are different. Here is the corrected regular expression:",
+    "consumption_two": {
+        "elapsed": 2.795945644378662,
+        "prompt_tokens": 928,
+        "completion_tokens": 126,
+        "total_tokens": 1054
+    },
+    "unpass_positive_examples_two": [
+        "aer",
+        "eir",
+        "eroar",
+        "our",
+        "uor",
+        "aroar"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<=[aeiou](?!\\1)[aeiou])r",
+    "consumption_three": {
+        "elapsed": 4.542641878128052,
+        "prompt_tokens": 821,
+        "completion_tokens": 19,
+        "total_tokens": 840
+    },
+    "unpass_positive_examples_three": [
+        "aer",
+        "eir",
+        "eroar",
+        "our",
+        "uor",
+        "aroar"
+    ],
+    "unpass_negative_examples_three": [
+        "car",
+        "bar",
+        "far",
+        "door",
+        "drum",
+        "bat"
+    ],
+    "regex_four": "To match any 'r' that is preceded by two different vowels, you can manually list all combinations of two different vowels in the lookbehind. Here is the corrected regular expression:",
+    "consumption_four": {
+        "elapsed": 2.6047825813293457,
+        "prompt_tokens": 763,
+        "completion_tokens": 99,
+        "total_tokens": 862
+    }
+},{
+    "nl": "match any 'r' that is preceded by two different vowels and quickly exclude \"r\" not preceded by two vowels",
+    "ans_regex": "r(?<=[aeiou][aeiou]r)(?<=a[eiou]r|e[aiou]r|i[aeou]r|o[aeiu]r|u[aeio]r)",
+    "matches": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "non_matches": [
+        "aar",
+        "eer",
+        "iir",
+        "oor",
+        "uur",
+        "arar"
+    ],
+    "note": "部分匹配",
+    "id": 135,
+    "regex_one": "(?<=[aeiou])(?!\\1)[aeiou]r",
+    "consumption_one": {
+        "elapsed": 2.0652825832366943,
+        "prompt_tokens": 731,
+        "completion_tokens": 19,
+        "total_tokens": 750
+    },
+    "unpass_positive_examples_one": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "unpass_negative_examples_one": [
+        "aar",
+        "eer",
+        "iir",
+        "oor",
+        "uur",
+        "arar"
+    ],
+    "regex_two": "To meet the requirements of matching an 'r' that is preceded by two different vowels, while also excluding cases where 'r' is not preceded by two vowels, the regular expression needs to be adjusted to correctly handle these conditions. Here's the corrected :",
+    "consumption_two": {
+        "elapsed": 3.6647708415985107,
+        "prompt_tokens": 730,
+        "completion_tokens": 201,
+        "total_tokens": 931
+    },
+    "unpass_positive_examples_two": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "To meet the requirements of matching an 'r' that is preceded by two different vowels while excluding cases where 'r' is not preceded by two vowels, we can use the following regular expression:",
+    "consumption_three": {
+        "elapsed": 8.447893857955933,
+        "prompt_tokens": 971,
+        "completion_tokens": 205,
+        "total_tokens": 1176
+    },
+    "unpass_positive_examples_three": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "To match an 'r' preceded by two different vowels, the regular expression should be designed to ensure that the two vowels are distinct. Here's the corrected :",
+    "consumption_four": {
+        "elapsed": 3.340672731399536,
+        "prompt_tokens": 815,
+        "completion_tokens": 200,
+        "total_tokens": 1015
+    }
+},{
+    "nl": "match if bar is not preceded by foo",
+    "ans_regex": "\\w*(?<!foo)bar",
+    "matches": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "non_matches": [
+        "foobar",
+        "foo",
+        "foo_b",
+        "foo_b_baz",
+        "afoobar",
+        "arfoo"
+    ],
+    "note": null,
+    "id": 146,
+    "regex_one": "(?<!foo)bar",
+    "consumption_one": {
+        "elapsed": 1.2655136585235596,
+        "prompt_tokens": 833,
+        "completion_tokens": 9,
+        "total_tokens": 842
+    },
+    "unpass_positive_examples_one": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<!foo.*)bar",
+    "consumption_two": {
+        "elapsed": 2.1153101921081543,
+        "prompt_tokens": 653,
+        "completion_tokens": 126,
+        "total_tokens": 779
+    },
+    "unpass_positive_examples_two": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "unpass_negative_examples_two": [
+        "foobar",
+        "foo",
+        "foo_b",
+        "foo_b_baz",
+        "afoobar",
+        "arfoo"
+    ],
+    "regex_three": "(?<!foo)bar",
+    "consumption_three": {
+        "elapsed": 3.002748966217041,
+        "prompt_tokens": 753,
+        "completion_tokens": 82,
+        "total_tokens": 835
+    },
+    "unpass_positive_examples_three": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?<!foo)(?<!foo.)bar",
+    "consumption_four": {
+        "elapsed": 2.2627291679382324,
+        "prompt_tokens": 848,
+        "completion_tokens": 14,
+        "total_tokens": 862
+    }
+},{
+    "nl": "match if bar is not preceded by foo",
+    "ans_regex": "\\w*bar(?<!foobar)",
+    "matches": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "non_matches": [
+        "foobar",
+        "foo",
+        "foo_b",
+        "foo_b_baz",
+        "afoobar",
+        "arfoo"
+    ],
+    "note": null,
+    "id": 147,
+    "regex_one": "(?<!foo)bar",
+    "consumption_one": {
+        "elapsed": 1.285094976425171,
+        "prompt_tokens": 763,
+        "completion_tokens": 9,
+        "total_tokens": 772
+    },
+    "unpass_positive_examples_one": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<!foo)bar",
+    "consumption_two": {
+        "elapsed": 11.201756238937378,
+        "prompt_tokens": 801,
+        "completion_tokens": 270,
+        "total_tokens": 1071
+    },
+    "unpass_positive_examples_two": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<!foo)bar",
+    "consumption_three": {
+        "elapsed": 5.51828145980835,
+        "prompt_tokens": 714,
+        "completion_tokens": 210,
+        "total_tokens": 924
+    },
+    "unpass_positive_examples_three": [
+        "barbar",
+        "abar",
+        "cbar",
+        "abar",
+        "123bar",
+        "wordbar"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?<!foo)bar",
+    "consumption_four": {
+        "elapsed": 7.066408634185791,
+        "prompt_tokens": 761,
+        "completion_tokens": 212,
+        "total_tokens": 973
+    }
+},{
+    "nl": "match the left and right position of the \".\"",
+    "ans_regex": "(?=\\.)|(?<=\\.)",
+    "matches": [
+        "Hello.world",
+        "This.is.a.test",
+        "123.456",
+        "I.have.a.dot.in.my.email@example.com",
+        "www.example.com",
+        "IP address: 192.168.1.1"
+    ],
+    "non_matches": [
+        "NoDots",
+        "12345A",
+        "dot at the end",
+        "dotot",
+        "otAtStart",
+        "Multipledotsinarow"
+    ],
+    "note": "部分匹配",
+    "id": 151,
+    "regex_one": "(?<=\\S)\\.(?=\\S)",
+    "consumption_one": {
+        "elapsed": 1.359182357788086,
+        "prompt_tokens": 760,
+        "completion_tokens": 14,
+        "total_tokens": 774
+    },
+    "unpass_positive_examples_one": [
+        "Hello.world",
+        "This.is.a.test",
+        "123.456",
+        "I.have.a.dot.in.my.email@example.com",
+        "www.example.com",
+        "IP address: 192.168.1.1"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(\\S)\\.(\\S)",
+    "consumption_two": {
+        "elapsed": 8.154226064682007,
+        "prompt_tokens": 821,
+        "completion_tokens": 238,
+        "total_tokens": 1059
+    },
+    "unpass_positive_examples_two": [
+        "Hello.world",
+        "This.is.a.test",
+        "123.456",
+        "I.have.a.dot.in.my.email@example.com",
+        "www.example.com",
+        "IP address: 192.168.1.1"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<=\\S)\\.(?=\\S)",
+    "consumption_three": {
+        "elapsed": 2.1839427947998047,
+        "prompt_tokens": 811,
+        "completion_tokens": 14,
+        "total_tokens": 825
+    },
+    "unpass_positive_examples_three": [
+        "Hello.world",
+        "This.is.a.test",
+        "123.456",
+        "I.have.a.dot.in.my.email@example.com",
+        "www.example.com",
+        "IP address: 192.168.1.1"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\S\\.\\S",
+    "consumption_four": {
+        "elapsed": 2.2775585651397705,
+        "prompt_tokens": 811,
+        "completion_tokens": 130,
+        "total_tokens": 941
+    }
+},{
+    "nl": "match apple, banana, or a blank string, and following it there will be a 0 or 1 hyphens.",
+    "ans_regex": "123-(?:(apple|banana|)-|)456",
+    "matches": [
+        "123-apple-456",
+        "123-banana-456",
+        "123--456",
+        "123-456"
+    ],
+    "non_matches": [
+        "123-oranges-456",
+        "123-abc-456",
+        "123-apples-456",
+        "123--fruit-456",
+        "123-banana",
+        "123456-789"
+    ],
+    "note": null,
+    "id": 155,
+    "regex_one": "(?<=\\d-)(apple|banana|)(?=-\\d|\\d)",
+    "consumption_one": {
+        "elapsed": 11.303578615188599,
+        "prompt_tokens": 911,
+        "completion_tokens": 22,
+        "total_tokens": 933
+    },
+    "unpass_positive_examples_one": [
+        "123-apple-456",
+        "123-banana-456",
+        "123--456",
+        "123-456"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<=\\d-)(apple|banana)?-?(?=\\d)",
+    "consumption_two": {
+        "elapsed": 2.337481737136841,
+        "prompt_tokens": 809,
+        "completion_tokens": 188,
+        "total_tokens": 997
+    },
+    "unpass_positive_examples_two": [
+        "123-apple-456",
+        "123-banana-456",
+        "123--456",
+        "123-456"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<=\\d-)(apple|banana)?-?(?=\\d)",
+    "consumption_three": {
+        "elapsed": 2.293389081954956,
+        "prompt_tokens": 882,
+        "completion_tokens": 133,
+        "total_tokens": 1015
+    },
+    "unpass_positive_examples_three": [
+        "123-apple-456",
+        "123-banana-456",
+        "123--456",
+        "123-456"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?<=\\d-)(apple|banana)?-?(?=-?\\d)",
+    "consumption_four": {
+        "elapsed": 2.5301058292388916,
+        "prompt_tokens": 941,
+        "completion_tokens": 153,
+        "total_tokens": 1094
+    }
+},{
+    "nl": "match the text between \"1***\" and \"2***\" or \"3***\" and \"4***\"",
+    "ans_regex": "(?<=1\\*\\*\\*\\s).*(?=\\s2\\*\\*\\*)|(?<=3\\*\\*\\*\\s).*(?=\\s4\\*\\*\\*)",
+    "matches": [
+        "1*** Text between 1*** and 2***",
+        "3** Some more text 4***",
+        "1*** This is a test 2***",
+        "3*** ABC12345DEF 4***",
+        "1*** Multiple lines of text\\nAnd more lines 2***",
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "non_matches": [
+        "0*** Not a match",
+        "10*** Not a match",
+        "This is a test 1***",
+        "Only starts with 1***",
+        "Only ends with 4***",
+        "No pattern present in the text"
+    ],
+    "note": null,
+    "id": 162,
+    "regex_one": "^(1\\*\\*\\*.*?2\\*\\*\\*|3\\*\\*\\*.*?4\\*\\*\\*)$",
+    "consumption_one": {
+        "elapsed": 8.132968425750732,
+        "prompt_tokens": 966,
+        "completion_tokens": 30,
+        "total_tokens": 996
+    },
+    "unpass_positive_examples_one": [
+        "3** Some more text 4***",
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(1\\*{2,3}[\\s\\S]*?2\\*\\*\\*|3\\*{2,3}[\\s\\S]*?4\\*\\*\\*)$",
+    "consumption_two": {
+        "elapsed": 3.539409875869751,
+        "prompt_tokens": 1017,
+        "completion_tokens": 225,
+        "total_tokens": 1242
+    },
+    "unpass_positive_examples_two": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "1\\*{2,3}[\\s\\S]*?2\\*\\*\\*|3\\*{2,3}[\\s\\S]*?4\\*\\*\\*",
+    "consumption_three": {
+        "elapsed": 2.5200536251068115,
+        "prompt_tokens": 963,
+        "completion_tokens": 42,
+        "total_tokens": 1005
+    },
+    "unpass_positive_examples_three": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?:1\\*{2,3}[\\s\\S]*?2\\*\\*\\*|3\\*{2,3}[\\s\\S]*?4\\*\\*\\*)",
+    "consumption_four": {
+        "elapsed": 4.769886255264282,
+        "prompt_tokens": 1003,
+        "completion_tokens": 326,
+        "total_tokens": 1329
+    }
+},{
+    "nl": "match the text between \"d***\" and \"d***\". D is the digit which can be 1-4.",
+    "ans_regex": "(?<=1\\*\\*\\*\\s)(.*)(?=\\s2\\*\\*\\*).*?(?<=3\\*\\*\\*\\s)(.*)(?=\\s4\\*\\*\\*)",
+    "matches": [
+        "1*** Text between 1*** and 2***",
+        "3*** Some more text 4***",
+        "1*** This is a test 2***",
+        "3*** ABC12345DEF 4***",
+        "1*** Multiple lines of text\\nAnd more lines 2***",
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "non_matches": [
+        "0*** Not a match",
+        "10*** Not a match",
+        "This is a test 1***",
+        "Only starts with 1***",
+        "Only ends with 4***",
+        "No pattern present in the text"
+    ],
+    "note": null,
+    "id": 163,
+    "regex_one": "[1-4]\\*\\*\\*(.*?)\\1\\*\\*\\*",
+    "consumption_one": {
+        "elapsed": 2.4956588745117188,
+        "prompt_tokens": 870,
+        "completion_tokens": 19,
+        "total_tokens": 889
+    },
+    "unpass_positive_examples_one": [
+        "1*** Text between 1*** and 2***",
+        "3*** Some more text 4***",
+        "1*** This is a test 2***",
+        "3*** ABC12345DEF 4***",
+        "1*** Multiple lines of text\\nAnd more lines 2***",
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "([1-4])\\*\\*\\*(.*?)\\1\\*\\*\\*",
+    "consumption_two": {
+        "elapsed": 4.857825040817261,
+        "prompt_tokens": 787,
+        "completion_tokens": 19,
+        "total_tokens": 806
+    },
+    "unpass_positive_examples_two": [
+        "1*** Text between 1*** and 2***",
+        "3*** Some more text 4***",
+        "1*** This is a test 2***",
+        "3*** ABC12345DEF 4***",
+        "1*** Multiple lines of text\\nAnd more lines 2***",
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "([1-4])\\*\\*\\*(.*?)\\*\\*\\*[1-4]",
+    "consumption_three": {
+        "elapsed": 1.3474431037902832,
+        "prompt_tokens": 823,
+        "completion_tokens": 22,
+        "total_tokens": 845
+    },
+    "unpass_positive_examples_three": [
+        "1*** Text between 1*** and 2***",
+        "3*** Some more text 4***",
+        "1*** This is a test 2***",
+        "3*** ABC12345DEF 4***",
+        "1*** Multiple lines of text\\nAnd more lines 2***",
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "([1-4])\\*\\*\\*(.*?)\\*\\*\\*\\1",
+    "consumption_four": {
+        "elapsed": 4.790679216384888,
+        "prompt_tokens": 958,
+        "completion_tokens": 219,
+        "total_tokens": 1177
+    }
+},{
+    "nl": "match ONLY the part of the word after a qu",
+    "ans_regex": "(?<=\\bqu).*?\\b",
+    "matches": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "non_matches": [
+        "Quickest way to the city",
+        "She was inquisitive",
+        "I am not acquainted with that Quantum physics",
+        "Equator is an imaginary line",
+        "Quit smoking"
+    ],
+    "note": null,
+    "id": 164,
+    "regex_one": "(?<=\\bqu)[a-z]+",
+    "consumption_one": {
+        "elapsed": 1.3841230869293213,
+        "prompt_tokens": 753,
+        "completion_tokens": 14,
+        "total_tokens": 767
+    },
+    "unpass_positive_examples_one": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<=qu)[a-z]+",
+    "consumption_two": {
+        "elapsed": 1.4022483825683594,
+        "prompt_tokens": 697,
+        "completion_tokens": 12,
+        "total_tokens": 709
+    },
+    "unpass_positive_examples_two": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<=qu)[a-zA-Z]+",
+    "consumption_three": {
+        "elapsed": 2.1336092948913574,
+        "prompt_tokens": 712,
+        "completion_tokens": 13,
+        "total_tokens": 725
+    },
+    "unpass_positive_examples_three": [
+        "quick",
+        "quite",
+        "quench",
+        "query",
+        "quicksand",
+        "quarterly"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "qu([a-zA-Z]+)",
+    "consumption_four": {
+        "elapsed": 4.561671495437622,
+        "prompt_tokens": 816,
+        "completion_tokens": 220,
+        "total_tokens": 1036
+    }
+},{
+    "nl": "match the literal (128 Kbps) where it is not followed by (128 Kbps) anywhere after it",
+    "ans_regex": "\\(128 Kbps\\)(?!.*\\(128 Kbps\\))",
+    "matches": [
+        "Audio quality: (128 Kbps)",
+        "Song bitrate: (128 Kbps)",
+        "Video codec: H.264, Audio codec: (128 Kbps)",
+        "(128 Kbps) Stereo sound",
+        "Music (128 Kbps) format",
+        "(128 Kbps) audio stream"
+    ],
+    "non_matches": [
+        "(128 Kbs) (128 Kps)",
+        "(128 bps) music",
+        "(128 Kbps",
+        "(128 bps) and (256 Kbps)",
+        "(256 Kbps) audio quality",
+        "(192 Kbps) song",
+        "(128 Kps) and (192 Kbps) video"
+    ],
+    "note": null,
+    "id": 165,
+    "regex_one": "\\((128 Kbps)\\)(?!.*\\(\\1\\))",
+    "consumption_one": {
+        "elapsed": 1.2198855876922607,
+        "prompt_tokens": 827,
+        "completion_tokens": 18,
+        "total_tokens": 845
+    },
+    "unpass_positive_examples_one": [
+        "Audio quality: (128 Kbps)",
+        "Song bitrate: (128 Kbps)",
+        "Video codec: H.264, Audio codec: (128 Kbps)",
+        "(128 Kbps) Stereo sound",
+        "Music (128 Kbps) format",
+        "(128 Kbps) audio stream"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "\\((128 Kbps)\\)(?!.*\\(128 Kbps\\))",
+    "consumption_two": {
+        "elapsed": 2.8248846530914307,
+        "prompt_tokens": 882,
+        "completion_tokens": 101,
+        "total_tokens": 983
+    },
+    "unpass_positive_examples_two": [
+        "Audio quality: (128 Kbps)",
+        "Song bitrate: (128 Kbps)",
+        "Video codec: H.264, Audio codec: (128 Kbps)",
+        "(128 Kbps) Stereo sound",
+        "Music (128 Kbps) format",
+        "(128 Kbps) audio stream"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\((128 Kbps)\\)(?!.*\\((?:128 Kbps)\\))",
+    "consumption_three": {
+        "elapsed": 9.469634532928467,
+        "prompt_tokens": 880,
+        "completion_tokens": 212,
+        "total_tokens": 1092
+    },
+    "unpass_positive_examples_three": [
+        "Audio quality: (128 Kbps)",
+        "Song bitrate: (128 Kbps)",
+        "Video codec: H.264, Audio codec: (128 Kbps)",
+        "(128 Kbps) Stereo sound",
+        "Music (128 Kbps) format",
+        "(128 Kbps) audio stream"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\((128 Kbps)\\)(?!.*\\((128 Kbps)\\))",
+    "consumption_four": {
+        "elapsed": 2.845297336578369,
+        "prompt_tokens": 842,
+        "completion_tokens": 158,
+        "total_tokens": 1000
+    }
+},{
+    "nl": "matching the characters that are between the two lookarounds ((?<=class-) and (?=_sample)). And the extract characters is not a _ (based on the example) preceded by class- and succeded by _sample.",
+    "ans_regex": "(?<=class-)[^_]+(?=_sample)",
+    "matches": [
+        "class-example_sample",
+        "class-test_sample",
+        "class-123_sample",
+        "class-abcd_sample",
+        "class-xyz123_sample",
+        "class-abcdef_sample"
+    ],
+    "non_matches": [
+        "class-examplesample_extr",
+        "test_sample_class-example",
+        "sample_class-example",
+        "class-123_",
+        "_sample_classample",
+        "class-xzsample"
+    ],
+    "note": null,
+    "id": 166,
+    "regex_one": "(?<=class-)[^_]+(?=_sample)",
+    "consumption_one": {
+        "elapsed": 4.96903395652771,
+        "prompt_tokens": 824,
+        "completion_tokens": 15,
+        "total_tokens": 839
+    },
+    "unpass_positive_examples_one": [
+        "class-example_sample",
+        "class-test_sample",
+        "class-123_sample",
+        "class-abcd_sample",
+        "class-xyz123_sample",
+        "class-abcdef_sample"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<=class-)[^_]+(?=_sample)",
+    "consumption_two": {
+        "elapsed": 3.7776594161987305,
+        "prompt_tokens": 919,
+        "completion_tokens": 110,
+        "total_tokens": 1029
+    },
+    "unpass_positive_examples_two": [
+        "class-example_sample",
+        "class-test_sample",
+        "class-123_sample",
+        "class-abcd_sample",
+        "class-xyz123_sample",
+        "class-abcdef_sample"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<=class-)([^_]+)(?=_sample)",
+    "consumption_three": {
+        "elapsed": 3.1344151496887207,
+        "prompt_tokens": 826,
+        "completion_tokens": 142,
+        "total_tokens": 968
+    },
+    "unpass_positive_examples_three": [
+        "class-example_sample",
+        "class-test_sample",
+        "class-123_sample",
+        "class-abcd_sample",
+        "class-xyz123_sample",
+        "class-abcdef_sample"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?<=class-)([a-zA-Z0-9]+)(?=_sample)",
+    "consumption_four": {
+        "elapsed": 4.532324314117432,
+        "prompt_tokens": 875,
+        "completion_tokens": 248,
+        "total_tokens": 1123
+    }
+},{
+    "nl": "match standalone single i.",
+    "ans_regex": "(?<=\\W)i(?=\\W)",
+    "matches": [
+        "This is an i in a sentence.",
+        "The word \"in\" has an i.",
+        "The letter 'i' is in the word.",
+        "(i)",
+        "i",
+        "\"i\""
+    ],
+    "non_matches": [
+        "This is not",
+        "The word \"inside\" has an",
+        "I'm not sure.",
+        "It's raining.",
+        "The word \"I\" is not matched.",
+        "Ii"
+    ],
+    "note": "部分匹配",
+    "id": 174,
+    "regex_one": "(?<!\\w)'?i'?(?!\\w)",
+    "consumption_one": {
+        "elapsed": 1.3140943050384521,
+        "prompt_tokens": 920,
+        "completion_tokens": 17,
+        "total_tokens": 937
+    },
+    "unpass_positive_examples_one": [
+        "This is an i in a sentence.",
+        "The word \"in\" has an i.",
+        "The letter 'i' is in the word.",
+        "(i)",
+        "\"i\""
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "(?<!\\w)'?\\bi\\b'?(?!\\w)",
+    "consumption_two": {
+        "elapsed": 6.025628566741943,
+        "prompt_tokens": 839,
+        "completion_tokens": 197,
+        "total_tokens": 1036
+    },
+    "unpass_positive_examples_two": [
+        "This is an i in a sentence.",
+        "The word \"in\" has an i.",
+        "The letter 'i' is in the word.",
+        "(i)",
+        "\"i\""
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<!\\w)'?i'?(?!\\w)",
+    "consumption_three": {
+        "elapsed": 1.1575608253479004,
+        "prompt_tokens": 853,
+        "completion_tokens": 17,
+        "total_tokens": 870
+    },
+    "unpass_positive_examples_three": [
+        "This is an i in a sentence.",
+        "The word \"in\" has an i.",
+        "The letter 'i' is in the word.",
+        "(i)",
+        "\"i\""
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?<!\\w)'?i'?(?!\\w)",
+    "consumption_four": {
+        "elapsed": 2.3366265296936035,
+        "prompt_tokens": 725,
+        "completion_tokens": 91,
+        "total_tokens": 816
+    }
+},{
+    "nl": "match the digits in a passage, not succeeded by certain words(foo)",
+    "ans_regex": "\\b[0-9]+(?!\\s*foo|[0-9])",
+    "matches": [
+        "123",
+        "456",
+        "789",
+        "1",
+        "99",
+        "1000"
+    ],
+    "non_matches": [
+        "123foo",
+        "456foo",
+        "789foo",
+        "1foo",
+        "9999",
+        "foo"
+    ],
+    "note": null,
+    "id": 181,
+    "regex_one": "\\d+(?!foo)",
+    "consumption_one": {
+        "elapsed": 1.2783260345458984,
+        "prompt_tokens": 699,
+        "completion_tokens": 8,
+        "total_tokens": 707
+    },
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "9999"
+    ],
+    "regex_two": "\\d+(?!foo|9999)",
+    "consumption_two": {
+        "elapsed": 1.8366162776947021,
+        "prompt_tokens": 732,
+        "completion_tokens": 98,
+        "total_tokens": 830
+    },
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "9999"
+    ],
+    "regex_three": "\\d+(?!foo)",
+    "consumption_three": {
+        "elapsed": 6.480247497558594,
+        "prompt_tokens": 628,
+        "completion_tokens": 9,
+        "total_tokens": 637
+    },
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "9999"
+    ],
+    "regex_four": "(?!9999\\b)\\b\\d+\\b(?!foo)",
+    "consumption_four": {
+        "elapsed": 8.883329391479492,
+        "prompt_tokens": 647,
+        "completion_tokens": 185,
+        "total_tokens": 832
+    }
+},{
+    "nl": "match the color after \"Car: \"",
+    "ans_regex": "(?<=Car: )\\w+",
+    "matches": [
+        "Car: red",
+        "Car: blue",
+        "I have a Car: blue sedan.",
+        "The Car: blue is parked outside.",
+        "This is a short text.",
+        "Bus: red and Car: blue are available."
+    ],
+    "non_matches": [
+        "Bus: green",
+        "Cr: re",
+        "This is a longer text that exceeds the character limit.",
+        "Bus: red",
+        "Ca: lue",
+        "This is a ar: blue vehicle.",
+        "Bus: red and green"
+    ],
+    "note": "部分匹配",
+    "id": 187,
+    "regex_one": "Car:\\s([a-zA-Z]+)",
+    "consumption_one": {
+        "elapsed": 4.987744092941284,
+        "prompt_tokens": 787,
+        "completion_tokens": 14,
+        "total_tokens": 801
+    },
+    "unpass_positive_examples_one": [
+        "I have a Car: blue sedan.",
+        "The Car: blue is parked outside.",
+        "This is a short text.",
+        "Bus: red and Car: blue are available."
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "Car:\\s([a-zA-Z]+)",
+    "consumption_two": {
+        "elapsed": 3.451237440109253,
+        "prompt_tokens": 850,
+        "completion_tokens": 192,
+        "total_tokens": 1042
+    },
+    "unpass_positive_examples_two": [
+        "I have a Car: blue sedan.",
+        "The Car: blue is parked outside.",
+        "This is a short text.",
+        "Bus: red and Car: blue are available."
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "Car:\\s*([a-zA-Z]+)",
+    "consumption_three": {
+        "elapsed": 1.3030905723571777,
+        "prompt_tokens": 849,
+        "completion_tokens": 14,
+        "total_tokens": 863
+    },
+    "unpass_positive_examples_three": [
+        "I have a Car: blue sedan.",
+        "The Car: blue is parked outside.",
+        "This is a short text.",
+        "Bus: red and Car: blue are available."
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "Car:\\s*([a-zA-Z]+)",
+    "consumption_four": {
+        "elapsed": 3.044623851776123,
+        "prompt_tokens": 742,
+        "completion_tokens": 187,
+        "total_tokens": 929
+    }
+}]

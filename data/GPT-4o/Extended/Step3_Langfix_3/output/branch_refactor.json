@@ -1,0 +1,170 @@
+[{
+    "nl": "match numbers in different scripts and formats, including full-width digits commonly used in East Asian languages and include an optional plus sign at the beginning, Integer or decimal values and a minimum of 5 digits (0-9 or full-width digits).",
+    "ans_regex": "[+0-9\\uFF10-\\uFF19]+(?:\\.[0-9\\uFF10-\\uFF19]*)?[0-9\\uFF10-\\uFF19]{5,}",
+    "matches": [
+        "22.011111111",
+        "+.55555",
+        "+.644444",
+        "５６685.９6２４9２4８",
+        "6.２１８５2７０５",
+        "22.01111"
+    ],
+    "non_matches": [
+        "12345",
+        "こんにちは",
+        "Привет,",
+        "мир!",
+        "你好，世界",
+        "สวัสดีครับ",
+        "Καλημέρα!"
+    ],
+    "note": null,
+    "id": 11,
+    "regex_one": "\\+?(?:[0-9０-９]*\\.[0-9０-９]+|[0-9０-９]+\\.[0-9０-９]*|[0-9０-９]{5,})",
+    "consumption_one": {
+        "elapsed": 1.9694654941558838,
+        "prompt_tokens": 843,
+        "completion_tokens": 54,
+        "total_tokens": 897
+    },
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "12345"
+    ],
+    "regex_two": "\\+?(?:[0-9０-９]+\\.[0-9０-９]{4,}|[0-9０-９]{4,}\\.[0-9０-９]+|[0-9０-９]{6,})",
+    "consumption_two": {
+        "elapsed": 3.375464677810669,
+        "prompt_tokens": 994,
+        "completion_tokens": 269,
+        "total_tokens": 1263
+    },
+    "unpass_positive_examples_two": [
+        "+.55555",
+        "+.644444"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\+?(?:[0-9０-９]*\\.[0-9０-９]{5,}|[0-9０-９]{5,}\\.[0-9０-９]*|[0-9０-９]{5,})",
+    "consumption_three": {
+        "elapsed": 1.714759111404419,
+        "prompt_tokens": 1036,
+        "completion_tokens": 59,
+        "total_tokens": 1095
+    },
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "12345"
+    ],
+    "regex_four": "\\+?(?:(?:[0-9０-９]{1,}\\.[0-9０-９]{4,})|(?:[0-9０-９]{5,}\\.[0-9０-９]+))",
+    "consumption_four": {
+        "elapsed": 5.062620162963867,
+        "prompt_tokens": 989,
+        "completion_tokens": 281,
+        "total_tokens": 1270
+    },
+    "unpass_positive_examples_four": [
+        "+.55555",
+        "+.644444"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\+?",
+        "(([0-9０-９]{1,}\\.[0-9０-９]{4,})|([0-9０-９]{5,}\\.[0-9０-９]+))"
+    ],
+    "completion_split": {
+        "elapsed": 3.3918159008026123,
+        "prompt_tokens": 325,
+        "completion_tokens": 49,
+        "total_tokens": 374
+    },
+    "regex_pass": "\\+?(([0-9０-９]{1,}\\.[0-9０-９]{4,})|\\.[0-9]{5,})"
+},{
+    "nl": "matches a string that consists of a comma-separated list of unique numbers between 1 and 20. ",
+    "ans_regex": "^(?:(0[1-9]|[1-9]|1[0-9]|20),(?!.*\\b\\1\\b))*(?:0[1-9]|[1-9]|1[0-9]|20)$",
+    "matches": [
+        "1,2,3,4",
+        "9,8,7,6,5,4,3,2,1",
+        "5,15,10,20",
+        "6",
+        "20",
+        "11,12,13,14,15,16,17,18,19,20"
+    ],
+    "non_matches": [
+        "1,2,3,3,4",
+        "10,10,20,30",
+        "5,15,10,20,5",
+        "0",
+        "21",
+        "1,2,2,3,4,5,6,7,8,9,10"
+    ],
+    "note": null,
+    "id": 123,
+    "regex_one": "^(?:(?:1[0-9]|20|[1-9]),)*(?:1[0-9]|20|[1-9])$",
+    "consumption_one": {
+        "elapsed": 10.689604043960571,
+        "prompt_tokens": 844,
+        "completion_tokens": 390,
+        "total_tokens": 1234
+    },
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "1,2,3,3,4",
+        "5,15,10,20,5",
+        "1,2,2,3,4,5,6,7,8,9,10"
+    ],
+    "regex_two": "^(?:(?:1[0-9]|20|[1-9]),)*(?:1[0-9]|20|[1-9])$\n```\n\nFor the task of ensuring uniqueness, you will need to utilize a programming language. Here's a conceptual example in Python:\n\n```\ndef is_unique_number_list(s):\n    numbers = s.split(',')\n    number_set = set(numbers)\n    return (\n        len(numbers) == len(number_set)  # Check for uniqueness\n        and all(1 <= int(n) <= 20 for n in numbers)  # Check range\n    )\n\n# Test examples\nprint(is_unique_number_list('1,2,3,4'))  # True\nprint(is_unique_number_list('1,2,3,3,4'))  # False",
+    "consumption_two": {
+        "elapsed": 5.824370861053467,
+        "prompt_tokens": 868,
+        "completion_tokens": 261,
+        "total_tokens": 1129
+    },
+    "unpass_positive_examples_two": [
+        "1,2,3,4",
+        "9,8,7,6,5,4,3,2,1",
+        "5,15,10,20",
+        "6",
+        "20",
+        "11,12,13,14,15,16,17,18,19,20"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?:1[0-9]|20|[1-9])(,(?:1[0-9]|20|[1-9]))*$",
+    "consumption_three": {
+        "elapsed": 8.402214765548706,
+        "prompt_tokens": 1085,
+        "completion_tokens": 343,
+        "total_tokens": 1428
+    },
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "1,2,3,3,4",
+        "5,15,10,20,5",
+        "1,2,2,3,4,5,6,7,8,9,10"
+    ],
+    "regex_four": "^(?:1[0-9]|20|[1-9])(,(?:1[0-9]|20|[1-9]))*$\n```\n\nTo enforce uniqueness, you would need to split the string by commas and check if all numbers are unique using a programming language. Here's an example of how you might implement this in Python:\n\n```\nimport re\n\ndef is_valid_list(s):\n     = r\"^(?:1[0-9]|20|[1-9])(,(?:1[0-9]|20|[1-9]))*$\"\n    if re.match(, s):\n        numbers = s.split(',')\n        if len(numbers) == len(set(numbers)):  # Check for uniqueness\n            return True\n    return False\n\n# Test examples\nprint(is_valid_list('1,2,3,4'))  # True\nprint(is_valid_list('1,2,3,3,4'))  # False",
+    "consumption_four": {
+        "elapsed": 2.758723020553589,
+        "prompt_tokens": 863,
+        "completion_tokens": 279,
+        "total_tokens": 1142
+    },
+    "unpass_positive_examples_four": [
+        "1,2,3,4",
+        "9,8,7,6,5,4,3,2,1",
+        "5,15,10,20",
+        "6",
+        "20",
+        "11,12,13,14,15,16,17,18,19,20"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(1[0-9]|20|[1-9])",
+        "(,(1[0-9]|20|[1-9]))*"
+    ],
+    "completion_split": {
+        "elapsed": 2.357962131500244,
+        "prompt_tokens": 440,
+        "completion_tokens": 37,
+        "total_tokens": 477
+    },
+    "regex_pass": "(1[0-9]|20|[1-9])(|,12,13,14,15,16,17,18,19,20|,15,10,20|,8,7,6,5,4,3,2,1|,2,3,4)"
+}]
