@@ -37,8 +37,8 @@ LangREGEX 的核心优势在于其互补的 **S1-S2-S3 三阶段工作流**：
    cd LangREGEX
    ```
 ## 代码解释 
-- DFA_EQ为DFA等价校验
-- step0 为直接通过大模型生成正则表达式
-- step1 为理解机制相关代码
-- step2 为反思机制相关代码
-- step3 为修复机制有关代码
+- src/DFA_EQ为DFA等价校验
+- src/step1 为理解机制相关代码
+- src/step2 为反思机制相关代码
+- src/step3 为修复机制有关代码
+- data为实验过程数据
