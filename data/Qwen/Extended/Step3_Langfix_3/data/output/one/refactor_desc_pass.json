@@ -1,0 +1,149 @@
+[{
+    "nl": "match Unicode characters",
+    "ans_regex": "^\\p{L}+$",
+    "matches": [
+        "Hello",
+        "Привет",
+        "こんにちは",
+        "Bonjour",
+        "Cześć",
+        "Χαίρετε"
+    ],
+    "non_matches": [
+        "12345",
+        "Hello123",
+        "Mixed123Text",
+        "special-character!",
+        "email@example.com",
+        "ThisIsCamelCase1"
+    ],
+    "note": null,
+    "id": 102,
+    "regex_one": "^\\p{L}+$",
+    "unpass_positive_examples_one": [
+        "Hello",
+        "Привет",
+        "こんにちは",
+        "Bonjour",
+        "Cześć",
+        "Χαίρετε"
+    ],
+    "unpass_negative_examples_one": [
+        "12345",
+        "Hello123",
+        "Mixed123Text",
+        "special-character!",
+        "email@example.com",
+        "ThisIsCamelCase1"
+    ],
+    "regex_two": "^\\p{L}+$",
+    "unpass_positive_examples_two": [
+        "Hello",
+        "Привет",
+        "こんにちは",
+        "Bonjour",
+        "Cześć",
+        "Χαίρετε"
+    ],
+    "unpass_negative_examples_two": [
+        "12345",
+        "Hello123",
+        "Mixed123Text",
+        "special-character!",
+        "email@example.com",
+        "ThisIsCamelCase1"
+    ],
+    "regex_three": "(?u)^\\p{L}+$",
+    "unpass_positive_examples_three": [
+        "Hello",
+        "Привет",
+        "こんにちは",
+        "Bonjour",
+        "Cześć",
+        "Χαίρετε"
+    ],
+    "unpass_negative_examples_three": [
+        "12345",
+        "Hello123",
+        "Mixed123Text",
+        "special-character!",
+        "email@example.com",
+        "ThisIsCamelCase1"
+    ],
+    "regex_four": "^(?u)\\p{L}+$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?u)",
+        "\\p{L}+"
+    ],
+    "refactor_pattern": "(?u)(?P<gap_0>.*)",
+    "regex_refactor": "(?u)^[^\\d\\W_]+$"
+},{
+    "nl": "match the empty string at the beginning of the line when the first string is not the \"foo\"",
+    "ans_regex": "^(?!foo).*",
+    "matches": [
+        "bar",
+        "bazqux",
+        "hello",
+        "world",
+        "test",
+        "this is a long sentence without foo"
+    ],
+    "non_matches": [
+        "foo",
+        "foobar",
+        "foo123",
+        "food",
+        "foo",
+        "fooa"
+    ],
+    "note": "部分匹配",
+    "id": 127,
+    "regex_one": "^(?!(foo))",
+    "unpass_positive_examples_one": [
+        "bar",
+        "bazqux",
+        "hello",
+        "world",
+        "test",
+        "this is a long sentence without foo"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?!(foo))",
+    "unpass_positive_examples_two": [
+        "bar",
+        "bazqux",
+        "hello",
+        "world",
+        "test",
+        "this is a long sentence without foo"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?!foo)",
+    "unpass_positive_examples_three": [
+        "bar",
+        "bazqux",
+        "hello",
+        "world",
+        "test",
+        "this is a long sentence without foo"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?!foo).",
+    "unpass_positive_examples_four": [
+        "bar",
+        "bazqux",
+        "hello",
+        "world",
+        "test",
+        "this is a long sentence without foo"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?!foo)",
+        "."
+    ],
+    "refactor_pattern": ".(?!foo)(?P<gap_0>.*)",
+    "regex_refactor": "^(?!foo)(?P<gap_0>.*)$"
+}]

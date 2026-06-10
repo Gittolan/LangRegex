@@ -1,0 +1,811 @@
+[
+    {
+        "nl": "capture the information from the date ( 01 Aug SA ) all the way to the beginning of the next date EG ( 31 Jul FR 0135 HKG MEL 33K 18:00 19:44 ) in the first instance and ( 01 Aug SA 06:40 07:10 11:10 ) in the next etc.",
+        "ans_regex": "(?=\\d{2}\\s+[A-Z][a-z]{2}\\s+\\w{2})(.+?)(?:(?=\\d{2}\\s+[A-Z][a-z]{2}\\s+\\w{2})|$)",
+        "matches": [
+            "12 Abc De",
+            "34 Xyz Tu",
+            "56 Qwe Rf",
+            "78 Jkl Mn",
+            "90 Abc De",
+            "01 Xyz Tu"
+        ],
+        "non_matches": [
+            "Xyz Tu 34",
+            "56 Qw Rf",
+            "78 Jkl_Mn",
+            "01Xy z Tu",
+            "2 3 Qwe Rf",
+            "45-Jkl Mn"
+        ],
+        "note": null,
+        "id": 186,
+        "regex_one": "\\d{2} [A-Z][a-z]{2} [A-Z]{2} (.*?) \\d{2} [A-Z][a-z]{2} [A-Z]{2}",
+        "unpass_positive_examples_one": [
+            "12 Abc De",
+            "34 Xyz Tu",
+            "56 Qwe Rf",
+            "78 Jkl Mn",
+            "90 Abc De",
+            "01 Xyz Tu"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "\\d{2} [A-Z][a-z]{2} [A-Z]{2} (.*?)(?=\\d{2} [A-Z][a-z]{2} [A-Z]{2})",
+        "unpass_positive_examples_two": [
+            "12 Abc De",
+            "34 Xyz Tu",
+            "56 Qwe Rf",
+            "78 Jkl Mn",
+            "90 Abc De",
+            "01 Xyz Tu"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "\\d{2} [A-Z][a-z]{2} [A-Z]{2} (.*?)(?=\\d{2} [A-Z][a-z]{2} [A-Z]{2}|$)",
+        "unpass_positive_examples_three": [
+            "12 Abc De",
+            "34 Xyz Tu",
+            "56 Qwe Rf",
+            "78 Jkl Mn",
+            "90 Abc De",
+            "01 Xyz Tu"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "\\d{2} [A-Z][a-z]{2} [A-Z]{2} (.*)(?=\\d{2} [A-Z][a-z]{2} [A-Z]{2}|$)",
+        "unpass_positive_examples_four": [
+            "12 Abc De",
+            "34 Xyz Tu",
+            "56 Qwe Rf",
+            "78 Jkl Mn",
+            "90 Abc De",
+            "01 Xyz Tu"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "\\d{2} ",
+            "[A-Z][a-z]{2} ",
+            "[A-Z]{2} ",
+            "(.*)(?=\\d{2} [A-Z][a-z]{2} [A-Z]{2}|)"
+        ],
+        "regex_pass": "\\d{2} [A-Z][a-z]{2} (.*)(?=\\d{2} [A-Z][a-z]{2} [A-Z]{2}|)"
+    },
+    {
+        "nl": "match Unicode characters",
+        "ans_regex": "^\\p{L}+$",
+        "matches": [
+            "Hello",
+            "Привет",
+            "こんにちは",
+            "Bonjour",
+            "Cześć",
+            "Χαίρετε"
+        ],
+        "non_matches": [
+            "12345",
+            "Hello123",
+            "Mixed123Text",
+            "special-character!",
+            "email@example.com",
+            "ThisIsCamelCase1"
+        ],
+        "note": null,
+        "id": 102,
+        "regex_one": "^\\p{L}+$",
+        "unpass_positive_examples_one": [
+            "Hello",
+            "Привет",
+            "こんにちは",
+            "Bonjour",
+            "Cześć",
+            "Χαίρετε"
+        ],
+        "unpass_negative_examples_one": [
+            "12345",
+            "Hello123",
+            "Mixed123Text",
+            "special-character!",
+            "email@example.com",
+            "ThisIsCamelCase1"
+        ],
+        "regex_two": "^\\p{L}+$",
+        "unpass_positive_examples_two": [
+            "Hello",
+            "Привет",
+            "こんにちは",
+            "Bonjour",
+            "Cześć",
+            "Χαίρετε"
+        ],
+        "unpass_negative_examples_two": [
+            "12345",
+            "Hello123",
+            "Mixed123Text",
+            "special-character!",
+            "email@example.com",
+            "ThisIsCamelCase1"
+        ],
+        "regex_three": "(?u)^\\p{L}+$",
+        "unpass_positive_examples_three": [
+            "Hello",
+            "Привет",
+            "こんにちは",
+            "Bonjour",
+            "Cześć",
+            "Χαίρετε"
+        ],
+        "unpass_negative_examples_three": [
+            "12345",
+            "Hello123",
+            "Mixed123Text",
+            "special-character!",
+            "email@example.com",
+            "ThisIsCamelCase1"
+        ],
+        "regex_four": "^(?u)\\p{L}+$",
+        "unpass_positive_examples_four": [],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "(?u)",
+            "\\p{L}+"
+        ],
+        "refactor_pattern": "(?u)(?P<gap_0>.*)",
+        "regex_refactor": "(?u)^[^\\d\\W_]+$"
+    },
+    {
+        "nl": "match the empty string at the beginning of the line when the first string is not the \"foo\"",
+        "ans_regex": "^(?!foo).*",
+        "matches": [
+            "bar",
+            "bazqux",
+            "hello",
+            "world",
+            "test",
+            "this is a long sentence without foo"
+        ],
+        "non_matches": [
+            "foo",
+            "foobar",
+            "foo123",
+            "food",
+            "foo",
+            "fooa"
+        ],
+        "note": "部分匹配",
+        "id": 127,
+        "regex_one": "^(?!(foo))",
+        "unpass_positive_examples_one": [
+            "bar",
+            "bazqux",
+            "hello",
+            "world",
+            "test",
+            "this is a long sentence without foo"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "^(?!(foo))",
+        "unpass_positive_examples_two": [
+            "bar",
+            "bazqux",
+            "hello",
+            "world",
+            "test",
+            "this is a long sentence without foo"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "^(?!foo)",
+        "unpass_positive_examples_three": [
+            "bar",
+            "bazqux",
+            "hello",
+            "world",
+            "test",
+            "this is a long sentence without foo"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "^(?!foo).",
+        "unpass_positive_examples_four": [
+            "bar",
+            "bazqux",
+            "hello",
+            "world",
+            "test",
+            "this is a long sentence without foo"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "(?!foo)",
+            "."
+        ],
+        "refactor_pattern": ".(?!foo)(?P<gap_0>.*)",
+        "regex_refactor": "^(?!foo)(?P<gap_0>.*)$"
+    },
+    {
+        "nl": "match any sequence of \"א\" (aleph) or \"ן\"characters that repeat two or more times consecutively in the text",
+        "ans_regex": "(?:[\\\\u05d0\\\\u05df]){2,}",
+        "matches": [
+            "ןאאאן",
+            "ןאןןן",
+            "ןןןןןןן",
+            "ןאן",
+            "ןןןןןןןןןןןןןןןן",
+            "אאאאאא"
+        ],
+        "non_matches": [
+            "สวัสดีค",
+            "こんに",
+            "ちは",
+            "สวัสดีครับ",
+            "Καλημέρα!",
+            "έρα!"
+        ],
+        "note": null,
+        "id": 4,
+        "regex_one": "(א{2,}|ן{2,})",
+        "unpass_positive_examples_one": [
+            "ןאאאן",
+            "ןאןןן",
+            "ןאן"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "(א{2,}|ן{2,})",
+        "unpass_positive_examples_two": [
+            "ןאאאן",
+            "ןאןןן",
+            "ןאן"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "(א{2,}|ן{2,})",
+        "unpass_positive_examples_three": [
+            "ןאאאן",
+            "ןאןןן",
+            "ןאן"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "(א{2,}|ן{2,})+",
+        "unpass_positive_examples_four": [
+            "ןאאאן",
+            "ןאןןן",
+            "ןאן"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "(א{2,}|ן{2,})+",
+            ""
+        ],
+        "regex_pass": "(ן|א){2,}"
+    },
+    {
+        "nl": "match any sequence of one or more consecutive digits from the Latin script (0-9), Devanagari script (०-९), or Thai script (๐-๙).",
+        "ans_regex": "[\\d\\u0966-\\u096F\\u0E50-\\u0E59]+",
+        "matches": [
+            "०",
+            "९",
+            "๐",
+            "๙",
+            "२२",
+            "1"
+        ],
+        "non_matches": [
+            "12345",
+            "こんにちは",
+            "Привет,",
+            "мир!",
+            "你好，世界",
+            "สวัสดีครับ",
+            "Καλημέρα!"
+        ],
+        "note": null,
+        "id": 10,
+        "regex_one": "[0-9०-९๐-๙]+",
+        "unpass_positive_examples_one": [],
+        "unpass_negative_examples_one": [
+            "12345"
+        ],
+        "regex_two": "(?:[0-9]+|[०-९]+|[๐-๙]+)",
+        "unpass_positive_examples_two": [],
+        "unpass_negative_examples_two": [
+            "12345"
+        ],
+        "regex_three": "^(?:(?:[0-9]+)|(?:[०-९]+)|(?:[๐-๙]+))$",
+        "unpass_positive_examples_three": [],
+        "unpass_negative_examples_three": [
+            "12345"
+        ],
+        "regex_four": "^(?:(?:[0-9]+)|(?:[०-९]+)|(?:[๐-๙]+))$",
+        "unpass_positive_examples_four": [],
+        "unpass_negative_examples_four": [
+            "12345"
+        ],
+        "splitRegex": [
+            "(",
+            "([0-9]+)",
+            "|",
+            "([०-९]+)",
+            "|",
+            "([๐-๙]+)",
+            ")"
+        ],
+        "regex_pass": "(([0-9]{1,2})|([०-९]{1,2})|([๐-๙]{1,2})|([๐-๙]+))"
+    },
+    {
+        "nl": "match the character 쎩  and the character é",
+        "ans_regex": "\\uC3A9\\xe9",
+        "matches": [
+            "쎩é"
+        ],
+        "non_matches": [
+            "สวัสดี",
+            "こんにちは",
+            "Привет,мир!",
+            "你好，世界",
+            "สวัสดีครับ",
+            "Καλημέρα!"
+        ],
+        "note": null,
+        "id": 14,
+        "regex_one": "cruisé ``` \n\n**Note:** The regular expression provided above is incorrect. The correct regular expression should be:\n\n``` 쎩é",
+        "unpass_positive_examples_one": [
+            "쎩é"
+        ],
+        "unpass_negative_examples_one": [
+            "สวัสดี",
+            "こんにちは",
+            "Привет,мир!",
+            "你好，世界",
+            "สวัสดีครับ",
+            "Καλημέρα!"
+        ],
+        "regex_two": "<tool_call>é",
+        "unpass_positive_examples_two": [
+            "쎩é"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "",
+        "unpass_positive_examples_three": [
+            "쎩é"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "\"groupé\"",
+        "unpass_positive_examples_four": [
+            "쎩é"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "group",
+            "é"
+        ],
+        "regex_pass": "\\wé"
+    },
+    {
+        "nl": "match only when the contained string is all number and can contains decimal point and thousand marker",
+        "ans_regex": "^-?[0-9][0-9,\\.]+$",
+        "matches": [
+            "1.3",
+            "123124.1123",
+            "1324345.3",
+            "-1.3",
+            "5623452",
+            "63867852.2"
+        ],
+        "non_matches": [
+            "2",
+            "-1",
+            "4",
+            "fe",
+            "efw21",
+            "34-"
+        ],
+        "note": null,
+        "id": 47,
+        "regex_one": "^-?\\d{1,3}(,\\d{3})*(\\.\\d+)?$",
+        "unpass_positive_examples_one": [
+            "123124.1123",
+            "1324345.3",
+            "5623452",
+            "63867852.2"
+        ],
+        "unpass_negative_examples_one": [
+            "2",
+            "-1",
+            "4"
+        ],
+        "regex_two": "^(?!-?\\d$)-?\\d{1,3}(,\\d{3})*(\\.\\d+)?$",
+        "unpass_positive_examples_two": [
+            "123124.1123",
+            "1324345.3",
+            "5623452",
+            "63867852.2"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "^-?\\d{1,3}(,\\d{3})*(\\.\\d+)?$",
+        "unpass_positive_examples_three": [
+            "123124.1123",
+            "1324345.3",
+            "5623452",
+            "63867852.2"
+        ],
+        "unpass_negative_examples_three": [
+            "2",
+            "-1",
+            "4"
+        ],
+        "regex_four": "^-?(?:\\d{1,3}(?:,\\d{3})*|\\d{1,3})(\\.\\d+)?$",
+        "unpass_positive_examples_four": [
+            "123124.1123",
+            "1324345.3",
+            "5623452",
+            "63867852.2"
+        ],
+        "unpass_negative_examples_four": [
+            "2",
+            "-1",
+            "4"
+        ],
+        "splitRegex": [
+            "-?",
+            "(",
+            "\\d{1,3}(,\\d{3})*",
+            "|",
+            "\\d{1,3}",
+            ")",
+            "(",
+            "\\.\\d+",
+            "?",
+            ")"
+        ],
+        "regex_pass": "-?(\\d{1,3}(,\\d{3})*|\\d{1,3})((\\d*\\.?\\d+))"
+    },
+    {
+        "nl": "match North American phone numbers in various formats, including those with or without international dialing codes, with or without parentheses around the area code, and with different separators. ",
+        "ans_regex": "^(\\+0?1\\s)?\\(?\\d{3}\\)?[\\s.-]\\d{3}[\\s.-]\\d{4}$",
+        "matches": [
+            "(123) 456-7890",
+            "555-555-5555",
+            "+1 555-123-4567",
+            "555.555.5555",
+            "+12 (555) 678-9012",
+            "(987) 654.3210"
+        ],
+        "non_matches": [
+            "1234567890",
+            "555_555_5555",
+            "(555-123-4567)",
+            "555.5555.5555",
+            "+12 (555) 678-90123",
+            "(987-654-3210)"
+        ],
+        "note": null,
+        "id": 97,
+        "regex_one": "(\\+\\d{1,2}\\s)?(\\(\\d{3}\\)|\\d{3})[-.\\s]?\\d{3}[-.\\s]?\\d{4}",
+        "unpass_positive_examples_one": [],
+        "unpass_negative_examples_one": [
+            "1234567890"
+        ],
+        "regex_two": "(\\+\\d{1,2}\\s)?(\\(\\d{3}\\)|\\d{3})[-.\\s]?\\d{3}[-.\\s]?\\d{4}(?!^\\d{10}$)",
+        "unpass_positive_examples_two": [],
+        "unpass_negative_examples_two": [
+            "1234567890"
+        ],
+        "regex_three": "(\\+\\d{1,2}\\s)?(\\(\\d{3}\\)|\\d{3})[-.\\s]?\\d{3}[-.\\s]?\\d{4}(?!\\d{10})",
+        "unpass_positive_examples_three": [],
+        "unpass_negative_examples_three": [
+            "1234567890"
+        ],
+        "regex_four": "^(\\+\\d{1,2}\\s)?(\\(\\d{3}\\)|\\d{3})[-.\\s]?\\d{3}[-.\\s]?\\d{4}$",
+        "unpass_positive_examples_four": [],
+        "unpass_negative_examples_four": [
+            "1234567890"
+        ],
+        "splitRegex": [
+            "(\\+\\d{1,2}\\s)?",
+            "(\\(\\d{3}\\)|\\d{3})",
+            "[-.\\s]?",
+            "\\d{3}",
+            "[-.\\s]?",
+            "\\d{4}"
+        ],
+        "regex_pass": "(\\+\\d{1,2}\\s)?(\\(\\d{3}\\)|\\d{3})[-.\\s]?\\d{3}[-.][-.\\s]?\\d{4}"
+    },
+    {
+        "nl": "match the line does not contain red, green or blue anywhere in it but contains the word \"engine\" but without any of those colors",
+        "ans_regex": "^(?!.*(red|green|blue)).*engine",
+        "matches": [
+            "search",
+            "engine",
+            "game",
+            "engine",
+            "jet",
+            "engine",
+            "steam",
+            "engine",
+            "car",
+            "engine",
+            "rocket",
+            "engine"
+        ],
+        "non_matches": [
+            "red",
+            "green",
+            "blue",
+            "greenery",
+            "reddish",
+            "blueberry"
+        ],
+        "note": null,
+        "id": 100,
+        "regex_one": "^(?!.*\\b(red|green|blue)\\b)(?=.*\\bengine\\b).*",
+        "unpass_positive_examples_one": [
+            "search",
+            "game",
+            "jet",
+            "steam",
+            "car",
+            "rocket"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "^(?!.*\\b(red|green|blue)\\b)(?=.*\\bengine\\b).*",
+        "unpass_positive_examples_two": [
+            "search",
+            "game",
+            "jet",
+            "steam",
+            "car",
+            "rocket"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "^(?!.*\\b(red|green|blue)\\b)(?=.*\\bengine\\b).*$",
+        "unpass_positive_examples_three": [
+            "search",
+            "game",
+            "jet",
+            "steam",
+            "car",
+            "rocket"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "^(?!.*\\b(red|green|blue)\\b).*\\bengine\\b.*",
+        "unpass_positive_examples_four": [
+            "search",
+            "game",
+            "jet",
+            "steam",
+            "car",
+            "rocket"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "(?!.*\\b(red|green|blue)\\b)",
+            ".*\\bengine\\b.*"
+        ],
+        "regex_pass": "(?:search|engine|game|jet|steam|car|rocket)"
+    },
+    {
+        "nl": "match the empty string at the beginning of the line when the first string is not the \"foo\"",
+        "ans_regex": "^(?!foo).*",
+        "matches": [
+            "bar",
+            "bazqux",
+            "hello",
+            "world",
+            "test",
+            "this is a long sentence without foo"
+        ],
+        "non_matches": [
+            "foo",
+            "foobar",
+            "foo123",
+            "food",
+            "foo",
+            "fooa"
+        ],
+        "note": "部分匹配",
+        "id": 127,
+        "regex_one": "^(?!(foo))",
+        "unpass_positive_examples_one": [
+            "bar",
+            "bazqux",
+            "hello",
+            "world",
+            "test",
+            "this is a long sentence without foo"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "^(?!(foo))",
+        "unpass_positive_examples_two": [
+            "bar",
+            "bazqux",
+            "hello",
+            "world",
+            "test",
+            "this is a long sentence without foo"
+        ],
+        "unpass_negative_examples_two": [],
+        "regex_three": "^(?!foo)",
+        "unpass_positive_examples_three": [
+            "bar",
+            "bazqux",
+            "hello",
+            "world",
+            "test",
+            "this is a long sentence without foo"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "^(?!foo).",
+        "unpass_positive_examples_four": [
+            "bar",
+            "bazqux",
+            "hello",
+            "world",
+            "test",
+            "this is a long sentence without foo"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "(?!foo)",
+            "."
+        ],
+        "regex_pass": "(?!foo).+"
+    },
+    {
+        "nl": "matching ABD, ADC and so on but not ABC",
+        "ans_regex": "^(?!ABC)A..$",
+        "matches": [
+            "A12",
+            "A34",
+            "Axy",
+            "ABB",
+            "A00",
+            "Aab"
+        ],
+        "non_matches": [
+            "ABC",
+            "ABCD",
+            "ABC12",
+            "ABCE",
+            "123ABC",
+            "XABC"
+        ],
+        "note": null,
+        "id": 144,
+        "regex_one": "^(?!AB)A..$",
+        "unpass_positive_examples_one": [
+            "ABB"
+        ],
+        "unpass_negative_examples_one": [],
+        "regex_two": "^(?!B)A..$",
+        "unpass_positive_examples_two": [],
+        "unpass_negative_examples_two": [
+            "ABC"
+        ],
+        "regex_three": "^(?!AB)A..$",
+        "unpass_positive_examples_three": [
+            "ABB"
+        ],
+        "unpass_negative_examples_three": [],
+        "regex_four": "^A(?!B.).{2}$",
+        "unpass_positive_examples_four": [
+            "ABB"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "A",
+            "(?!B.)",
+            ".{2}"
+        ],
+        "regex_pass": "A(?!BC).{2}"
+    },
+    {
+        "nl": "match apple, banana, or a blank string, and following it there will be a 0 or 1 hyphens.",
+        "ans_regex": "123-(?:(apple|banana|)-|)456",
+        "matches": [
+            "123-apple-456",
+            "123-banana-456",
+            "123--456",
+            "123-456"
+        ],
+        "non_matches": [
+            "123-oranges-456",
+            "123-abc-456",
+            "123-apples-456",
+            "123--fruit-456",
+            "123-banana",
+            "123456-789"
+        ],
+        "note": null,
+        "id": 155,
+        "regex_one": "^.*\\b(?:apple|banana|)\\b-?.*$",
+        "unpass_positive_examples_one": [],
+        "unpass_negative_examples_one": [
+            "123-oranges-456",
+            "123-abc-456",
+            "123-apples-456",
+            "123--fruit-456",
+            "123-banana",
+            "123456-789"
+        ],
+        "regex_two": "^(?:(.*\\b(apple|banana)\\b-?)|(-?))$",
+        "unpass_positive_examples_two": [
+            "123-apple-456",
+            "123-banana-456",
+            "123--456",
+            "123-456"
+        ],
+        "unpass_negative_examples_two": [
+            "123-banana"
+        ],
+        "regex_three": "^(?:(.*\\b(apple|banana)\\b-?.*)|(-?))$",
+        "unpass_positive_examples_three": [
+            "123--456",
+            "123-456"
+        ],
+        "unpass_negative_examples_three": [
+            "123-banana"
+        ],
+        "regex_four": "^(?:(.*\\b(apple|banana)\\b-?)|(-?))$",
+        "unpass_positive_examples_four": [
+            "123-apple-456",
+            "123-banana-456",
+            "123--456",
+            "123-456"
+        ],
+        "unpass_negative_examples_four": [
+            "123-banana"
+        ],
+        "splitRegex": [
+            "((",
+            ".*\\b(apple|banana)\\b-?",
+            ")|(",
+            "-?",
+            "))"
+        ],
+        "regex_pass": "(((123-(apple|banana)?-?456)))"
+    },
+    {
+        "nl": "match abc_..._ghi and ... can be any characters except xxx and the length of it is arbitrary.",
+        "ans_regex": "\\babc_(?!x+_)[^_]+_ghi\\b",
+        "matches": [
+            "abc_123_ghi",
+            "abc_456_ghi",
+            "abc_xyz_ghi",
+            "abc_abc_ghi",
+            "abc_def_ghi",
+            "abc_789_ghi"
+        ],
+        "non_matches": [
+            "abc_x_ghi",
+            "abc_x_ghi_def",
+            "abc_x_ghi_abc",
+            "abc_x_ghi_x",
+            "abc_x_ghi_x_abc",
+            "abc_x_ghi_x_def"
+        ],
+        "note": "部分匹配",
+        "id": 178,
+        "regex_one": "^abc_(?!.*xxx).*_ghi$",
+        "unpass_positive_examples_one": [],
+        "unpass_negative_examples_one": [
+            "abc_x_ghi"
+        ],
+        "regex_two": "^abc_(?!xxx)[^_]*_ghi$",
+        "unpass_positive_examples_two": [],
+        "unpass_negative_examples_two": [
+            "abc_x_ghi"
+        ],
+        "regex_three": "^abc_(?!.*xxx)[^_]*_ghi$",
+        "unpass_positive_examples_three": [],
+        "unpass_negative_examples_three": [
+            "abc_x_ghi"
+        ],
+        "regex_four": "^abc_(?!.*xxx)[^x]*_ghi$",
+        "unpass_positive_examples_four": [
+            "abc_xyz_ghi"
+        ],
+        "unpass_negative_examples_four": [],
+        "splitRegex": [
+            "abc_",
+            "(?!.*xxx)",
+            "[x]*",
+            "_ghi"
+        ],
+        "regex_pass": "abc_(?!x_)[a-z0-9]+_ghi"
+    }
+]
