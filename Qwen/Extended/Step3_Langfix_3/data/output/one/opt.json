@@ -1,0 +1,69 @@
+[{
+    "nl": "capture the information from the date ( 01 Aug SA ) all the way to the beginning of the next date EG ( 31 Jul FR 0135 HKG MEL 33K 18:00 19:44 ) in the first instance and ( 01 Aug SA 06:40 07:10 11:10 ) in the next etc.",
+    "ans_regex": "(?=\\d{2}\\s+[A-Z][a-z]{2}\\s+\\w{2})(.+?)(?:(?=\\d{2}\\s+[A-Z][a-z]{2}\\s+\\w{2})|$)",
+    "matches": [
+        "12 Abc De",
+        "34 Xyz Tu",
+        "56 Qwe Rf",
+        "78 Jkl Mn",
+        "90 Abc De",
+        "01 Xyz Tu"
+    ],
+    "non_matches": [
+        "Xyz Tu 34",
+        "56 Qw Rf",
+        "78 Jkl_Mn",
+        "01Xy z Tu",
+        "2 3 Qwe Rf",
+        "45-Jkl Mn"
+    ],
+    "note": null,
+    "id": 186,
+    "regex_one": "\\d{2} [A-Z][a-z]{2} [A-Z]{2} (.*?) \\d{2} [A-Z][a-z]{2} [A-Z]{2}",
+    "unpass_positive_examples_one": [
+        "12 Abc De",
+        "34 Xyz Tu",
+        "56 Qwe Rf",
+        "78 Jkl Mn",
+        "90 Abc De",
+        "01 Xyz Tu"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "\\d{2} [A-Z][a-z]{2} [A-Z]{2} (.*?)(?=\\d{2} [A-Z][a-z]{2} [A-Z]{2})",
+    "unpass_positive_examples_two": [
+        "12 Abc De",
+        "34 Xyz Tu",
+        "56 Qwe Rf",
+        "78 Jkl Mn",
+        "90 Abc De",
+        "01 Xyz Tu"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\d{2} [A-Z][a-z]{2} [A-Z]{2} (.*?)(?=\\d{2} [A-Z][a-z]{2} [A-Z]{2}|$)",
+    "unpass_positive_examples_three": [
+        "12 Abc De",
+        "34 Xyz Tu",
+        "56 Qwe Rf",
+        "78 Jkl Mn",
+        "90 Abc De",
+        "01 Xyz Tu"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\d{2} [A-Z][a-z]{2} [A-Z]{2} (.*)(?=\\d{2} [A-Z][a-z]{2} [A-Z]{2}|$)",
+    "unpass_positive_examples_four": [
+        "12 Abc De",
+        "34 Xyz Tu",
+        "56 Qwe Rf",
+        "78 Jkl Mn",
+        "90 Abc De",
+        "01 Xyz Tu"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\d{2} ",
+        "[A-Z][a-z]{2} ",
+        "[A-Z]{2} ",
+        "(.*)(?=\\d{2} [A-Z][a-z]{2} [A-Z]{2}|)"
+    ],
+    "regex_pass": "\\d{2} [A-Z][a-z]{2} (.*)(?=\\d{2} [A-Z][a-z]{2} [A-Z]{2}|)"
+}]

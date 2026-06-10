@@ -1,0 +1,2249 @@
+[{
+    "description": "A LIST OF FOUR STRING.THE FIRST STRING CONSIST OF 1+LOWERCASE AND SECOND STRING CONSIST OF DIGIT AND THIRD STRING CONSIST OF 3+LETTER AND FINAL STRING CONSIST OF 2 '5'",
+    "ans_regex": "([a-z]){1,100}([0-9]|[A-Za-z])([A-Za-z]){3,100}(5){2,2}",
+    "matches": [
+        "j3Fva55",
+        "dHBetKx55",
+        "hFVhUQZjZInqmcHSYz55",
+        "bOLgUacOfitvsDj55",
+        "dJDsEahEleIbXDtjP55",
+        "j2cKPD55"
+    ],
+    "non_matches": [
+        "hlzWni5",
+        "uvw0fcR555",
+        "gqstvvtclobbi6wz55",
+        "8fqXOBcet55",
+        "hxv9eLsxF5",
+        "uvw0fNK555"
+    ],
+    "id": 6,
+    "regex_one": "^[a-z]+[0-9]+[a-zA-Z]{3,}55$",
+    "unpass_positive_examples_one": [
+        "dHBetKx55",
+        "hFVhUQZjZInqmcHSYz55",
+        "bOLgUacOfitvsDj55",
+        "dJDsEahEleIbXDtjP55"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[a-z]+.*[0-9]+.*[a-zA-Z]{3,}.*55$",
+    "unpass_positive_examples_two": [
+        "dHBetKx55",
+        "hFVhUQZjZInqmcHSYz55",
+        "bOLgUacOfitvsDj55",
+        "dJDsEahEleIbXDtjP55"
+    ],
+    "unpass_negative_examples_two": [
+        "uvw0fcR555",
+        "uvw0fNK555"
+    ],
+    "regex_three": "^[a-zA-Z]+.*[0-9]+.*[a-zA-Z]{3,}.*55$",
+    "unpass_positive_examples_three": [
+        "dHBetKx55",
+        "hFVhUQZjZInqmcHSYz55",
+        "bOLgUacOfitvsDj55",
+        "dJDsEahEleIbXDtjP55"
+    ],
+    "unpass_negative_examples_three": [
+        "uvw0fcR555",
+        "uvw0fNK555"
+    ],
+    "regex_four": "^[a-z]+[0--9]+[a-zA-Z]{3,}55$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-z]+",
+        "[0-9]+",
+        "[a-zA-Z]{3,}",
+        "55"
+    ],
+    "regex_pass": "[a-z]+[0-9]{0,1000}[a-zA-Z]{3,}55"
+},
+{
+    "description": "A string starting with 2 to 3 letters followed by 2 to 3 lowercase letters followed by 3 to 4 capital letters",
+    "ans_regex": "([A-Za-z]){2,3}([a-z]){3,3}([A-Z]){3,4}",
+    "matches": [
+        "nxnknrUKZK",
+        "JLvxoVVIC",
+        "nxCesuCTHH",
+        "HXlzrVVQ",
+        "JyHwqhUZW",
+        "JLLxpyTAM"
+    ],
+    "non_matches": [
+        "XjirINGA",
+        "PlzsmLJDPW",
+        "FxmtjdiAPXW",
+        "PJvwyQSNAJ",
+        "NlHoiLYNW",
+        "pmaoAIHX"
+    ],
+    "id": 21,
+    "regex_one": "^[A-Za-z]{2,3}[a-z]{2,3}[A-Z]{3,4}$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "XjirINGA",
+        "NlHoiLYNW",
+        "pmaoAIHX"
+    ],
+    "regex_two": "^[A-Za-z]{2,3}[a-z]{2,3}[A-Z]{3,4}$",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "XjirINGA",
+        "NlHoiLYNW",
+        "pmaoAIHX"
+    ],
+    "regex_three": "^[A-Z]{2,3}[a-z]{2,3}[A-Z]{3,4}$",
+    "unpass_positive_examples_three": [
+        "nxnknrUKZK",
+        "nxCesuCTHH",
+        "JyHwqhUZW"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?=[A-Za-z]{2,3}[a-z]{2,3}[A-Z]{3,4}$)[A-Za-z]{2,3}[a-z]{2,3}[A-Z]{3,4}$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "XjirINGA",
+        "NlHoiLYNW",
+        "pmaoAIHX"
+    ],
+    "splitRegex": [
+        "(?=[A-Za-z]{2,3}[a-z]{2,3}[A-Z]{3,4})",
+        "[A-Za-z]{2,3}",
+        "[a-z]{2,3}",
+        "[A-Z]{3,4}"
+    ],
+    "regex_pass": "(?=[A-Za-z]{2,3}[a-z]{2,3}[A-Z]{3,4})[A-Za-z]{2,3}[a-z]{3,3}[A-Z]{3,4}"
+},
+{
+    "description": "A LIST OF FIVE STRINGS. FIRST STRINGS CONSISTS OF 3-4 LETTER AND SECOND STRING CONSISTS OF 1-4 LOWERCASE AND THIRD STRINGS CONSISTS OF 3-4 LETTER AND FOUR STRINGS CONSISTS OF 1+CAPITAL AND FINAL STRINGS CONSISTS OF 3-4 LETTER.",
+    "ans_regex": "([A-Za-z]){3,4}(([a-z]){1,4})?([A-Za-z]){3,4}(([A-Z]){1,100})?([A-Za-z]){3,4}",
+    "matches": [
+        "XwOEDjcZYOJYBVTI",
+        "SubwRgNjFXUHWGpml",
+        "mszLiZJPeNMMCAGVLWC",
+        "mszLiZJPeNMMCAGVLfS",
+        "YCmBIpNFJFWPXERoVY",
+        "ZXhwbMpDtdqi"
+    ],
+    "non_matches": [
+        "VJHEEexpJDiiRWUudBU",
+        "GJreRmEgqQsWJ"
+    ],
+    "id": 22,
+    "regex_one": "[A-Za-z]{3,4}[a-z]{1,4}[A-Za-z]{3,4}[A-Z]+[A-Za-z]{3,4}",
+    "unpass_positive_examples_one": [
+        "XwOEDjcZYOJYBVTI",
+        "YCmBIpNFJFWPXERoVY"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "[A-Za-z]{3,4}[a-z]{1,4}[A-Za-z]{3,4}[A-Z]+[A-Za-z]{3,4}",
+    "unpass_positive_examples_two": [
+        "XwOEDjcZYOJYBVTI",
+        "YCmBIpNFJFWPXERoVY"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "[A-Za-z]{3,4}[a-z]{1,4}[A-Za-z]{3,4}[A-Z]+[A-Za-z]{3,4}",
+    "unpass_positive_examples_three": [
+        "XwOEDjcZYOJYBVTI",
+        "YCmBIpNFJFWPXERoVY"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "[A-Za-z]{3,4}[a-z]{1,4}[A-Za-z]{3,4}[A-Z]+[A-Za-z]{3,4}",
+    "unpass_positive_examples_four": [
+        "XwOEDjcZYOJYBVTI",
+        "YCmBIpNFJFWPXERoVY"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[A-Za-z]{3,4}",
+        "[a-z]{1,4}",
+        "[A-Za-z]{3,4}",
+        "[A-Z]+",
+        "[A-Za-z]{3,4}"
+    ],
+    "regex_pass": "[A-Za-z]{3,4}[a-z]{0,4}[A-Za-z]{3,4}[A-Z]+[A-Za-z]{3,4}"
+},
+{
+    "description": "A LIST OF THIRD STRING. THE FIRST STRING CONSIST OF 2+ LOWERCASE AND SECOND STRING CONSIST OF 3-4 'T' AND FINAL STRING CONSIST OF 1-4 'B'",
+    "ans_regex": "([a-z]){2,100}(T){3,4}(b){1,4}",
+    "matches": [
+        "lxnyqomdvpgTTTTbb",
+        "ethyhidnxTTTbbbb",
+        "unTTTTbb",
+        "bsdlqzsvTTTbbb",
+        "sasodxcvkymtlxTTTTb",
+        "ethyhidnxTTTTbbb"
+    ],
+    "non_matches": [
+        "phpkwdxrTTTbbbbb",
+        "yzrTTb",
+        "ozwypcnzxktddTTb",
+        "elfTTTbbbbb",
+        "wyuxuTTTbbbbb",
+        "dhyvibTTTbbbbb"
+    ],
+    "id": 26,
+    "regex_one": "^[a-z]{2,}T{3,4}B{1,4}$",
+    "unpass_positive_examples_one": [
+        "lxnyqomdvpgTTTTbb",
+        "ethyhidnxTTTbbbb",
+        "unTTTTbb",
+        "bsdlqzsvTTTbbb",
+        "sasodxcvkymtlxTTTTb",
+        "ethyhidnxTTTTbbb"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[a-z]{2,}T{3,4}.*?B{1,4}$",
+    "unpass_positive_examples_two": [
+        "lxnyqomdvpgTTTTbb",
+        "ethyhidnxTTTbbbb",
+        "unTTTTbb",
+        "bsdlqzsvTTTbbb",
+        "sasodxcvkymtlxTTTTb",
+        "ethyhidnxTTTTbbb"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[a-z]{2,}T{3,4}.*B{1,4}$",
+    "unpass_positive_examples_three": [
+        "lxnyqomdvpgTTTTbb",
+        "ethyhidnxTTTbbbb",
+        "unTTTTbb",
+        "bsdlqzsvTTTbbb",
+        "sasodxcvkymtlxTTTTb",
+        "ethyhidnxTTTTbbb"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "`^[a-z]{2,}T{3,4}B{1,4}$`",
+    "unpass_positive_examples_four": [
+        "lxnyqomdvpgTTTTbb",
+        "ethyhidnxTTTbbbb",
+        "unTTTTbb",
+        "bsdlqzsvTTTbbb",
+        "sasodxcvkymtlxTTTTb",
+        "ethyhidnxTTTTbbb"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-z]{2,}",
+        "T{3,4}",
+        "B{1,4}"
+    ],
+    "regex_pass": "(?:[a-z]{2,})t{3,4}b{1,4}"
+},
+{
+    "description": "consecutive sets of either 'gd' or 'scy' which you may separate with '|' if you choose. End the string with 3 or more numbers if you like or just leave them off.",
+    "ans_regex": "((gd)|(scy))(l)?((gd)|(scy))(([0-9]){3,100})?",
+    "matches": [
+        "scygd232",
+        "gdlscy833791687",
+        "gdlgd825041883566634",
+        "gdgd5369009739260",
+        "scylgd24254688",
+        "gdlgd"
+    ],
+    "non_matches": [
+        "gdscy66",
+        "scyllscy074",
+        "scygd88",
+        "gdlgh",
+        "scyllscy58910754",
+        "scyllgd"
+    ],
+    "id": 35,
+    "regex_one": "^(gd|scy)(\\|(gd|scy))*(\\d{3,})?$",
+    "unpass_positive_examples_one": [
+        "scygd232",
+        "gdlscy833791687",
+        "gdlgd825041883566634",
+        "gdgd5369009739260",
+        "scylgd24254688",
+        "gdlgd"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(gd|scy)([^\\d]*?(gd|scy))*([^\\d]*?(\\d{3,})?)$",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "scyllscy074",
+        "gdlgh",
+        "scyllscy58910754",
+        "scyllgd"
+    ],
+    "regex_three": "^(gd|scy)(|gd|scy)*(\\d{3,})?$",
+    "unpass_positive_examples_three": [
+        "gdlscy833791687",
+        "gdlgd825041883566634",
+        "scylgd24254688",
+        "gdlgd"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(gd|scy)(l(gd|scy))*(\\d{3,})?$",
+    "unpass_positive_examples_four": [
+        "scygd232",
+        "gdgd5369009739260"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(gd|scy)",
+        "(l(gd|scy))*",
+        "(\\d{3,})?"
+    ],
+    "regex_pass": "(?:(gd|scy))*(l(gd|scy))*(\\d{3,})?"
+},
+{
+    "description": "This line has 3 strings separated with semicolons. There are only numbers and letters. The first and last must use lowercase letters, but the last must be 3 long and cannot contain numbers.",
+    "ans_regex": "([0-9]|[a-z]){1,100};([A-Za-z]|[0-9]){1,100};([a-z]){3,3}",
+    "matches": [
+        "7;UpqtzYF2y1Ix8;usc",
+        "ad7;Y85X0g9xx;nmn",
+        "7f95;g;qlc",
+        "ad7;Y85X0g93w;weg",
+        "pfh;BCLEbw37;bnv",
+        "7;UpqtzYF2y1IJ6;tja"
+    ],
+    "non_matches": [
+        "q5vy3hw;B7;lk",
+        "2;e;lz",
+        "a;M9xR29RX;ho",
+        "t796;YX2G34B10f;nr",
+        "9;s5G8ZS2ZC;rn",
+        "l;32;xr"
+    ],
+    "id": 52,
+    "regex_one": "^[a-z][a-zA-Z0-9]*[a-z];(?=.*[a-zA-Z])[a-zA-Z0-9]+;[a-z]{3}$",
+    "unpass_positive_examples_one": [
+        "7;UpqtzYF2y1Ix8;usc",
+        "ad7;Y85X0g9xx;nmn",
+        "7f95;g;qlc",
+        "ad7;Y85X0g93w;weg",
+        "7;UpqtzYF2y1IJ6;tja"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[a-z0-9][a-zA-Z0-9]*[a-z0-9];(?=.*[a-zA-Z])[a-zA-Z0-9]+;[a-z]{3}$",
+    "unpass_positive_examples_two": [
+        "7;UpqtzYF2y1Ix8;usc",
+        "7;UpqtzYF2y1IJ6;tja"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[a-z][a-zA-Z0-9]*[a-z];(?=.*[a-zA-Z])[a-zA-Z0-9]+;[a-z]{3}$",
+    "unpass_positive_examples_three": [
+        "7;UpqtzYF2y1Ix8;usc",
+        "ad7;Y85X0g9xx;nmn",
+        "7f95;g;qlc",
+        "ad7;Y85X0g93w;weg",
+        "7;UpqtzYF2y1IJ6;tja"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[a-z][a-zA-Z0-9]*[a-z];(?=.*[a-zA-Z])[a-zA-Z0-9]+;[a-z]{3}$",
+    "unpass_positive_examples_four": [
+        "7;UpqtzYF2y1Ix8;usc",
+        "ad7;Y85X0g9xx;nmn",
+        "7f95;g;qlc",
+        "ad7;Y85X0g93w;weg",
+        "7;UpqtzYF2y1IJ6;tja"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-z]",
+        "[a-zA-Z0-9]*",
+        "[a-z]",
+        ";",
+        "(?=.*[a-zA-Z])",
+        "[a-zA-Z0-9]+",
+        ";",
+        "[a-z]{3}"
+    ],
+    "regex_pass": "[a-zA-Z0-9]*;(?=.*[a-zA-Z])[a-zA-Z0-9]+;[a-z]{3}"
+},
+{
+    "description": "More than 3 capital letters followed by 4 letters and ending with more than 3 capital letters",
+    "ans_regex": "([A-Z]){3,100}([A-Za-z]){4,4}([A-Z]){3,100}",
+    "matches": [
+        "SPOWuNtVLRVY",
+        "HUPkQVlQCSJOYIRPBYZ",
+        "WCYNQERfrfgKUS",
+        "WCYNQERfrIOIMT",
+        "NEZYELqTVICOXFZ",
+        "KRVqfmfLYZESOVTDRCFS"
+    ],
+    "non_matches": [
+        "MOENekJlsVZEUAQZEXPK",
+        "FDEWqmOutLQOUCVUDSZ"
+    ],
+    "id": 99,
+    "regex_one": "[A-Z]{4,}[A-Za-z]{4}[A-Z]{4,}",
+    "unpass_positive_examples_one": [
+        "HUPkQVlQCSJOYIRPBYZ",
+        "WCYNQERfrfgKUS",
+        "KRVqfmfLYZESOVTDRCFS"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "[A-Z]{4,}[A-Za-z]{4,}[A-Z]{4,}",
+    "unpass_positive_examples_two": [
+        "HUPkQVlQCSJOYIRPBYZ",
+        "WCYNQERfrfgKUS",
+        "KRVqfmfLYZESOVTDRCFS"
+    ],
+    "unpass_negative_examples_two": [
+        "MOENekJlsVZEUAQZEXPK",
+        "FDEWqmOutLQOUCVUDSZ"
+    ],
+    "regex_three": "[A-Z]{4,}[a-z]{4}[A-Z]{4,}",
+    "unpass_positive_examples_three": [
+        "SPOWuNtVLRVY",
+        "HUPkQVlQCSJOYIRPBYZ",
+        "WCYNQERfrfgKUS",
+        "WCYNQERfrIOIMT",
+        "NEZYELqTVICOXFZ",
+        "KRVqfmfLYZESOVTDRCFS"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "[A-Z]{4,}[A-Za-z]{4}[A-Z]{4,}",
+    "unpass_positive_examples_four": [
+        "HUPkQVlQCSJOYIRPBYZ",
+        "WCYNQERfrfgKUS",
+        "KRVqfmfLYZESOVTDRCFS"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[A-Z]{4,}",
+        "[A-Za-z]{4}",
+        "[A-Z]{4,}"
+    ],
+    "regex_pass": "(?:[A-Z]{1,1000})*[A-Za-z]{3,4}[A-Z]{1,1000}"
+},
+{
+    "description": "THERE ARE FIVE STRINGS.FIRST AND FOURTH STRINGS CONSIST BY 'r' LOWERCASE LETTERS. SECOND STRINGS CONSIST BY 2 TO 4 'q' LOWERCASE LETTER.THIRD STRING CONSIST BY 1 TO 2 LETTERS.LAST STRING CONSIST BY '257' OR '786' NUMERIC VALUE",
+    "ans_regex": "r(q){2,4}([A-Za-z]){1,2}r((257)|(786))",
+    "matches": [
+        "rqqqnjr786",
+        "rqqqpr786",
+        "rqqVr257",
+        "rqqqqfur786",
+        "rqqqtr786",
+        "rqqqr257"
+    ],
+    "non_matches": [
+        "rqqTrr871",
+        "rqqqqFBr68",
+        "rqqxr871",
+        "rqqqr37",
+        "rrqqqqIzr257",
+        "qqqOmr257"
+    ],
+    "id": 112,
+    "regex_one": "r+r{2,4}[a-zA-Z]{1,2}r+(257|786)",
+    "unpass_positive_examples_one": [
+        "rqqqnjr786",
+        "rqqqpr786",
+        "rqqVr257",
+        "rqqqqfur786",
+        "rqqqtr786",
+        "rqqqr257"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "r{1,4}q{2,4}[a-zA-Z]{1,2}r{1,}(257|786)",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "rrqqqqIzr257"
+    ],
+    "regex_three": "r{1,4}q{2,4}[a-zA-Z]{1,2}r(257|786)",
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "rrqqqqIzr257"
+    ],
+    "regex_four": "r{1,4}(?!r)q{2,4}[a-zA-Z]{1,2}r(257|786)",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "rrqqqqIzr257"
+    ],
+    "splitRegex": [
+        "r{1,4}(?!r)",
+        "q{2,4}",
+        "[a-zA-Z]{1,2}",
+        "r",
+        "(257|786)"
+    ],
+    "regex_pass": "rq{2,4}[a-zA-Z]{1,2}r{1,4}(?!r)(257|786)"
+},
+{
+    "description": "A LIST OF THREE STRINGS FIRST STRING CONSIST OF 1+ DIGIT NUMERIC VALUES OR CAPITAL LETTERS.SECOND STRING CONSIST OF 2 LETTERS THAT IS OPTIONAL. LAST STRING CONSIST OF 1+ DIGIT NUMERIC VALUES OR CAPITAL LETTERS.",
+    "ans_regex": "([0-9]|[A-Z]){1,100}(([A-Za-z]){2,2})?([0-9]|[A-Z]){1,100}",
+    "matches": [
+        "3AVR7DRP2Xb0W",
+        "1VMR",
+        "YJrv1J4U71P",
+        "9PFF33Y3ueB82B",
+        "ZJPG0NUd8Y14HL6",
+        "YJrv1J4U7D4"
+    ],
+    "non_matches": [
+        "MwIrRHQ",
+        "L",
+        "1lNaE1N34",
+        "dn61G7G4"
+    ],
+    "id": 130,
+    "regex_one": "^[A-Z0-9]+(?:[A-Z]{2})?[A-Z0-9]+$",
+    "unpass_positive_examples_one": [
+        "3AVR7DRP2Xb0W",
+        "YJrv1J4U71P",
+        "9PFF33Y3ueB82B",
+        "ZJPG0NUd8Y14HL6",
+        "YJrv1J4U7D4"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[A-Z0-9]+(?:[A-Z]{2})?[A-Z0-9]+$",
+    "unpass_positive_examples_two": [
+        "3AVR7DRP2Xb0W",
+        "YJrv1J4U71P",
+        "9PFF33Y3ueB82B",
+        "ZJPG0NUd8Y14HL6",
+        "YJrv1J4U7D4"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[A-Z0-9]+(?:[A-Z]{2})?[A-Z0-9]+$",
+    "unpass_positive_examples_three": [
+        "3AVR7DRP2Xb0W",
+        "YJrv1J4U71P",
+        "9PFF33Y3ueB82B",
+        "ZJPG0NUd8Y14HL6",
+        "YJrv1J4U7D4"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[A-Z0-9]+([A-Z]{2})?[A-Z0-9a-z]+$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "MwIrRHQ",
+        "1lNaE1N34"
+    ],
+    "splitRegex": [
+        "[A-Z0-9]+",
+        "([A-Z]{2})?",
+        "[A-Z0-9a-z]+"
+    ],
+    "regex_pass": "[A-Z0-9]{2,1000}([A-Z]{2})?[A-Z0-9a-z]+"
+},
+{
+    "description": "A LIST OF SIX STRINGS FIRST,THIRD AND FIFTH STRINGS ARE CONSIST OF 1+'N' OR 1+'D' SECOND AND FOURTH STRINGS ARE CONSIST OF FULL STOP SYMBOLS AND LAST STRING CONSIST OF 2 TO 3 DIGIT NUMERIC VALUES",
+    "ans_regex": "((N){1,100}|(D){1,100}).((N){1,100}|(D){1,100}).((N){1,100}|(D){1,100})([0-9]){2,3}",
+    "matches": [
+        "DD.NNNN.DDDDDD561",
+        "NN.N.N09",
+        "D.N.NNNNNNNNN954",
+        "DD.N.NNNNNNNNNNN756",
+        "DD.N.DDDDDDDDDDDD78",
+        "DDDDDDD.D.D24"
+    ],
+    "non_matches": [
+        ".D.NNNNNNN946",
+        ".DD.NNNNNNNNNN451",
+        ".D.DDDDDDDDDDDD31",
+        "NN.DDDDD.973",
+        "DD..NNNNNNNNNNNN39",
+        "NN.NNNNNNN.28"
+    ],
+    "id": 141,
+    "regex_one": "^[ND]+\\.[ND]+\\.[ND]+\\.\\d{2,3}$",
+    "unpass_positive_examples_one": [
+        "DD.NNNN.DDDDDD561",
+        "NN.N.N09",
+        "D.N.NNNNNNNNN954",
+        "DD.N.NNNNNNNNNNN756",
+        "DD.N.DDDDDDDDDDDD78",
+        "DDDDDDD.D.D24"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[ND]+\\.[ND]+\\.[ND]+\\.\\d{2,3}$",
+    "unpass_positive_examples_two": [
+        "DD.NNNN.DDDDDD561",
+        "NN.N.N09",
+        "D.N.NNNNNNNNN954",
+        "DD.N.NNNNNNNNNNN756",
+        "DD.N.DDDDDDDDDDDD78",
+        "DDDDDDD.D.D24"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[ND]+\\.[ND]+\\.[ND]+\\.[ND]+\\.[ND]+\\d{2,3}$",
+    "unpass_positive_examples_three": [
+        "DD.NNNN.DDDDDD561",
+        "NN.N.N09",
+        "D.N.NNNNNNNNN954",
+        "DD.N.NNNNNNNNNNN756",
+        "DD.N.DDDDDDDDDDDD78",
+        "DDDDDDD.D.D24"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[ND]+(\\.)*[ND]+(\\.)*[ND]+\\d{2,3}$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "DD..NNNNNNNNNNNN39"
+    ],
+    "splitRegex": [
+        "[ND]+",
+        "(\\.)",
+        "[ND]+",
+        "(\\.)",
+        "[ND]+",
+        "\\d{2,3}"
+    ],
+    "regex_pass": "[ND]+(\\.)[ND]+(\\.)[ND]+\\d{2,3}"
+},
+{
+    "description": "A LIST OF SIX STRINGS.FIRST STRING CONSIST OF 1+ LETTERS.SECOND STRINGS CONSIST OF 2+'o'.THIRD AND FITH STRINGS ARE CONSIST OF CAMA SYMBOLS. FOURTH AND LAST STRINGS CONSIST OF ALLOW LOWERCASE LETTERS, CAPITAL LETTERS AND '3'",
+    "ans_regex": "([A-Z]){1,100}(o){2,100},([a-z]|([A-Z]|3)){1,100},([a-z]|([A-Z]|3)){1,100}",
+    "matches": [
+        "Foo,F3,H3hAWRqvyQb",
+        "Yoo,3,3",
+        "OFooo,fI,w",
+        "Hoooo,T3m,i",
+        "Gooo,qKc3v,3MX3kV3s3",
+        "Xoo,3,33xwYTqPu3KF3"
+    ],
+    "non_matches": [
+        "Ooo,mJi6Q89m4,F",
+        "Soooo,cxH,HJTR13X",
+        "Voo,3,5",
+        "Yoo,6,3",
+        "Ooo,7,P"
+    ],
+    "id": 145,
+    "regex_one": "^[A-Za-z]+,o{2,},,[A-Za-z3]+,,[A-Za-z3]+$",
+    "unpass_positive_examples_one": [
+        "Foo,F3,H3hAWRqvyQb",
+        "Yoo,3,3",
+        "OFooo,fI,w",
+        "Hoooo,T3m,i",
+        "Gooo,qKc3v,3MX3kV3s3",
+        "Xoo,3,33xwYTqPu3KF3"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[A-Za-z]+,(?=.*o{2,})[A-Za-z0-9]+,,[A-Za-z3]+,,[A-Za-z3]+$",
+    "unpass_positive_examples_two": [
+        "Foo,F3,H3hAWRqvyQb",
+        "Yoo,3,3",
+        "OFooo,fI,w",
+        "Hoooo,T3m,i",
+        "Gooo,qKc3v,3MX3kV3s3",
+        "Xoo,3,33xwYTqPu3KF3"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[A-Za-z]+,o{2,},,[A-Za-z3]+,,[A-Za-z3]+$",
+    "unpass_positive_examples_three": [
+        "Foo,F3,H3hAWRqvyQb",
+        "Yoo,3,3",
+        "OFooo,fI,w",
+        "Hoooo,T3m,i",
+        "Gooo,qKc3v,3MX3kV3s3",
+        "Xoo,3,33xwYTqPu3KF3"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[A-Za-z]+,o{2,},[A-Za-z3]+,,[A-Za-z3]+$",
+    "unpass_positive_examples_four": [
+        "Foo,F3,H3hAWRqvyQb",
+        "Yoo,3,3",
+        "OFooo,fI,w",
+        "Hoooo,T3m,i",
+        "Gooo,qKc3v,3MX3kV3s3",
+        "Xoo,3,33xwYTqPu3KF3"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[A-Za-z]+",
+        ",",
+        "o{2,}",
+        ",",
+        "[A-Za-z3]+",
+        ",",
+        "[A-Za-z3]+"
+    ],
+    "regex_pass": "[A-Za-z]+o{2,},[A-Za-z3]+,[A-Za-z3]+"
+},
+{
+    "description": "The string starts with the number \"2\" one or more times and ends with two or more capital letters. The overall length is 4 to 18.",
+    "ans_regex": "(2){1,100}([A-Z]){2,100}",
+    "matches": [
+        "22XTUJ",
+        "2KDBWHTLRQXBBQGAD",
+        "2VDP",
+        "222DXIOGJJSPWPXUJP",
+        "2222LDETOWCYQKUYQA",
+        "22222UW"
+    ],
+    "non_matches": [
+        "XTIQFYCZV",
+        "222222222222F",
+        "222222A",
+        "2V",
+        "22222222X",
+        "UBZKUKJWWC"
+    ],
+    "id": 223,
+    "regex_one": "^2+(.{2,16}[A-Z]{2,})$",
+    "unpass_positive_examples_one": [
+        "2VDP"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^2+(.{2,16}?[A-Z]{2,})$",
+    "unpass_positive_examples_two": [
+        "2VDP"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^2+(.{2,14}[A-Z]{2,})$",
+    "unpass_positive_examples_three": [
+        "2VDP"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^2+([A-Z]{2,14}[A-Z]{2,})$",
+    "unpass_positive_examples_four": [
+        "2VDP",
+        "22222UW"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "2+",
+        "([A-Z]{2,14}[A-Z]{2,})"
+    ],
+    "regex_pass": "2+([A-Z]{0,14}[A-Z]{2,})"
+},
+{
+    "description": "The string starts with four letters and ends in four capital letters. The first string is followed by a capital letter\"O\" and the fourth string is followed by a capital letter \"W\". The third string is the capital letter \"C\" two or more times, the fourth string is a capital letter\"F\" or a capital letter \"N\" and the overall string length is 14 to 20.",
+    "ans_regex": "([A-Za-z]){4,4}O(C){2,100}(F|N)W([A-Z]){4,4}",
+    "matches": [
+        "lpFLOCCCFWRCYL",
+        "cPDGOCCCCCCFWQLMA",
+        "lduSOCCCCCCCCCFWUEVM",
+        "lduSOCCCCCCCCCNWDXVH",
+        "LDxjOCCCCFWISCS",
+        "cPDoOCCCCCCNWKSUR"
+    ],
+    "non_matches": [
+        "mOxgOCCCCCCCCCNUWXVK",
+        "IxoPvOCCCNWGRMD",
+        "OxsTOCFWWBLN",
+        "AfmyOCCCCCCCFWHRT",
+        "fTYvDOCCCCCCCFWVRLR",
+        "iKjIOCCCCCCCFUMCQT"
+    ],
+    "id": 240,
+    "regex_one": "^[a-zA-Z]{4}O(C{2,10})W[FN][A-Z]{4}$",
+    "unpass_positive_examples_one": [
+        "lpFLOCCCFWRCYL",
+        "cPDGOCCCCCCFWQLMA",
+        "lduSOCCCCCCCCCFWUEVM",
+        "lduSOCCCCCCCCCNWDXVH",
+        "LDxjOCCCCFWISCS",
+        "cPDoOCCCCCCNWKSUR"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[a-zA-Z]{4}O.*C{2,}.*W[FN][A-Z]{4}$",
+    "unpass_positive_examples_two": [
+        "lpFLOCCCFWRCYL",
+        "cPDGOCCCCCCFWQLMA",
+        "lduSOCCCCCCCCCFWUEVM",
+        "lduSOCCCCCCCCCNWDXVH",
+        "LDxjOCCCCFWISCS",
+        "cPDoOCCCCCCNWKSUR"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[a-zA-Z]{4}O.{0,6}C{2,}.{0,6}W[FN][A-Z]{4}$",
+    "unpass_positive_examples_three": [
+        "lpFLOCCCFWRCYL",
+        "cPDGOCCCCCCFWQLMA",
+        "lduSOCCCCCCCCCFWUEVM",
+        "lduSOCCCCCCCCCNWDXVH",
+        "LDxjOCCCCFWISCS",
+        "cPDoOCCCCCCNWKSUR"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?=[a-zA-Z]{14,20}$)[a-zA-Z]{4}O.*?C{2,}.*?W[FN][A-Z]{4}$",
+    "unpass_positive_examples_four": [
+        "lpFLOCCCFWRCYL",
+        "cPDGOCCCCCCFWQLMA",
+        "lduSOCCCCCCCCCFWUEVM",
+        "lduSOCCCCCCCCCNWDXVH",
+        "LDxjOCCCCFWISCS",
+        "cPDoOCCCCCCNWKSUR"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?=[a-zA-Z]{14,20})",
+        "[a-zA-Z]{4}",
+        "O",
+        ".*?",
+        "C{2,}",
+        ".*?",
+        "W",
+        "[FN]",
+        "[A-Z]{4}"
+    ],
+    "regex_pass": "(?=[a-zA-Z]{14,20})[a-zA-Z]{4}O.*?C{2,}.*?W[A-Z]{4}"
+},
+{
+    "description": "A list of three period separated strings. The first string allows letters and digits and must be greater than or equal to 2 in length. The third string is two to four capital letters and the final string is a number 3.",
+    "ans_regex": "((([A-Za-z]|[0-9]){1,100})&((.){2,100})).([A-Z]){2,4}.3",
+    "matches": [
+        "fYJa3cqkf3xZK.GY.3",
+        "0Yg152rM0.JXR.3",
+        "N1MQkb.UA.3",
+        "95wR5QPiY.RA.3",
+        "HDh0eA3A.IT.3",
+        "0W3g.AD.3"
+    ],
+    "non_matches": [
+        "5s6oSQ7K.H.3",
+        "Kf7.A.3",
+        "YymdSF0.EKGKQ.3",
+        "DuDpR54A6VK.PYTZY.3",
+        "da.DQRAV.3",
+        "OB.Z.3"
+    ],
+    "id": 248,
+    "regex_one": "[a-zA-Z0-9]{2,}\\.[a-zA-Z0-9]+\\.[A-Z]{2,4}\\.3",
+    "unpass_positive_examples_one": [
+        "fYJa3cqkf3xZK.GY.3",
+        "0Yg152rM0.JXR.3",
+        "N1MQkb.UA.3",
+        "95wR5QPiY.RA.3",
+        "HDh0eA3A.IT.3",
+        "0W3g.AD.3"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "[a-zA-Z0-9]{2,}\\.[a-zA-Z0-9]+\\.[A-Z]{2,4}3",
+    "unpass_positive_examples_two": [
+        "fYJa3cqkf3xZK.GY.3",
+        "0Yg152rM0.JXR.3",
+        "N1MQkb.UA.3",
+        "95wR5QPiY.RA.3",
+        "HDh0eA3A.IT.3",
+        "0W3g.AD.3"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "[a-zA-Z0-9]{2,}\\.[a-zA-Z0-9]+\\.[A-Z]{2,4}\\.3",
+    "unpass_positive_examples_three": [
+        "fYJa3cqkf3xZK.GY.3",
+        "0Yg152rM0.JXR.3",
+        "N1MQkb.UA.3",
+        "95wR5QPiY.RA.3",
+        "HDh0eA3A.IT.3",
+        "0W3g.AD.3"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "[a-zA-Z0-9]{2,}\\.[a-zA-Z0-9]+\\.[A-Z]{2,4}\\.3",
+    "unpass_positive_examples_four": [
+        "fYJa3cqkf3xZK.GY.3",
+        "0Yg152rM0.JXR.3",
+        "N1MQkb.UA.3",
+        "95wR5QPiY.RA.3",
+        "HDh0eA3A.IT.3",
+        "0W3g.AD.3"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-zA-Z0-9]{2,}",
+        "\\.",
+        "[a-zA-Z0-9]+",
+        "\\.",
+        "[A-Z]{2,4}",
+        "\\.3"
+    ],
+    "regex_pass": "[a-zA-Z0-9]{2,}[a-zA-Z0-9]+\\.[A-Z]{2,4}\\.3"
+},
+{
+    "description": "The first and third strings are followed by \".\". The first string is a number or the capital letter \"U\". The second string is two or three letters. The four string is four capital letters. The string ends in one or two number \"0\".",
+    "ans_regex": "([0-9]|U){1,100}.([A-Za-z]){2,3}.([A-Z]){4,4}(0){1,2}",
+    "matches": [
+        "473U22.rg.TPEO0",
+        "UUU5UU3UU.pf.OVHL0",
+        "U.dx.KPLG0",
+        "UUU5UU3UU.PO.EDJS0",
+        "9U1U5.un.MMCM0",
+        "473U22.SP.SEOL0"
+    ],
+    "non_matches": [
+        "Am2jMF.CCQ.ANRV00",
+        "U4.CMzM.FJXG0",
+        "U20U34.wPRB.WTUW0",
+        "48A02uo5M.tZm.IMZA00",
+        "4UUU4UUU8U.Z.UKVD0",
+        "8U.rQ.ABJ0"
+    ],
+    "id": 265,
+    "regex_one": "^[0-9U]\\.[a-zA-Z]{2,3}\\.[0-9U]\\.[A-Z]{4}0{1,2}$",
+    "unpass_positive_examples_one": [
+        "473U22.rg.TPEO0",
+        "UUU5UU3UU.pf.OVHL0",
+        "U.dx.KPLG0",
+        "UUU5UU3UU.PO.EDJS0",
+        "9U1U5.un.MMCM0",
+        "473U22.SP.SEOL0"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[0-9U]\\.[a-zA-Z]{2,3}\\.[0-9U]\\.[A-Z]{4}\\.[0-9U]0{1,2}$",
+    "unpass_positive_examples_two": [
+        "473U22.rg.TPEO0",
+        "UUU5UU3UU.pf.OVHL0",
+        "U.dx.KPLG0",
+        "UUU5UU3UU.PO.EDJS0",
+        "9U1U5.un.MMCM0",
+        "473U22.SP.SEOL0"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[0-9U]+\\.[a-zA-Z]{2,3}\\.[0-9U]+}\\.[A-Z]{4}\\.[0-9U]0{1,2}$",
+    "unpass_positive_examples_three": [
+        "473U22.rg.TPEO0",
+        "UUU5UU3UU.pf.OVHL0",
+        "U.dx.KPLG0",
+        "UUU5UU3UU.PO.EDJS0",
+        "9U1U5.un.MMCM0",
+        "473U22.SP.SEOL0"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[0-9U]+\\.[a-zA-Z]{2,3}\\.[0-9U]+[A-Z]{4}\\.0{1,2}$",
+    "unpass_positive_examples_four": [
+        "473U22.rg.TPEO0",
+        "UUU5UU3UU.pf.OVHL0",
+        "U.dx.KPLG0",
+        "UUU5UU3UU.PO.EDJS0",
+        "9U1U5.un.MMCM0",
+        "473U22.SP.SEOL0"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[0-9U]+",
+        "\\.",
+        "[a-zA-Z]{2,3}",
+        "\\.",
+        "[0-9U]+",
+        "[A-Z]{4}",
+        "\\.",
+        "0{1,2}"
+    ],
+    "regex_pass": "[0-9U]+\\.[a-zA-Z]{2,3}\\.[A-Z]{4}0{1,2}"
+},
+{
+    "description": "A list of three semi colon separated strings that all allow letters and the third and fifth string start with 'tJa' and end with 'ELb'.",
+    "ans_regex": "([A-Za-z]){1,100};((([A-Za-z]){1,100})&((tJa).*)&(.*(ELb)));((([A-Za-z]){1,100})&((tJa).*)&(.*(ELb)))",
+    "matches": [
+        "aYCM;tJaGELb;tJaQELb",
+        "qO;tJapELb;tJaELb",
+        "t;tJaELEELb;tJaCELb",
+        "t;tJaELEELb;tJamELb",
+        "aYCM;tJaGELb;tJaEELb",
+        "aYCM;tJaGEELb;tJaELb"
+    ],
+    "non_matches": [
+        "tuyK;tJaCE;tJaiEELb",
+        "B;tJa;tJaELMELb",
+        "M;tJaL15ELELb;tJaELb",
+        "97;tJaELb;tJaELb",
+        "H;tJaMECD;tJaQCfEELb",
+        "Zk;tJELb;tJaxXELb"
+    ],
+    "id": 269,
+    "regex_one": "^[a-zA-Z]+;[a-zA-Z]+;tJa[a-zA-Z]*ELb;[a-zA-Z]+;tJa[a-zA-Z]*ELb$",
+    "unpass_positive_examples_one": [
+        "aYCM;tJaGELb;tJaQELb",
+        "qO;tJapELb;tJaELb",
+        "t;tJaELEELb;tJaCELb",
+        "t;tJaELEELb;tJamELb",
+        "aYCM;tJaGELb;tJaEELb",
+        "aYCM;tJaGEELb;tJaELb"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[a-zA-Z]+;[a-zA-Z]+;tJa[a-zA-Z]*ELb$",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "tuyK;tJaCE;tJaiEELb",
+        "B;tJa;tJaELMELb",
+        "H;tJaMECD;tJaQCfEELb",
+        "Zk;tJELb;tJaxXELb"
+    ],
+    "regex_three": "^[a-zA-Z]+;[a-zA-Z]+;tJa[a-zA-Z]*ELb;[a-zA-Z]+;tJa[a-zA-Z]*ELb$",
+    "unpass_positive_examples_three": [
+        "aYCM;tJaGELb;tJaQELb",
+        "qO;tJapELb;tJaELb",
+        "t;tJaELEELb;tJaCELb",
+        "t;tJaELEELb;tJamELb",
+        "aYCM;tJaGELb;tJaEELb",
+        "aYCM;tJaGEELb;tJaELb"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[a-zA-Z]+;[a-zA-Z]+;tJa[a-zA-Z]*ELb;[a-zA-Z]*;tJa[a-zA-Z]*ELb$",
+    "unpass_positive_examples_four": [
+        "aYCM;tJaGELb;tJaQELb",
+        "qO;tJapELb;tJaELb",
+        "t;tJaELEELb;tJaCELb",
+        "t;tJaELEELb;tJamELb",
+        "aYCM;tJaGELb;tJaEELb",
+        "aYCM;tJaGEELb;tJaELb"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-zA-Z]+",
+        ";",
+        "[a-zA-Z]+",
+        ";",
+        "tJa[a-zA-Z]*ELb",
+        ";",
+        "[a-zA-Z]*",
+        ";",
+        "tJa[a-zA-Z]*ELb"
+    ],
+    "regex_pass": "[a-zA-Z]+;tJa[a-zA-Z]*ELb[a-zA-Z]*;tJa[a-zA-Z]*ELb"
+},
+{
+    "description": "A six part string with parts two and four being a single dash. The first string allows capitals, numbers and lowercase letters. The third string contains two to four lowercase 'l'. The fifth string is three or more letters and the final string is two or three capital letters.",
+    "ans_regex": "((([A-Z]|([0-9]|[a-z])){1,100})&((.){2,3}))-(I){2,4}-([A-Za-z]){3,100}([A-Z]){2,3}",
+    "matches": [
+        "5dM-II-veSTkQACJ",
+        "8t4-III-nLmCDsqWF",
+        "3ZC-IIII-ZJKEJ",
+        "MSR-III-iFMBaIR",
+        "MjK-III-svxjujZsBQ",
+        "GZ-II-IvMOP"
+    ],
+    "non_matches": [
+        "78-I-SAOBZ",
+        "xf-IIII-JIkJKROEIoD",
+        "5J9-III-EsHwYlyrO",
+        "78-I-StlDW",
+        "bfL-I-ituoOC",
+        "kuf-II-ZAwNiURYnlyL"
+    ],
+    "id": 294,
+    "regex_one": "^[A-Za-z0-9]+-l{2,4}-[A-Za-z]{3,}-[A-Z]{2,3}$",
+    "unpass_positive_examples_one": [
+        "5dM-II-veSTkQACJ",
+        "8t4-III-nLmCDsqWF",
+        "3ZC-IIII-ZJKEJ",
+        "MSR-III-iFMBaIR",
+        "MjK-III-svxjujZsBQ",
+        "GZ-II-IvMOP"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[A-Za-z0-9]+-I{2,4}-[A-Za-z]{3,}-[A-Z]{2,3}$",
+    "unpass_positive_examples_two": [
+        "5dM-II-veSTkQACJ",
+        "8t4-III-nLmCDsqWF",
+        "3ZC-IIII-ZJKEJ",
+        "MSR-III-iFMBaIR",
+        "MjK-III-svxjujZsBQ",
+        "GZ-II-IvMOP"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[A-Za-z0-9]+-[l]{2,4}-[A-Za-z]{3,}-[A-Z]{2,3}$",
+    "unpass_positive_examples_three": [
+        "5dM-II-veSTkQACJ",
+        "8t4-III-nLmCDsqWF",
+        "3ZC-IIII-ZJKEJ",
+        "MSR-III-iFMBaIR",
+        "MjK-III-svxjujZsBQ",
+        "GZ-II-IvMOP"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[A-Za-z0-9]+-[I]{2,4}-[A-Za-z]{3,}-[A-Z]{2,3}$",
+    "unpass_positive_examples_four": [
+        "5dM-II-veSTkQACJ",
+        "8t4-III-nLmCDsqWF",
+        "3ZC-IIII-ZJKEJ",
+        "MSR-III-iFMBaIR",
+        "MjK-III-svxjujZsBQ",
+        "GZ-II-IvMOP"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[A-Za-z0-9]+",
+        "-",
+        "[I]{2,4}",
+        "-",
+        "[A-Za-z]{3,}",
+        "-",
+        "[A-Z]{2,3}"
+    ],
+    "regex_pass": "[A-Za-z0-9]+-[I]{2,4}-[A-Za-z]{3,}[A-Z]{2,3}"
+},
+{
+    "description": "Three period-separated strings. The first must be no more than 3 characters long, and consists of the digits 0-9 and/or the capital letter 'O'. The second string must be no more than 5 characters long, and may include any alphanumeric character A-Z, 0-9, of any case. The third string must begin with 3-4 letters A-Z of any case, followed by 4 lowercase letters A-Z.",
+    "ans_regex": "((([0-9]|O){1,100})&((.){3,100})).((([0-9]|([A-Z]|[a-z])){1,100})&(((.){1,5})?)).([A-Za-z]){3,4}([a-z]){4,4}",
+    "matches": [
+        "O7O.64XW.oxwavas",
+        "O3O.4S1.tGBfqtj",
+        "640.Nejpa.Sdwuzvk",
+        "9O88OOO.z0.jXZacjqv",
+        "O3O.4S1.tGhlqtc",
+        "432.PKyWP.zrUllptn"
+    ],
+    "non_matches": [
+        "O7O.44Y27q.QJYXyshf",
+        "9O.Q.srtlcee",
+        "5O.x83QR.WqTosaa",
+        "OO3.9N1.EEzxyk",
+        "6O8O7OO.00V.GUpdxv",
+        "121.3.woylmn"
+    ],
+    "id": 305,
+    "regex_one": "^[0-9O]{1,3}\\.[A-Za-z0-9]{1,5}\\.[A-Za-z]{3,4}[a-z]{4}$",
+    "unpass_positive_examples_one": [
+        "9O88OOO.z0.jXZacjqv"
+    ],
+    "unpass_negative_examples_one": [
+        "9O.Q.srtlcee",
+        "5O.x83QR.WqTosaa"
+    ],
+    "regex_two": "^[0-9O]{1,3}\\.[A-Za-z0-9]{1,5}\\.[A-Za-z]{3,4}[a-z]{4}$",
+    "unpass_positive_examples_two": [
+        "9O88OOO.z0.jXZacjqv"
+    ],
+    "unpass_negative_examples_two": [
+        "9O.Q.srtlcee",
+        "5O.x83QR.WqTosaa"
+    ],
+    "regex_three": "^[0-9O]{1,3}\\.[A-Za-z0-9]{1,5}\\.[A-Za-z]{3,4}[a-z]{4}$",
+    "unpass_positive_examples_three": [
+        "9O88OOO.z0.jXZacjqv"
+    ],
+    "unpass_negative_examples_three": [
+        "9O.Q.srtlcee",
+        "5O.x83QR.WqTosaa"
+    ],
+    "regex_four": "^[0-9O]{3}\\.[A-Za-z0-9]{1,5}\\.[A-Za-z]{3,4}[a-z]{4}$",
+    "unpass_positive_examples_four": [
+        "9O88OOO.z0.jXZacjqv"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[0-9O]{3}",
+        "\\.",
+        "[A-Za-z0-9]{1,5}",
+        "\\.",
+        "[A-Za-z]{3,4}",
+        "[a-z]{4}"
+    ],
+    "regex_pass": "[0-9O]{3,}\\.[A-Za-z0-9]{1,5}\\.[A-Za-z]{3,4}[a-z]{4}"
+},
+{
+    "description": "The string starts with a digit but cannot start with \"00\". The string consists of digits, letters and special characters but cannot contain a digit followed by a special character, must have a letter and must have a special character. The overall length is 5 to 20.",
+    "ans_regex": "((~(.*([0-9][-!@#$%^&*():;_,\\.=+{}|`~?<>]).*))&([0-9].*)&(~((00).*))&(.*([A-Za-z]).*)&(.*([-!@#$%^&*():;_,\\.=+{}|`~?<>]).*)).*",
+    "matches": [
+        "0bmU%",
+        "5H65z,!vz3bJ;",
+        "1A=*1T,C86c.3tR2i1Y+",
+        "9o%3YnM7yQ6J!1CC",
+        "0T1P@a%;i1K,",
+        "1A=*1T,C86c.3tR2i1cK"
+    ],
+    "non_matches": [
+        "0:4^YpygE,19",
+        "5naT7tIQ",
+        "00k=.7",
+        "5O15NmHWorvUtc",
+        "00f^+#.!.",
+        "0096Oz:"
+    ],
+    "id": 345,
+    "regex_one": "^(?![0-9][!@#$%^&*(),.?:;|+=-])[1-9](?=.*[a-zA-Z])(?=.*[!@#$%^&*(),.?:;|+=-])[a-zA-Z0-9!@#$%^&*(),.?:;|+=-]{4,19}$",
+    "unpass_positive_examples_one": [
+        "0bmU%",
+        "0T1P@a%;i1K,"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?![00])(?![0-9][!@#$%^&*(),.?:;|+=-])[0-9](?=.*[a-zA-Z])(?=.*[!@#$%^&*(),.?:;|+=-])[a-zA-Z0-9!@#$%^&*(),.?:;|+=-]{4,19}$",
+    "unpass_positive_examples_two": [
+        "0bmU%",
+        "0T1P@a%;i1K,"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?![00])(?!.*[0-9][!@#$%^&*(),.?:;|+=-])[0-9](?=.*[a-zA-Z])(?=.*[!@#$%^&*(),.?:;|+=-])[a-zA-Z0-9!@#$%^&*(),.?:;|+=-]{4,19}$",
+    "unpass_positive_examples_three": [
+        "0bmU%",
+        "0T1P@a%;i1K,"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?![00])[0-9](?!.*[0-9][!@#$%^&*(),.?:;|+=-])(?=.*[a-zA-Z])(?=.*[!@#$%^&*(),.?:;|+=-])[a-zA-Z0-9!@#$%^&*(),.?:;|+=-]{4,19}$",
+    "unpass_positive_examples_four": [
+        "0bmU%",
+        "0T1P@a%;i1K,"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?![00])",
+        "[0-9]",
+        "(?!.*[0-9][!@#%&*(),.?:;|+=-])",
+        "(?=.*[a-zA-Z])",
+        "(?=.*[!@#%&*(),.?:;|+=-])",
+        "[a-zA-Z0-9!@#%&*(),.?:;|+=-]{4,19}"
+    ],
+    "regex_pass": "[0-9](?![00])(?!.*[0-9][!@#%&*(),.?:;|+=-])(?=.*[a-zA-Z])(?=.*[!@#%&*(),.?:;|+=-])[a-zA-Z0-9!@#%&*(),.?:;|+=-]{4,19}"
+},
+{
+    "description": "The string starts with an optional 1-3 capital letters and then more than 2 digits, and it ends with more than three 8",
+    "ans_regex": "([A-Z]{1,3})?[0-9]{2,}8{3,}",
+    "matches": [
+        "028999998899596888",
+        "N259986488499888",
+        "098982888",
+        "03828988999826888",
+        "K5088888",
+        "098988888"
+    ],
+    "non_matches": [
+        "40882979392965988",
+        "WB79988"
+    ],
+    "id": 386,
+    "regex_one": "^[A-Z]{0,3}\\d{3,}8{4,}$",
+    "unpass_positive_examples_one": [
+        "028999998899596888",
+        "N259986488499888",
+        "098982888",
+        "03828988999826888"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?=.*8{4,})[A-Z]{0,3}\\d+$",
+    "unpass_positive_examples_two": [
+        "028999998899596888",
+        "N259986488499888",
+        "098982888",
+        "03828988999826888"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?:[A-Z]{0,3}\\d{3,})(8{4,})$",
+    "unpass_positive_examples_three": [
+        "028999998899596888",
+        "N259986488499888",
+        "098982888",
+        "03828988999826888"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?:[A-Z]{0,3}\\d{3,}).*8{4,}$",
+    "unpass_positive_examples_four": [
+        "028999998899596888",
+        "N259986488499888",
+        "098982888",
+        "03828988999826888"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[A-Z]{0,3}",
+        "\\d{3,}",
+        ".*",
+        "8{4,}"
+    ],
+    "regex_pass": "[A-Z]{0,3}\\d{3,}.*8{3,1000}"
+},
+{
+    "description": "A string consist of lowercase letters.it couldn't start with a 'I' or 'rp' and allowed lowercase letters.",
+    "ans_regex": "(?=(?!rp.*)(?!l.*))([a-z]{1,})",
+    "matches": [
+        "ro",
+        "rticakwzgf",
+        "renvtq",
+        "mccvgfvf",
+        "syewpulpzy",
+        "xpaeeeipornwaxits"
+    ],
+    "non_matches": [
+        "rplityshdg",
+        "rurNGwbst",
+        "rurNGwbsT",
+        "VWyabZSS",
+        "lzvaqpeyimvxkqssnor",
+        "l"
+    ],
+    "id": 479,
+    "regex_one": "^(?!I)(?!rp)[a-z]{2,}$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "lzvaqpeyimvxkqssnor"
+    ],
+    "regex_two": "^(?!I)(?!rp)[a-z]{2,}$",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "lzvaqpeyimvxkqssnor"
+    ],
+    "regex_three": "^(?!I|rp)[a-z]{2,}$",
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "lzvaqpeyimvxkqssnor"
+    ],
+    "regex_four": "^(?!I|rp)[a-z]{2,}(?!lzvaqpeyimvxkqssnor)$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "lzvaqpeyimvxkqssnor"
+    ],
+    "splitRegex": [
+        "(?!I|rp)",
+        "[a-z]{2,}",
+        "(?!lzvaqpeyimvxkqssnor)"
+    ],
+    "regex_pass": "(?!I|rp)(?!lzvaqpeyimvxkqssnor)[a-z]{2,}"
+},
+{
+    "description": "A string of length less than or equal to 10, that consists of numbers and '21'. It may not begin with 9 and must end with 37.",
+    "ans_regex": "(?=[0-9]{1,})((?=(?!9.*)((?=.*21.*)(.*37)))(.{0,10}))",
+    "matches": [
+        "321373137",
+        "0217183337",
+        "321373737",
+        "21237",
+        "321373637",
+        "22137"
+    ],
+    "non_matches": [
+        "2179065",
+        "948202137",
+        "20016882137",
+        "22942921",
+        "982137",
+        "96121137"
+    ],
+    "id": 504,
+    "regex_one": "^(?!9)[0-9]*21[0-9]{0,7}37$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "20016882137"
+    ],
+    "regex_two": "^(?!9)[0-9]{0,5}21[0-9]{0,2}37$",
+    "unpass_positive_examples_two": [
+        "321373137",
+        "0217183337",
+        "321373737",
+        "321373637"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?!9)[0-9]{0,6}21[0-9]{0,1}37$",
+    "unpass_positive_examples_three": [
+        "321373137",
+        "0217183337",
+        "321373737",
+        "321373637"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?!9)[0-9]{0,7}21[0-9]{0,2}37$",
+    "unpass_positive_examples_four": [
+        "321373137",
+        "0217183337",
+        "321373737",
+        "321373637"
+    ],
+    "unpass_negative_examples_four": [
+        "20016882137"
+    ],
+    "splitRegex": [
+        "(?!9)",
+        "[0-9]{0,7}",
+        "21",
+        "[0-9]{0,2}",
+        "37"
+    ],
+    "regex_pass": "(?!9)[0-9]{0,2}21[0-9]{0,7}37"
+},
+{
+    "description": "This pattern matches any string that starts with two lowercase letters, excluding those starting with \"uy\", has a length of six to nine characters, contains the substring \"CN\", and ends with a digit or capital letter.",
+    "ans_regex": "(?=.{6,9})((?=(?!uy.*)([a-z]{2}.*))((?=.*([0-9]|[A-Z]))(.*CN.*)))",
+    "matches": [
+        "vwA*RCN0",
+        "xrCNC=3",
+        "vwA*RCCN",
+        "ksCeCN",
+        "vwA*R%CN",
+        "iqCECN*PE"
+    ],
+    "non_matches": [
+        "uzCSlCJ",
+        "ui!CHC",
+        "yaCN0",
+        "jwaCNh",
+        "uyC^CN",
+        "uy5!C4CN"
+    ],
+    "id": 522,
+    "regex_one": "^(?![uy])[a-z]{2}(?=.*CN).{4,7}[A-Z0-9]$",
+    "unpass_positive_examples_one": [
+        "ksCeCN"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?![uy])[a-z]{2}(?=.*CN).{4,7}[A-Z0-9]$",
+    "unpass_positive_examples_two": [
+        "ksCeCN"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?![uy])[a-z]{2}(?=.*CN).{2,5}CN.{0,2}[A-Z0-9]$",
+    "unpass_positive_examples_three": [
+        "xrCNC=3",
+        "vwA*RCCN",
+        "ksCeCN",
+        "vwA*R%CN"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?![uy])[a-z]{2}(?=.*CN).{4,7}[A-Z0-9]$",
+    "unpass_positive_examples_four": [
+        "ksCeCN"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?![uy])",
+        "[a-z]{2}",
+        "(?=.*CN)",
+        ".{4,7}",
+        "[A-Z0-9]"
+    ],
+    "regex_pass": "(?![uy])[a-z]{1,1000}(?=.*CN).{4,7}[A-Z0-9]"
+},
+{
+    "description": "A string consists of letters and special characters. It needs to contain at least one lowercase character and at least one uppercase letter T. It needs to start with a sequence of 3 letters, either all upper or all lowercase. It may not end with a capital letter.",
+    "ans_regex": "(?=([A-Z]|[-!@#$%^&*()_.,=+;:]|[a-z]){1,})(?=(?=.*T.*)(([A-Z]{3}|[a-z]{3}).*))(.*[a-z].*)(?<![A-Z])",
+    "matches": [
+        "AYTv#",
+        "STYw",
+        "TXT:Pq%@",
+        "TSH!:=,=DG=c^@-#!p#",
+        "AYT*s",
+        "imxP^=YT$;==#"
+    ],
+    "non_matches": [
+        "VPH!=;i:=",
+        "obtuT^B",
+        "P!yT!",
+        "HYZ^*$%&!^=NT,",
+        "T%=w_!:",
+        "YBB#EC+%:@+_%T!"
+    ],
+    "id": 526,
+    "regex_one": "^(?:(?:[A-Z]{3}|[a-z]{3})(?=.*[a-z])(?=.*T)[A-Za-z\\W_]*)(?![A-Z]$)",
+    "unpass_positive_examples_one": [
+        "AYTv#",
+        "STYw",
+        "TXT:Pq%@",
+        "TSH!:=,=DG=c^@-#!p#",
+        "AYT*s",
+        "imxP^=YT$;==#"
+    ],
+    "unpass_negative_examples_one": [
+        "obtuT^B"
+    ],
+    "regex_two": "^(?:(?:[A-Z]{3}|[a-z]{3}))(?=.*[a-z])(?=.*T)[A-Za-z\\W_]*$(?![A-Z])",
+    "unpass_positive_examples_two": [
+        "AYTv#",
+        "STYw",
+        "TXT:Pq%@",
+        "TSH!:=,=DG=c^@-#!p#",
+        "AYT*s",
+        "imxP^=YT$;==#"
+    ],
+    "unpass_negative_examples_two": [
+        "obtuT^B"
+    ],
+    "regex_three": "^(?:(?:[A-Z]{3}|[a-z]{3}))(?=.*[a-z])(?=.*T)[A-Za-z\\W_]*[a-z\\W_]$",
+    "unpass_positive_examples_three": [
+        "AYTv#",
+        "STYw",
+        "TXT:Pq%@",
+        "TSH!:=,=DG=c^@-#!p#",
+        "AYT*s",
+        "imxP^=YT$;==#"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?:(?:[A-Z]{3}|[a-z]{3}))(?=.*[a-z])(?=.*T)[A-Za-z\\W_]*[a-z\\W]$",
+    "unpass_positive_examples_four": [
+        "AYTv#",
+        "STYw",
+        "TXT:Pq%@",
+        "TSH!:=,=DG=c^@-#!p#",
+        "AYT*s",
+        "imxP^=YT$;==#"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "([A-Z]{3}|[a-z]{3})",
+        "(?=.*[a-z])",
+        "(?=.*T)",
+        "[A-Za-z\\W_]*",
+        "[a-z\\W]"
+    ],
+    "regex_pass": "(?=.*[a-z])(?=.*T)([A-Z]{3}|[a-z]{3})[A-Za-z\\W_]*[a-z\\W]"
+},
+{
+    "description": "A list of 5 strings. first and fourth strings consist of lowercase. second string consist of 2-4 'q'. third string consist of 1-2 letters. final string consist of '257' or '786'.",
+    "ans_regex": "rq{2,4}[a-zA-Z]{1,2}r(257|786)",
+    "matches": [
+        "rqqqnjr786",
+        "rqqqpr786",
+        "rqqVr257",
+        "rqqqqfur786",
+        "rqqqtr786",
+        "rqqqr257"
+    ],
+    "non_matches": [
+        "rqqTrr871",
+        "rqqqqFBr68",
+        "rqqxr871",
+        "rqqqr37",
+        "rrqqqqIzr257",
+        "qqqOmr257"
+    ],
+    "id": 566,
+    "regex_one": "^[a-z]q{2,4}[a-zA-Z]{1,2}[a-z](257|786)$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "qqqOmr257"
+    ],
+    "regex_two": "^[a-z]q{2,4}[a-zA-Z]{1,2}[a-z](257|786)$",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "qqqOmr257"
+    ],
+    "regex_three": "^[a-z]+ q{2,4} [a-zA-Z]{1,2} [a-z]+ (257|786)$",
+    "unpass_positive_examples_three": [
+        "rqqqnjr786",
+        "rqqqpr786",
+        "rqqVr257",
+        "rqqqqfur786",
+        "rqqqtr786",
+        "rqqqr257"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[a-z]+q{2,4}[a-zA-Z]{1,2}[a-z]+(257|786)$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "rrqqqqIzr257",
+        "qqqOmr257"
+    ],
+    "splitRegex": [
+        "[a-z]+",
+        "q{2,4}",
+        "[a-zA-Z]{1,2}",
+        "[a-z]+",
+        "(257|786)"
+    ],
+    "regex_pass": "[a-z]+[a-zA-Z]{1,2}(257|786)"
+},
+{
+    "description": "A list of only two strings. first one is 1 or more times 'I' letter and next was the 3 letters only.",
+    "ans_regex": "l{1,}[a-zA-Z]{3}",
+    "matches": [
+        "lllllllllllllllllMXt",
+        "llllAv",
+        "llllllllldfy",
+        "lllllllKp",
+        "lllllllllllJDE",
+        "lllllllllllJDa"
+    ],
+    "non_matches": [
+        "FMS",
+        "ixx",
+        "lllllllbVkF",
+        "iHa",
+        "Fpp",
+        "iHO"
+    ],
+    "id": 578,
+    "regex_one": "\\['I+', '[a-zA-Z]{3}']",
+    "unpass_positive_examples_one": [
+        "lllllllllllllllllMXt",
+        "llllAv",
+        "llllllllldfy",
+        "lllllllKp",
+        "lllllllllllJDE",
+        "lllllllllllJDa"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^\\['I'+, '[a-zA-Z]{3}']$",
+    "unpass_positive_examples_two": [
+        "lllllllllllllllllMXt",
+        "llllAv",
+        "llllllllldfy",
+        "lllllllKp",
+        "lllllllllllJDE",
+        "lllllllllllJDa"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^I+ [a-zA-Z]{3}$",
+    "unpass_positive_examples_three": [
+        "lllllllllllllllllMXt",
+        "llllAv",
+        "llllllllldfy",
+        "lllllllKp",
+        "lllllllllllJDE",
+        "lllllllllllJDa"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^l+ [a-zA-Z]{3}$",
+    "unpass_positive_examples_four": [
+        "lllllllllllllllllMXt",
+        "llllAv",
+        "llllllllldfy",
+        "lllllllKp",
+        "lllllllllllJDE",
+        "lllllllllllJDa"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "l+",
+        "[a-zA-Z]{3}"
+    ],
+    "regex_pass": "l+[a-zA-Z]{3}"
+},
+{
+    "description": "This pattern matches any string that starts with a digit or capital letter, optionally followerd by two letters, and ends with either one or more digits, or a capital letter.",
+    "ans_regex": "([0-9]|[A-Z]){1,}([a-zA-Z]{2})?([0-9]|[A-Z]){1,}",
+    "matches": [
+        "3AVR7DRP2Xb0W",
+        "1VMR",
+        "YJrv1J4U71P",
+        "9PFF33Y3ueB82B",
+        "ZJPG0NUd8Y14HL6",
+        "YJrv1J4U7D4"
+    ],
+    "non_matches": [
+        "MwIrRHQ",
+        "L",
+        "1lNaE1N34",
+        "dn61G7G4"
+    ],
+    "id": 601,
+    "regex_one": "^[0-9A-Z]([A-Z]{2})?([0-9]+|[A-Z])$",
+    "unpass_positive_examples_one": [
+        "3AVR7DRP2Xb0W",
+        "YJrv1J4U71P",
+        "9PFF33Y3ueB82B",
+        "ZJPG0NUd8Y14HL6",
+        "YJrv1J4U7D4"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[0-9A-Z][A-Z0-9]*([0-9]+|[A-Z])$",
+    "unpass_positive_examples_two": [
+        "3AVR7DRP2Xb0W",
+        "YJrv1J4U71P",
+        "9PFF33Y3ueB82B",
+        "ZJPG0NUd8Y14HL6",
+        "YJrv1J4U7D4"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[0-9A-Z][A-Za-z0-9]*([0-9]+|[A-Z])$",
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "MwIrRHQ",
+        "1lNaE1N34"
+    ],
+    "regex_four": "^[0-9A-Z][A-Za-z0-9]*([0-9]|[A-Z])$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "MwIrRHQ",
+        "1lNaE1N34"
+    ],
+    "splitRegex": [
+        "[0-9A-Z]",
+        "[A-Za-z0-9]*",
+        "([0-9]|[A-Z])"
+    ],
+    "regex_pass": "[0-9A-Z]([0-9]|[A-Z])[A-Za-z0-9]*"
+},
+{
+    "description": "A list of three comma separated strings. The first starts with more than 1 capital letter and ends with more than 2 \"o\". The other two can have \"3\" and letters.",
+    "ans_regex": "[A-Z]{1,}o{2,},([a-z]|([A-Z]|3)){1,},([a-z]|([A-Z]|3)){1,}",
+    "matches": [
+        "Foo,F3,H3hAWRqvyQb",
+        "Yoo,3,3",
+        "OFooo,fI,w",
+        "Hoooo,T3m,i",
+        "Gooo,qKc3v,3MX3kV3s3",
+        "Xoo,3,33xwYTqPu3KF3"
+    ],
+    "non_matches": [
+        "Ooo,mJi6Q89m4,F",
+        "Soooo,cxH,HJTR13X",
+        "Voo,3,5",
+        "Yoo,6,3",
+        "Ooo,7,P"
+    ],
+    "id": 632,
+    "regex_one": "^[A-Z]{2,}.*o{3,},[a-zA-Z3]*,[a-zA-Z3]*$",
+    "unpass_positive_examples_one": [
+        "Foo,F3,H3hAWRqvyQb",
+        "Yoo,3,3",
+        "Hoooo,T3m,i",
+        "Gooo,qKc3v,3MX3kV3s3",
+        "Xoo,3,33xwYTqPu3KF3"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[A-Z]{2,}.*o{3,},[a-zA-Z3]*,[a-zA-Z3]*$",
+    "unpass_positive_examples_two": [
+        "Foo,F3,H3hAWRqvyQb",
+        "Yoo,3,3",
+        "Hoooo,T3m,i",
+        "Gooo,qKc3v,3MX3kV3s3",
+        "Xoo,3,33xwYTqPu3KF3"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[A-Z]{2,}.*o{3,},[a-zA-Z3]*,[a-zA-Z3]*$",
+    "unpass_positive_examples_three": [
+        "Foo,F3,H3hAWRqvyQb",
+        "Yoo,3,3",
+        "Hoooo,T3m,i",
+        "Gooo,qKc3v,3MX3kV3s3",
+        "Xoo,3,33xwYTqPu3KF3"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[A-Z]{2,}.*o{3,},[a-zA-Z3]*,[a-zA-Z3]*$",
+    "unpass_positive_examples_four": [
+        "Foo,F3,H3hAWRqvyQb",
+        "Yoo,3,3",
+        "Hoooo,T3m,i",
+        "Gooo,qKc3v,3MX3kV3s3",
+        "Xoo,3,33xwYTqPu3KF3"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[A-Z]{2,}.*o{3,}",
+        ",",
+        "[a-zA-Z3]*",
+        ",",
+        "[a-zA-Z3]*"
+    ],
+    "regex_pass": "(?:[A-Z]{1,1000}.*o{1,1000})*,[a-zA-Z3]*,[a-zA-Z3]*"
+},
+{
+    "description": "A list of 3 dash separated strings. The first string must be 'q' two times. The second string is three numbers. The third string is one or two lowercase letters. The fourth string is 'z' times 1 to 4 times. The fifth string is 'OC' or 'LL'.",
+    "ans_regex": "q{2}[0-9]{3}-[a-z]{1,2}z{1,4}-(OC|LL)",
+    "matches": [
+        "qq678-wz-LL",
+        "qq923-uzzzzz-OC",
+        "qq624-pizzz-OC",
+        "qq474-ckzz-OC",
+        "qq484-wzz-OC",
+        "qq923-ukzzzz-OC"
+    ],
+    "non_matches": [
+        "qq48-vzzzzz-OC",
+        "qq30-ezzzz-LL",
+        "qq954-jdzzzz-ALJ",
+        "qqq607-odz-LL",
+        "qq854-mzzzz-YD",
+        "qq1400-mz-OC"
+    ],
+    "id": 634,
+    "regex_one": "^qq-\\d{3}-[a-z]{1,2}-z{1,4}-(OC|LL)$",
+    "unpass_positive_examples_one": [
+        "qq678-wz-LL",
+        "qq923-uzzzzz-OC",
+        "qq624-pizzz-OC",
+        "qq474-ckzz-OC",
+        "qq484-wzz-OC",
+        "qq923-ukzzzz-OC"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^qq-\\d{3}-[a-z]{1,2}-z{1,4}(OC|LL)$",
+    "unpass_positive_examples_two": [
+        "qq678-wz-LL",
+        "qq923-uzzzzz-OC",
+        "qq624-pizzz-OC",
+        "qq474-ckzz-OC",
+        "qq484-wzz-OC",
+        "qq923-ukzzzz-OC"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^qq-\\d{3}-[a-z]{1,2}-[a-z]{0,2}z{1,4}(OC|LL)$",
+    "unpass_positive_examples_three": [
+        "qq678-wz-LL",
+        "qq923-uzzzzz-OC",
+        "qq624-pizzz-OC",
+        "qq474-ckzz-OC",
+        "qq484-wzz-OC",
+        "qq923-ukzzzz-OC"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^qq-\\d{3}-[a-z]{1,2}-z{1,4}(OC|LL)$",
+    "unpass_positive_examples_four": [
+        "qq678-wz-LL",
+        "qq923-uzzzzz-OC",
+        "qq624-pizzz-OC",
+        "qq474-ckzz-OC",
+        "qq484-wzz-OC",
+        "qq923-ukzzzz-OC"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "qq",
+        "-",
+        "\\d{3}",
+        "-",
+        "[a-z]{1,2}",
+        "-",
+        "z{1,4}",
+        "(OC|LL)"
+    ],
+    "regex_pass": "qq(?:-)*\\d{3}-(?:[a-z]{1,2})*-(?:z{1,4})*(OC|LL)"
+},
+{
+    "description": "A list of 3 period separated strings. The first string starts with a lowercase letter and ends with lower case letters or digits. The second string starts with a lowercase letter and ends with lower case letters or digits. The third string is more than 3 letters and digits.",
+    "ans_regex": "(?=([a-z]|[0-9]){1,})([a-z].*).(?=([a-z]|[0-9]){1,})([a-z].*).(?=([a-zA-Z]|[0-9]){1,})(.{3,})",
+    "matches": [
+        "t1113h.m23y.7hTfzTD",
+        "z1.rmrx.yK0",
+        "gfa.c.TEPHUa",
+        "t1113h.m23y.7hTfzpY",
+        "ob8.k.hBd",
+        "w.u.q036"
+    ],
+    "non_matches": [
+        "o3571qts.5.gDO",
+        "nj.0.5aU",
+        "wVG4.k.PQs",
+        "s.5.C7N9aciU",
+        "ru.l4W.xe04wUXimngN",
+        "q.7.5sL"
+    ],
+    "id": 644,
+    "regex_one": "^[a-z][a-z0-9]*[a-z0-9]\\.[a-z][a-z0-9]*[a-z0-9]\\.[a-zA-Z0-9]{4,}$",
+    "unpass_positive_examples_one": [
+        "z1.rmrx.yK0",
+        "gfa.c.TEPHUa",
+        "ob8.k.hBd",
+        "w.u.q036"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[a-z][a-z0-9]*[a-z0-9]\\.[a-z][a-z0-9]*[a-z0-9]\\.[a-zA-Z0-9]{4,}$",
+    "unpass_positive_examples_two": [
+        "z1.rmrx.yK0",
+        "gfa.c.TEPHUa",
+        "ob8.k.hBd",
+        "w.u.q036"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[a-z][a-z0-9]*[a-z0-9]\\.[a-z][a-z0-9]*[a-z0-9]\\.[a-zA-Z0-9]{4,}$",
+    "unpass_positive_examples_three": [
+        "z1.rmrx.yK0",
+        "gfa.c.TEPHUa",
+        "ob8.k.hBd",
+        "w.u.q036"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[a-z][a-z0-9]*\\.[a-z][a-z0-9]*\\.[a-zA-Z0-9]{4,}$",
+    "unpass_positive_examples_four": [
+        "z1.rmrx.yK0",
+        "ob8.k.hBd"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-z][a-z0-9]*",
+        "\\.",
+        "[a-z][a-z0-9]*",
+        "\\.",
+        "[a-zA-Z0-9]{4,}"
+    ],
+    "regex_pass": "(?:[a-z][a-z0-9]*)*\\.[a-z][a-z0-9]*\\.[a-zA-Z0-9]{1,1000}"
+},
+{
+    "description": "A string that begins with 2 to 3 capital letters and ends in 2 to 3 letters of any case.",
+    "ans_regex": "[A-Z]{2,3}[a-zA-Z]{2,3}",
+    "matches": [
+        "IXgEp",
+        "IXguj",
+        "ABJCnY",
+        "PEuF",
+        "PEuu",
+        "IXgEV"
+    ],
+    "non_matches": [
+        "KKM",
+        "Cpt",
+        "GLWvuuX",
+        "OLUbaFM",
+        "IwXg",
+        "GLWvuub"
+    ],
+    "id": 737,
+    "regex_one": "^[A-Z]{2,3}.*[a-zA-Z]{2,3}$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "GLWvuuX",
+        "OLUbaFM",
+        "GLWvuub"
+    ],
+    "regex_two": "^[A-Z]{2,3}.*[a-zA-Z]{2,3}$",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "GLWvuuX",
+        "OLUbaFM",
+        "GLWvuub"
+    ],
+    "regex_three": "^[A-Z]{2,3}.*(?<![a-zA-Z]{1,2})[a-zA-Z]{2,3}$",
+    "unpass_positive_examples_three": [
+        "IXgEp",
+        "IXguj",
+        "ABJCnY",
+        "PEuF",
+        "PEuu",
+        "IXgEV"
+    ],
+    "unpass_negative_examples_three": [
+        "KKM",
+        "Cpt",
+        "GLWvuuX",
+        "OLUbaFM",
+        "IwXg",
+        "GLWvuub"
+    ],
+    "regex_four": "^[A-Z]{2,3}.*[a-zA-Z]{2,3}$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "GLWvuuX",
+        "OLUbaFM",
+        "GLWvuub"
+    ],
+    "splitRegex": [
+        "[A-Z]{2,3}",
+        ".*",
+        "[a-zA-Z]{2,3}"
+    ],
+    "regex_pass": ".*[A-Z]{2,3}[a-zA-Z]{2,3}"
+},
+{
+    "description": "The string starts with 2 to 4 letters followed by 3 capital letters after which there are 1 to 4 lowercase letters. The string ends with more than 1 letter n.",
+    "ans_regex": "[a-zA-Z]{2,4}[A-Z]{3}[a-z]{1,4}n{1,}",
+    "matches": [
+        "nYOWNrn",
+        "RQKgOVMboan",
+        "QdIOHMXannhnnnn",
+        "QdIOHMXannynnnn",
+        "xdyRNPnjnmnnnn",
+        "qFLkGZVensnnn"
+    ],
+    "non_matches": [
+        "RYKFptnwnn",
+        "INnBRAARrnn",
+        "vjfCSObxny",
+        "bbCXkn",
+        "ySinHSLxmxmxnnnnnn",
+        "NXYxFPhdexn"
+    ],
+    "id": 767,
+    "regex_one": "^[a-zA-Z]{2,4}[A-Z]{3}[a-z]{1,4}n{2,}$",
+    "unpass_positive_examples_one": [
+        "nYOWNrn",
+        "RQKgOVMboan"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[a-zA-Z]{1,4}[A-Z]{3}[a-z]{1,4}n{2,}$",
+    "unpass_positive_examples_two": [
+        "nYOWNrn",
+        "RQKgOVMboan"
+    ],
+    "unpass_negative_examples_two": [
+        "RYKFptnwnn"
+    ],
+    "regex_three": "^[a-zA-Z]{2,4}[A-Z]{3}[a-z]{1,4}n{2,}$",
+    "unpass_positive_examples_three": [
+        "nYOWNrn",
+        "RQKgOVMboan"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[a-zA-Z]{2,4}[A-Z]{3}[a-z]{1,4}n{2,}$",
+    "unpass_positive_examples_four": [
+        "nYOWNrn",
+        "RQKgOVMboan"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-zA-Z]{2,4}",
+        "[A-Z]{3}",
+        "[a-z]{1,4}",
+        "n{2,}"
+    ],
+    "regex_pass": "[a-zA-Z]{2,4}[A-Z]{3}[a-z]{1,4}n{1,1000}"
+},
+{
+    "description": "The string starts with either more than 3 numbers or 3 letters which are optional. The last part of the string consists of 3 letter A.",
+    "ans_regex": "(([0-9]|[a-zA-Z]){3,})?A{3}",
+    "matches": [
+        "AA4oAAA",
+        "ADvA3Z9w3eIAAA",
+        "ADvA3Z9w3e4AAA",
+        "jGabXP77AS7AAE4zAAA",
+        "lITAAUAAA",
+        "ugK9AABAAA"
+    ],
+    "non_matches": [
+        "7DAAA",
+        "YiAAA",
+        "SoAAA",
+        "S7O9AA",
+        "86ssA3ACA6RArAA",
+        "30AAA"
+    ],
+    "id": 784,
+    "regex_one": "^(?:\\d{4,}|[a-zA-Z]{3})?.*AAA$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "7DAAA",
+        "YiAAA",
+        "SoAAA",
+        "30AAA"
+    ],
+    "regex_two": "^(?:\\d{4,}|[a-zA-Z]{3}).*AAA$",
+    "unpass_positive_examples_two": [
+        "AA4oAAA"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?:\\d{3,}|[a-zA-Z]{3}).*AAA$",
+    "unpass_positive_examples_three": [
+        "AA4oAAA"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\b(?:\\d{3,}|[a-zA-Z]{2,}).*AAA$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "YiAAA",
+        "SoAAA"
+    ],
+    "splitRegex": [
+        "\\b",
+        "(\\d{3,}|[a-zA-Z]{2,})",
+        ".*",
+        "AAA"
+    ],
+    "regex_pass": "\\b(\\d{3,}|[a-zA-Z]{2,}).{1,1000}AAA"
+},
+{
+    "description": "A string of optional 2-4 numbers followed by 3 or more optional letters then 4 lowercase letters followed by 3 numbers and ending with 1 or more letters.",
+    "ans_regex": "([0-9]{2,4}[a-zA-Z]{3,})?[a-z]{4}[0-9]{3}[a-zA-Z]{1,}",
+    "matches": [
+        "cxxr360nVGxN",
+        "tkji991fEjHbARWFEwqd",
+        "tkji991fEjHbARWFEwqW",
+        "ohtj249vpC",
+        "4748RaDytyivxs967K",
+        "wqwe534NAWWtzvXyKRJ"
+    ],
+    "non_matches": [
+        "84024ZkOrjpooh381y",
+        "qwhv0449cAhoLGtLwL",
+        "04cObszg790nz",
+        "57srClTMxNygkv692",
+        "3QhdYMzfkyaaz410qtu",
+        "7IpNsvnp715U"
+    ],
+    "id": 793,
+    "regex_one": "^\\d{0,4}[A-Za-z]{3,}[a-z]{4}\\d{3}[A-Za-z]+$",
+    "unpass_positive_examples_one": [
+        "cxxr360nVGxN",
+        "tkji991fEjHbARWFEwqd",
+        "tkji991fEjHbARWFEwqW",
+        "ohtj249vpC",
+        "wqwe534NAWWtzvXyKRJ"
+    ],
+    "unpass_negative_examples_one": [
+        "3QhdYMzfkyaaz410qtu",
+        "7IpNsvnp715U"
+    ],
+    "regex_two": "^\\d{0,4}[A-Za-z]*[a-z]{4}\\d{3}[A-Za-z]+$",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "04cObszg790nz",
+        "3QhdYMzfkyaaz410qtu",
+        "7IpNsvnp715U"
+    ],
+    "regex_three": "^\\d{2,4}[A-Za-z]*[a-z]{4}\\d{3}[A-Za-z]+$",
+    "unpass_positive_examples_three": [
+        "cxxr360nVGxN",
+        "tkji991fEjHbARWFEwqd",
+        "tkji991fEjHbARWFEwqW",
+        "ohtj249vpC",
+        "wqwe534NAWWtzvXyKRJ"
+    ],
+    "unpass_negative_examples_three": [
+        "04cObszg790nz"
+    ],
+    "regex_four": "^(?:\\d{2,4})?[A-Za-z]*[a-z]{4}\\d{3}[A-Za-z]+$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "04cObszg790nz"
+    ],
+    "splitRegex": [
+        "(\\d{2,4})?",
+        "[A-Za-z]*",
+        "[a-z]{4}",
+        "\\d{3}",
+        "[A-Za-z]+"
+    ],
+    "regex_pass": "(\\d{3,4}){0,1}[A-Za-z]*[a-z]{4}\\d{3}[A-Za-z]+"
+},
+{
+    "description": "The string can start but not necessary with 1-4 Capital Letters.  It must also end with Capital LT or CN.",
+    "ans_regex": "([A-Z]{1,4})?(LT|CN)",
+    "matches": [
+        "ABLT",
+        "LCJTCN",
+        "JXCLT",
+        "LCJCLT",
+        "CLT",
+        "JXCCN"
+    ],
+    "non_matches": [
+        "SKKSSCN",
+        "JBXJX",
+        "JXJX",
+        "JBJJX",
+        "SKKSSLT",
+        "CTJYJX"
+    ],
+    "id": 800,
+    "regex_one": "^[A-Z]{0,4}.*?(LT|CN)$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "SKKSSCN",
+        "SKKSSLT"
+    ],
+    "regex_two": "^(?![A-Z]{5})[A-Z]{0,4}.*?(LT|CN)$",
+    "unpass_positive_examples_two": [
+        "LCJTCN",
+        "JXCLT",
+        "LCJCLT",
+        "JXCCN"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?![A-Z]{5})[A-Z]{0,4}.*((LT|CN))$",
+    "unpass_positive_examples_three": [
+        "LCJTCN",
+        "JXCLT",
+        "LCJCLT",
+        "JXCCN"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "`^[A-Z]{0,4}.*((LT|CN))$`",
+    "unpass_positive_examples_four": [
+        "ABLT",
+        "LCJTCN",
+        "JXCLT",
+        "LCJCLT",
+        "CLT",
+        "JXCCN"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[A-Z]{0,4}",
+        ".*",
+        "((LT|CN))"
+    ],
+    "regex_pass": "[A-Z]{0,4}((LT|CN)).*"
+},
+{
+    "description": "A list of 3 period separated strings. The first second and third strings allow digits and lowercase letters. The first string and the second string must have 3 numbers.",
+    "ans_regex": "([0-9]|[a-z]){1,}.(?=([0-9]|[a-z]){1,})(.*[0-9]{3}.*).([0-9]|[a-z]){1,}",
+    "matches": [
+        "jn.496f8.2",
+        "e.dte72a942z.l",
+        "fv.49y4d234.4801a05",
+        "m.r311.4",
+        "z.0p204m.rr96a32ir3b",
+        "2tk.9q5331.3"
+    ],
+    "non_matches": [
+        "9s.26273.Jh5S",
+        "Tcs.922.7",
+        "hl.h8hcnz8397.D",
+        "s.8jk9igeg05gy446.V",
+        "3.19h710.k6M",
+        "ic.321w.qIGjK7"
+    ],
+    "id": 827,
+    "regex_one": "^[a-z\\d]*\\d{3}[a-z\\d]*\\.[a-z\\d]*\\d{3}[a-z\\d]*\\.[a-z\\d]+$",
+    "unpass_positive_examples_one": [
+        "jn.496f8.2",
+        "e.dte72a942z.l",
+        "fv.49y4d234.4801a05",
+        "m.r311.4",
+        "z.0p204m.rr96a32ir3b",
+        "2tk.9q5331.3"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?=[a-z\\d]*\\d[a-z\\d]*\\d[a-z\\d]*\\d[a-z\\d]*\\.[a-z\\d]*\\d[a-z\\d]*\\d[a-z\\d]*\\d[a-z\\d]*\\.[a-z\\d]+$)",
+    "unpass_positive_examples_two": [
+        "jn.496f8.2",
+        "e.dte72a942z.l",
+        "fv.49y4d234.4801a05",
+        "m.r311.4",
+        "z.0p204m.rr96a32ir3b",
+        "2tk.9q5331.3"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[a-z\\d]*\\d[a-z\\d]*\\d[a-z\\d]*\\d[a-z\\d]*\\.[a-z\\d]*\\d[a-z\\d]*\\d[a-z\\d]*\\d[a-z\\d]*\\.[a-z\\d]+$",
+    "unpass_positive_examples_three": [
+        "jn.496f8.2",
+        "e.dte72a942z.l",
+        "fv.49y4d234.4801a05",
+        "m.r311.4",
+        "z.0p204m.rr96a32ir3b",
+        "2tk.9q5331.3"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[a-z\\d]*\\d{3}[a-z\\d]*\\.[a-z\\d]*\\d{3}[a-z\\d]*\\.[a-z\\d]+$",
+    "unpass_positive_examples_four": [
+        "jn.496f8.2",
+        "e.dte72a942z.l",
+        "fv.49y4d234.4801a05",
+        "m.r311.4",
+        "z.0p204m.rr96a32ir3b",
+        "2tk.9q5331.3"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-z\\d]*\\d{3}[a-z\\d]*",
+        "\\.",
+        "[a-z\\d]*\\d{3}[a-z\\d]*",
+        "\\.",
+        "[a-z\\d]+"
+    ],
+    "regex_pass": "(?:[a-z\\d]*\\d{0,5}[a-z\\d]*)*\\.[a-z\\d]*\\d{0,5}[a-z\\d]*\\.[a-z\\d]+"
+},
+{
+    "description": "We want to match strings that start with a number and end with either a special character or a number. Furthermore, the string is not allowed to contain one of the character sequences 'drr' and 'aiK' .",
+    "ans_regex": "(?=(?!.*drr.*)((?!.*aiK.*)([0-9].*)(?<![a-zA-Z])))([a-zA-Z]|[-!@#$%^&*()_.]|[0-9]){1,}",
+    "matches": [
+        "2bt0^b^d!!3$^@=$",
+        "4j+!6^s,",
+        "9_c=",
+        "2",
+        "2@",
+        "7_-v=^&$!Ha=8*%a#=@"
+    ],
+    "non_matches": [
+        "2#_ba",
+        "1=d*adrr@",
+        "0&#a@q",
+        "9c_a$1aiK@",
+        "2!O^d0#qahtidW",
+        "92=!!1!=2caiK@"
+    ],
+    "id": 940,
+    "regex_one": "^(?!.*drr)(?!.*aiK)\\d.*[\\d\\W]$",
+    "unpass_positive_examples_one": [
+        "2"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?!.*drr)(?!.*aiK)\\d.*?[\\d\\W]$",
+    "unpass_positive_examples_two": [
+        "2"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?!.*drr)(?!.*aiK)\\d.*[\\d\\W]$",
+    "unpass_positive_examples_three": [
+        "2"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?!.*drr)(?!.*aiK)\\d.*[\\d\\W]$",
+    "unpass_positive_examples_four": [
+        "2"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?!.*drr)",
+        "(?!.*aiK)",
+        "\\d",
+        ".*",
+        "[\\d\\W]"
+    ],
+    "regex_pass": "(?!.*drr)(?!.*aiK).*[\\d\\W]"
+}]

@@ -1,0 +1,207 @@
+[{
+    "nl": "match valid UK postal codes in various formats, including the standard UK postal code format and the specific format for Gibraltar. It allows for optional spaces within the postal codes and is case-sensitive for letters.",
+    "ans_regex": "^([A-Z][A-HJ-Y]?\\d[A-Z\\d]? ?\\d[A-Z]{2}|GIR ?0A{2})$",
+    "matches": [
+        "EC1A 1BB",
+        "SW1W 0NY",
+        "M1 1AE",
+        "B33 8TH",
+        "CR2 6XH",
+        "DN55 1PT"
+    ],
+    "non_matches": [
+        "12345",
+        "AB12",
+        "9AB 1CD",
+        "XYZ",
+        "123 45678",
+        "9AB X12 34Y"
+    ],
+    "note": null,
+    "id": 95,
+    "regex_one": "^(A[0-9][0-9A-Z]?|AA[0-9][0-9A-Z]?) ?[0-9][ABD-HJLNP-UW-Z]{2}$|^GX11 1AA$",
+    "unpass_positive_examples_one": [
+        "EC1A 1BB",
+        "SW1W 0NY",
+        "M1 1AE",
+        "B33 8TH",
+        "CR2 6XH",
+        "DN55 1PT"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(A[0-9][0-9A-Z]{0,2}|AA[0-9][0-9A-Z]{0,2}) ?[0-9][ABD-HJLNP-UW-Z]{2}$|^GX11 1AA$",
+    "unpass_positive_examples_two": [
+        "EC1A 1BB",
+        "SW1W 0NY",
+        "M1 1AE",
+        "B33 8TH",
+        "CR2 6XH",
+        "DN55 1PT"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(A[0-9][0-9A-Z]{1,2}|AA[0-9][0-9A-Z]{1,2}) ?[0-9][A-Z]{2}$|^GX11 1AA$",
+    "unpass_positive_examples_three": [
+        "EC1A 1BB",
+        "SW1W 0NY",
+        "M1 1AE",
+        "B33 8TH",
+        "CR2 6XH",
+        "DN55 1PT"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(A[0-9]{1,2}|AA[0-9]{1,2}) ?[0-9][A-Z]{2}$|^GX11 1AA$",
+    "unpass_positive_examples_four": [
+        "EC1A 1BB",
+        "SW1W 0NY",
+        "M1 1AE",
+        "B33 8TH",
+        "CR2 6XH",
+        "DN55 1PT"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(A[0-9]{1,2}|AA[0-9]{1,2})",
+        " ?",
+        "[0-9][A-Z]{2}",
+        "|",
+        "GX11 1AA"
+    ],
+    "refactor_pattern": " ?|(?P<gap_0>.*)[0-9][A-Z]{2}",
+    "regex_refactor": "^[A-Z]{1,2}[0-9][A-Z0-9]? [0-9][A-Z]{2}$"
+},{
+    "nl": "match the empty string at the beginning of the line when the first string is not the \"foo\"",
+    "ans_regex": "^(?!foo).*",
+    "matches": [
+        "bar",
+        "bazqux",
+        "hello",
+        "world",
+        "test",
+        "this is a long sentence without foo"
+    ],
+    "non_matches": [
+        "foo",
+        "foobar",
+        "foo123",
+        "food",
+        "foo",
+        "fooa"
+    ],
+    "note": "部分匹配",
+    "id": 127,
+    "regex_one": "^(?!(foo))",
+    "unpass_positive_examples_one": [
+        "bar",
+        "bazqux",
+        "hello",
+        "world",
+        "test",
+        "this is a long sentence without foo"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?!foo).",
+    "unpass_positive_examples_two": [
+        "bar",
+        "bazqux",
+        "hello",
+        "world",
+        "test",
+        "this is a long sentence without foo"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?!foo)",
+    "unpass_positive_examples_three": [
+        "bar",
+        "bazqux",
+        "hello",
+        "world",
+        "test",
+        "this is a long sentence without foo"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?!foo).",
+    "unpass_positive_examples_four": [
+        "bar",
+        "bazqux",
+        "hello",
+        "world",
+        "test",
+        "this is a long sentence without foo"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?!foo)",
+        "."
+    ],
+    "refactor_pattern": ".(?!foo)(?P<gap_0>.*)",
+    "regex_refactor": "^(?!foo)(?P<gap_0>.*)$"
+},{
+    "nl": "capture where multi line comments are used in a file.",
+    "ans_regex": "[/][*](?:[^*]|[*](?![/]))*[*][/]",
+    "matches": [
+        "/* This is a comment */",
+        "/* Comment with * inside */",
+        "/* Multi-line comment */",
+        "/* Comment with / inside */",
+        "/* Empty comment block */",
+        "/* Comment with * and / inside */"
+    ],
+    "non_matches": [
+        "// This is not a comment",
+        "/Unbalanced comment",
+        "*/ Unbalanced comment */",
+        "/omment with / and * inside */",
+        "/// Nested comment block with missing closing */",
+        "/* Unterminated comment block"
+    ],
+    "note": null,
+    "id": 169,
+    "regex_one": "/\\/\\*[^*]*\\*+([^/*][^*]*\\*+)*\\//",
+    "unpass_positive_examples_one": [
+        "/* This is a comment */",
+        "/* Comment with * inside */",
+        "/* Multi-line comment */",
+        "/* Comment with / inside */",
+        "/* Empty comment block */",
+        "/* Comment with * and / inside */"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "/\\/\\*[^*]*\\*+([^*]*\\*+)*\\//",
+    "unpass_positive_examples_two": [
+        "/* This is a comment */",
+        "/* Comment with * inside */",
+        "/* Multi-line comment */",
+        "/* Comment with / inside */",
+        "/* Empty comment block */",
+        "/* Comment with * and / inside */"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "/\\/\\*[^*]*\\*+([^/*][^*]*\\*+)*\\//",
+    "unpass_positive_examples_three": [
+        "/* This is a comment */",
+        "/* Comment with * inside */",
+        "/* Multi-line comment */",
+        "/* Comment with / inside */",
+        "/* Empty comment block */",
+        "/* Comment with * and / inside */"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\/\\*[^*]*\\*+([^/*]*\\*+)*\\//",
+    "unpass_positive_examples_four": [
+        "/* This is a comment */",
+        "/* Comment with * inside */",
+        "/* Multi-line comment */",
+        "/* Comment with / inside */",
+        "/* Empty comment block */",
+        "/* Comment with * and / inside */"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\/\\*",
+        "*\\*+",
+        "([/*]*\\*+)*",
+        "\\/"
+    ],
+    "refactor_pattern": "\\/\\*\\/([/*]*\\*+)*(?P<gap_0>.*)",
+    "regex_refactor": "\\/\\*(?:[^*]*\\*+)+\\/"
+}]
