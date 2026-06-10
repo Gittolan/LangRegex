@@ -1,0 +1,792 @@
+[{
+    "expression": "^(([1-9])|(0[1-9])|(1[0-2]))\\/(([0-9])|([0-2][0-9])|(3[0-1]))\\/(([0-9][0-9])|([1-2][0,9][0-9][0-9]))$",
+    "raw_prompt": "Dates\nday: d or dd, &lt;= 31,\nmonth: m or mm, &lt;= 12,\nyear: yy or yyyy &gt;= 1900, &lt;= 2099",
+    "refined_prompt": "The regular expression represents a date format where the day, month, and year are separated by forward slashes (/), and the allowed ranges for each component are:\r\nday (d or dd): from 1 to 31\r\nmonth (m or mm): from 1 to 12\r\nyear (yy or yyyy): from 1900 to 2099\nMatch examples:\n- \"01/01/2001\"\n- \"1/1/1999\"\n- \"10/20/2080\"\nNon-match examples:\n- \"13/01/2001\"\n- \"1/1/1800\"",
+    "matches": [
+        "01/01/2001",
+        "1/1/1999",
+        "10/20/2080",
+        "1/1/2000",
+        "2/2/2022",
+        "10/10/2020",
+        "12/12/2012",
+        "7/30/2020",
+        "4/29/2008",
+        "4/5/2034",
+        "7/04/2043",
+        "05/5/2005",
+        "6/06/2006",
+        "1/1/2000",
+        "2/2/2022",
+        "10/10/2020",
+        "12/12/2012",
+        "7/30/2020",
+        "4/29/2008",
+        "4/5/2034",
+        "7/04/2043",
+        "05/5/2005",
+        "6/06/2006",
+        "1/1/2000",
+        "2/2/2022",
+        "10/10/2020",
+        "12/12/2012",
+        "7/30/2020",
+        "4/29/2008",
+        "4/5/2034",
+        "7/04/2043",
+        "05/5/2005",
+        "6/06/2006"
+    ],
+    "non_matches": [
+        "13/01/2001",
+        "1/1/1800",
+        "10/32/2080",
+        "12/123/4322",
+        "234/423/5243",
+        "2/3/5235",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "354/243/542",
+        "9/9/9",
+        "12/132/90",
+        "12/123/4322",
+        "234/423/5243",
+        "2/3/5235",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "354/243/542",
+        "9/9/9",
+        "12/132/90",
+        "12/123/4322",
+        "234/423/5243",
+        "2/3/5235",
+        "/5/5/5",
+        "/5/5/20022",
+        "432/524/2435",
+        "354/243/542",
+        "9/9/9",
+        "12/132/90"
+    ],
+    "id": 35,
+    "regex_one": "^(0?[1-9]|[12][0-9]|3[01])\\/(0?[1-9]|1[0-2])\\/((19|20)[0-9]{2}|[0-9]{2})$",
+    "unpass_positive_examples_one": [
+        "10/20/2080",
+        "7/30/2020",
+        "4/29/2008",
+        "7/30/2020",
+        "4/29/2008",
+        "7/30/2020",
+        "4/29/2008"
+    ],
+    "unpass_negative_examples_one": [
+        "13/01/2001"
+    ],
+    "regex_two": "^(0?[1-9]|1[0-9]|2[0-9]|3[01])\\/(0?[1-9]|1[0-2])\\/((19|20)[0-9]{2}|[0-9]{2})$",
+    "unpass_positive_examples_two": [
+        "10/20/2080",
+        "7/30/2020",
+        "4/29/2008",
+        "7/30/2020",
+        "4/29/2008",
+        "7/30/2020",
+        "4/29/2008"
+    ],
+    "unpass_negative_examples_two": [
+        "13/01/2001"
+    ],
+    "regex_three": "^(0?[1-9]|[12][0-9]|3[01])\\/(0?[1-9]|1[0-2])\\/((19|20)[0-9]{2}|[0-9]{2})$",
+    "unpass_positive_examples_three": [
+        "10/20/2080",
+        "7/30/2020",
+        "4/29/2008",
+        "7/30/2020",
+        "4/29/2008",
+        "7/30/2020",
+        "4/29/2008"
+    ],
+    "unpass_negative_examples_three": [
+        "13/01/2001"
+    ],
+    "regex_four": "^(0?[1-9]|[12][0-9]|3[01])\\/(0?[1-9]|1[0-2])\\/((19|20)[0-9]{2}|[0-9]{2})$",
+    "unpass_positive_examples_four": [
+        "10/20/2080",
+        "7/30/2020",
+        "4/29/2008",
+        "7/30/2020",
+        "4/29/2008",
+        "7/30/2020",
+        "4/29/2008"
+    ],
+    "unpass_negative_examples_four": [
+        "13/01/2001"
+    ],
+    "splitRegex": [
+        "(0?[1-9]|[12][0-9]|3[01])",
+        "\\/",
+        "(0?[1-9]|1[0-2])",
+        "\\/",
+        "((19|20)[0-9]{2}|[0-9]{2})"
+    ],
+    "regex_pass": "(0?[1-9]|1[0-2])\\/(0?[1-9]|[12][0-9]|3[01])\\/((19|20)[0-9]{2}|[0-9]{2})"
+},
+{
+    "expression": "^[A-Za-z]{1,2}[0-9A-Za-z]{1,2}[ ]?[0-9]{0,1}[A-Za-z]{2}$",
+    "raw_prompt": "This regular expression can be used to validate UK postcodes. Especially useful if want to provide a client side validation on a web site.",
+    "refined_prompt": "This regular expression is used to validate codes with a specific format(UK postcodes), where the code starts with 1 to 2 letters, followed by 1 to 2 alphanumeric characters, an optional space, 0 to 1 digit, and ends with exactly 2 letters.\nMatch examples:\n- \"SW112LE\"\n- \"SW11 2LE\"\n- \"CR05LE\"\nNon-match examples:\n- \"12CR0LE\"\n- \"12CR 0LE\"",
+    "matches": [
+        "SW112LE",
+        "SW11 2LE",
+        "CR05LE",
+        "AL52zp",
+        "gW 0bY",
+        "gRc7Fg",
+        "Cah0UE",
+        "VEz RE",
+        "Jc2IW",
+        "M2G1on",
+        "CYD bL",
+        "dSH4 6kM",
+        "RZ8Vn"
+    ],
+    "non_matches": [
+        "12CR0LE",
+        "12CR 0LE",
+        "SWLE05",
+        "2534",
+        "511235",
+        "6134",
+        "FSSC VDVQWER4154",
+        "21V3D1FV14VF",
+        "F1FV13F4",
+        "V34FGB45345",
+        "AFDS23",
+        "DVS2"
+    ],
+    "id": 38,
+    "regex_one": "^[A-Za-z]{1,2}[A-Za-z0-9]?[A-Za-z0-9]? ?[0-9][A-Za-z]{2}$",
+    "unpass_positive_examples_one": [
+        "VEz RE",
+        "CYD bL"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^[A-Za-z]{1,2}[A-Za-z0-9]{0,2} ?[A-Za-z0-9][A-Za-z]{2}$",
+    "unpass_positive_examples_two": [
+        "VEz RE",
+        "CYD bL"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^[A-Za-z]{1,2}[A-Za-z0-9]{0,2} ?[A-Za-z]{2}$",
+    "unpass_positive_examples_three": [
+        "SW112LE",
+        "SW11 2LE",
+        "gW 0bY",
+        "M2G1on",
+        "dSH4 6kM"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^[A-Za-z]{1,2}[A-Za-z0-9]{1,2} ?[0-9][A-Za-z]{2}$",
+    "unpass_positive_examples_four": [
+        "VEz RE",
+        "CYD bL"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[A-Za-z]{1,2}",
+        "[A-Za-z0-9]{1,2}",
+        " ?",
+        "[0-9]",
+        "[A-Za-z]{2}"
+    ],
+    "regex_pass": "[A-Za-z]{1,2}[A-Za-z0-9]{1,2} ?(?:[0-9])?[A-Za-z]{2}"
+},
+{
+    "expression": "^[a-zA-Z0-9]+([a-zA-Z0-9\\-\\.]+)?\\.(com|org|net|mil|edu|COM|ORG|NET|MIL|EDU)$",
+    "raw_prompt": "Checks domain names. This is an attempt to deal with some of the issues of the other reg ex in not handling leading periods(.) and hypens(-).",
+    "refined_prompt": "Used to validate domain names that start with alphanumeric characters, may contain additional alphanumeric characters, hyphens, and periods in the middle (optionally), and end with one of the specified TLDs (case-insensitive).\nMatch examples:\n- \"my.domain.com\"\n- \"regexlib.com\"\n- \"big-reg.com\"\nNon-match examples:\n- \".mydomain.com\"\n- \"regexlib.comm\"",
+    "matches": [
+        "my.domain.com",
+        "regexlib.com",
+        "big-reg.com",
+        "x7E6vd6bn9lVKV0UvDZjDca14Pxfd42DQ2ue7A3KP.org",
+        "F60CAbjTaI28WV4APmn.ORG",
+        "4ozPd3VhUT4UbPSxAd74tdnSKlPE.org",
+        "br9Gf5bwzVWg3SvjGO2N0A7ZXVf1Ex.net",
+        "3MOHUK1ssVZ.ORG",
+        "biF.com",
+        "Ov4M1oQuzhAwsHOpx6Rm.edu",
+        "eMxw3wFMwZHeGv7pR6IX4Xwxi6MbKTmSxKgedUn9h0fFLD.U0pwr4yV7dInK5frNbyRghfA0IkWKsTg.edu",
+        "LaYx5MdIy4pGlJ.com",
+        "ZDbQ57LlDzhRbUVeK4zPc.EDU"
+    ],
+    "non_matches": [
+        ".mydomain.com",
+        "regexlib.comm",
+        "-bigreg.com",
+        "afdsaf.adijs",
+        "a.cdsaca.cas",
+        "43.v234",
+        "@#dfkjnav",
+        "12f3.21f3.213f",
+        "qwerty@123.123",
+        "341.431v4f3.fv1",
+        "notredame.github",
+        "99999@gmail"
+    ],
+    "id": 61,
+    "regex_one": "^(?![-.])(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,6}$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "regexlib.comm",
+        "afdsaf.adijs",
+        "a.cdsaca.cas",
+        "notredame.github"
+    ],
+    "regex_two": "^(?![-.])(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+(?:com|org|net|edu|gov|mil|io|co|ai|us|uk|de|fr|it|es|info|biz|me|tv|cc|ca|mx|au|nz|jp|cn|in|br|ru|ch|se|nl|be|dk|no|fi|pl|pt|at|gr|hu|ro|tr|ae|sa|il|id|my|sg|th|vn|ph|hk|tw|kr|asia|xyz|site|online|tech|space|store|digital|live|blog|club|shop|app|dev|design|art|mobi|name|pro|tk|ga|cf|gq|ml|top|icu|link|pw|work|fun|host|click|cloud|email|fit|guru|money|new|now|one|plus|show|social|today|video|wiki|zone)$",
+    "unpass_positive_examples_two": [
+        "F60CAbjTaI28WV4APmn.ORG",
+        "3MOHUK1ssVZ.ORG",
+        "ZDbQ57LlDzhRbUVeK4zPc.EDU"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?![-.])(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)*(?:com|org|net|edu|gov|mil|io|co|ai|us|uk|de|fr|it|es|info|biz|me|tv|cc|ca|mx|au|nz|jp|cn|in|br|ru|ch|se|nl|be|dk|no|fi|pl|pt|at|gr|hu|ro|tr|ae|sa|il|id|my|sg|th|vn|ph|hk|tw|kr|asia|xyz|site|online|tech|space|store|digital|live|blog|club|shop|app|dev|design|art|mobi|name|pro|tk|ga|cf|gq|ml|top|icu|link|pw|work|fun|host|click|cloud|email|fit|guru|money|new|now|one|plus|show|social|today|video|wiki|zone)$",
+    "unpass_positive_examples_three": [
+        "F60CAbjTaI28WV4APmn.ORG",
+        "3MOHUK1ssVZ.ORG",
+        "ZDbQ57LlDzhRbUVeK4zPc.EDU"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?![-.])(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)*[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.(?:com|org|net|edu|gov|mil|io|co|ai|us|uk|de|fr|it|es|info|biz|me|tv|cc|ca|mx|au|nz|jp|cn|in|br|ru|ch|se|nl|be|dk|no|fi|pl|pt|at|gr|hu|ro|tr|ae|sa|il|id|my|sg|th|vn|ph|hk|tw|kr|asia|xyz|site|online|tech|space|store|digital|live|blog|club|shop|app|dev|design|art|mobi|name|pro|tk|ga|cf|gq|ml|top|icu|link|pw|work|fun|host|click|cloud|email|fit|guru|money|new|now|one|plus|show|social|today|video|wiki|zone)$",
+    "unpass_positive_examples_four": [
+        "F60CAbjTaI28WV4APmn.ORG",
+        "3MOHUK1ssVZ.ORG",
+        "ZDbQ57LlDzhRbUVeK4zPc.EDU"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?![-.])",
+        "([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)*",
+        "[a-zA-Z0-9]",
+        "([a-zA-Z0-9-]*[a-zA-Z0-9])?",
+        "\\.",
+        "(com|org|net|edu|gov|mil|io|co|ai|us|uk|de|fr|it|es|info|biz|me|tv|cc|ca|mx|au|nz|jp|cn|in|br|ru|ch|se|nl|be|dk|no|fi|pl|pt|at|gr|hu|ro|tr|ae|sa|il|id|my|sg|th|vn|ph|hk|tw|kr|asia|xyz|site|online|tech|space|store|digital|live|blog|club|shop|app|dev|design|art|mobi|name|pro|tk|ga|cf|gq|ml|top|icu|link|pw|work|fun|host|click|cloud|email|fit|guru|money|new|now|one|plus|show|social|today|video|wiki|zone)"
+    ],
+    "regex_pass": "(?:(?![-.]))([a-za-z0-9]([a-za-z0-9-]*[a-za-z0-9])?\\.)*[a-za-z0-9]([a-za-z0-9-]*[a-za-z0-9])?\\.(com|org|net|edu|gov|mil|io|co|ai|us|uk|de|fr|it|es|info|biz|me|tv|cc|ca|mx|au|nz|jp|cn|in|br|ru|ch|se|nl|be|dk|no|fi|pl|pt|at|gr|hu|ro|tr|ae|sa|il|id|my|sg|th|vn|ph|hk|tw|kr|asia|xyz|site|online|tech|space|store|digital|live|blog|club|shop|app|dev|design|art|mobi|name|pro|tk|ga|cf|gq|ml|top|icu|link|pw|work|fun|host|click|cloud|email|fit|guru|money|new|now|one|plus|show|social|today|video|wiki|zone)"
+},
+{
+    "expression": "^(Sun|Mon|(T(ues|hurs))|Fri)(day|\\.)?$|Wed(\\.|nesday)?$|Sat(\\.|urday)?$|T((ue?)|(hu?r?))\\.?$",
+    "raw_prompt": "This RE matches Days of the week or their abbreviations.",
+    "refined_prompt": "This RE matches Days of the week or their abbreviations.\nMatch examples:\n- \"Sunday\"\n- \"Mon\"\n- \"Tu\"\nNon-match examples:\n- \"day\"\n- \"Wedday\"",
+    "matches": [
+        "Sunday",
+        "Mon",
+        "Tu",
+        "Thu",
+        "Sun",
+        "Tu.",
+        "Wed",
+        "Sat.",
+        "Sun.",
+        "Thurs",
+        "Wednesday",
+        "Saturday",
+        "Thursday"
+    ],
+    "non_matches": [
+        "day",
+        "Wedday",
+        "Payday",
+        "Mastercard",
+        "afdfs",
+        "sundafahds",
+        "ewnefdesday",
+        "happyday",
+        "mothersday",
+        "childrensday",
+        "sadday",
+        "notredameday"
+    ],
+    "id": 136,
+    "regex_one": "\\b(?:Sun(?:day)?|Mon(?:day)?|Tu(?:es?|\\.)?|Wed(?:nesday|\\.)?|Th(?:u(?:rs?|\\.)|ursday)|Fri(?:day)?|Sat(?:urday|\\.)?)\\b",
+    "unpass_positive_examples_one": [
+        "Thu",
+        "Tu.",
+        "Sat.",
+        "Sun."
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "\\b(?:Sun(?:day|\\.)?|Mon(?:day)?|Tu(?:es?|\\.)?|Wed(?:nesday|\\.)?|Th(?:u(?:rs?|\\.)|ursday)|Fri(?:day)?|Sat(?:urday|\\.)?)\\b",
+    "unpass_positive_examples_two": [
+        "Thu",
+        "Tu.",
+        "Sat.",
+        "Sun."
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\b(?:Sun(?:day)?\\.?|Mon(?:day)?\\.?|Tu(?:es)?\\.?|Wed(?:nesday)?\\.?|Th(?:urs?|ur\\.|ursday|u\\.?)|Fri(?:day)?\\.?|Sat(?:urday)?\\.?)\\b",
+    "unpass_positive_examples_three": [
+        "Tu.",
+        "Sat.",
+        "Sun."
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "\\b(?:Sun(?:day)?|Sun\\.|Mon(?:day)?\\.?|Tu(?:es)?|Tu\\.|Wed(?:nesday)?\\.?|Th(?:urs?|ur\\.|ursday|u\\.?)|Fri(?:day)?\\.?|Sat(?:urday)?|Sat\\.)\\b",
+    "unpass_positive_examples_four": [
+        "Tu.",
+        "Sat.",
+        "Sun."
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "\\b",
+        "(Sun(day)?|Sun\\.|Mon(day)?\\.?|Tu(es)?|Tu\\.|Wed(nesday)?\\.?|Th(urs?|ur\\.|ursday|u\\.?)|Fri(day)?\\.?|Sat(urday)?|Sat\\.)",
+        "\\b"
+    ],
+    "regex_pass": "\\b\\b(Sun(day)?|Sun\\.|Mon(day)?\\.?|Tu(es)?|Tu\\.|Wed(nesday)?\\.?|Th(urs?|ur\\.|ursday|u\\.?)|Fri(day)?\\.?|Sat(urday)?|Sat\\.)"
+},
+{
+    "expression": "^(?:\\([2-9]\\d{2}\\)\\ ?|(?:[2-9]\\d{2}\\-))[2-9]\\d{2}\\-\\d{4}$",
+    "raw_prompt": "This US phone number edit with restricted format options: Accepts optional parens on area code with or without following space, and dashes between area code, central office code and station code. Formats include only (222) 555-1212 (with or without a space) and 222-555-1212. Conforms to NANP A-digit and D-digit requirements (ANN-DNN-NNNN). Area Codes 001-199 are not permitted; Central Office Codes 001-199 are not permitted.",
+    "refined_prompt": "This US phone number edit with restricted format options: Accepts optional parens on area code with or without following space, and dashes between area code, central office code and station code. Formats include only (222) 555-1212 (with or without a space) and 222-555-1212. Conforms to NANP A-digit and D-digit requirements (ANN-DNN-NNNN). Area Codes 001-199 are not permitted; Central Office Codes 001-199 are not permitted.\nMatch examples:\n- \"(234) 555-1212\"\n- \"(234)555-1212\"\n- \"234-555-1212\"\nNon-match examples:\n- \"(234)5551212\"\n- \"234 555 1212\"",
+    "matches": [
+        "(234) 555-1212",
+        "(234)555-1212",
+        "234-555-1212",
+        "(974)528-1703",
+        "636-848-9886",
+        "(658) 257-3763",
+        "(331)928-3455",
+        "276-642-9971",
+        "507-320-0937",
+        "(841)544-3610",
+        "509-981-3769",
+        "448-879-3363",
+        "827-477-1540"
+    ],
+    "non_matches": [
+        "(234)5551212",
+        "234 555 1212",
+        "234) 555-1212",
+        "12/123/4322",
+        "2346-2345-2435",
+        "$23.454",
+        "/5/5/5",
+        "12f3.21f3.213f",
+        "432/524/2435",
+        "1-1-2",
+        "34.31",
+        "++63453.345"
+    ],
+    "id": 209,
+    "regex_one": "^\\(?[2-9]\\d{2}\\)?[- ]?[2-9]\\d{2}-\\d{4}$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "234) 555-1212"
+    ],
+    "regex_two": "^(\\\\([2-9]\\d{2}\\\\) ?|[2-9]\\d{2}-)[2-9]\\d{2}-\\d{4}$",
+    "unpass_positive_examples_two": [
+        "(234) 555-1212",
+        "(234)555-1212",
+        "(974)528-1703",
+        "(658) 257-3763",
+        "(331)928-3455",
+        "(841)544-3610"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(\\\\([2-9]\\d{2}\\\\) ?[2-9]\\d{2}-|[2-9]\\d{2}-[2-9]\\d{2}-)\\d{4}$",
+    "unpass_positive_examples_three": [
+        "(234) 555-1212",
+        "(234)555-1212",
+        "(974)528-1703",
+        "(658) 257-3763",
+        "(331)928-3455",
+        "(841)544-3610"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(\\\\([2-9]\\d{2}\\\\) ?|[2-9]\\d{2}-)[2-9]\\d{2}-\\d{4}$",
+    "unpass_positive_examples_four": [
+        "(234) 555-1212",
+        "(234)555-1212",
+        "(974)528-1703",
+        "(658) 257-3763",
+        "(331)928-3455",
+        "(841)544-3610"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(\\([2-9]\\d{2}\\) ?|[2-9]\\d{2}-)",
+        "[2-9]\\d{2}",
+        "-",
+        "\\d{4}"
+    ],
+    "regex_pass": "(\\([2-9]\\d{2}\\) ?|[2-9]\\d{2}-)[2-9]\\d{2}-\\d{4}"
+},
+{
+    "expression": "<h([1-6])>([^<]*)</h([1-6])>",
+    "raw_prompt": "This regex find valid <h1-6> html tags",
+    "refined_prompt": "This regex find valid <h1-6> html tags\nMatch examples:\n- \"<h2>test2</h2><h3>test3</h3>\"\n- \"<h1>Heading 1</h1>\"\n- \"<h2>Subheading</h2>\"\nNon-match examples:\n- \"<h>test1</h>\"\n- \"<h7>Invalid Heading</h7>\"",
+    "matches": [
+        "<h2>test2</h2><h3>test3</h3>",
+        "<h1>Heading 1</h1>",
+        "<h2>Subheading</h2>",
+        "<h3>Another Example</h3>",
+        "<h4>Fourth Level</h4>",
+        "<h5>Fifth Level Heading</h5>",
+        "<h6>Lowest Level</h6>",
+        "<h1> Leading and Trailing Spaces </h1>",
+        "<h2></h2>",
+        "<h3>&lt;Special Characters&gt;</h3>",
+        "<h4> Indented Content </h4>",
+        "<h5>Special &amp; Characters</h5>",
+        "<h6>12345</h6>"
+    ],
+    "non_matches": [
+        "<h>test1</h>",
+        "<h7>Invalid Heading</h7>",
+        "<h0>Invalid Heading</h0>",
+        "<h0>Zero Level</h0>",
+        "<h7>Out of Range</h7>",
+        "<H1>Uppercase Tag</H1>",
+        "<H2>Uppercase Tag</H2>",
+        "<p>Paragraph</p>",
+        "<div>Division</div>",
+        "<h2>Missing Closing Tag",
+        "Text without Tags",
+        "<h3>No Closing Tag"
+    ],
+    "id": 373,
+    "regex_one": "<(h[1-6])>.*?<\\/\\1>",
+    "unpass_positive_examples_one": [
+        "<h2>test2</h2><h3>test3</h3>"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "<(h[1-6])>.*?<\\/\\1>",
+    "unpass_positive_examples_two": [
+        "<h2>test2</h2><h3>test3</h3>"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "<(h[1-6])>.*?<\\/\\1>",
+    "unpass_positive_examples_three": [
+        "<h2>test2</h2><h3>test3</h3>"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "<(h[1-6])>.*?<\\/\\1>",
+    "unpass_positive_examples_four": [
+        "<h2>test2</h2><h3>test3</h3>"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "<",
+        "(h[1-6])",
+        ">",
+        ".*?",
+        "<\\/",
+        "\u0001",
+        ">"
+    ],
+    "regex_pass": "<(h[1-6])>.*?>"
+},
+{
+    "expression": "IT\\d{2}[ ][a-zA-Z]\\d{3}[ ]\\d{4}[ ]\\d{4}[ ]\\d{4}[ ]\\d{4}[ ]\\d{3}|IT\\d{2}[a-zA-Z]\\d{22}",
+    "raw_prompt": "International Bank Account Number (IBAN) Italian. Identify Bank account in Italy.",
+    "refined_prompt": "International Bank Account Number (IBAN) Italian. Identify Bank account in Italy.\nMatch examples:\n- \"IT28 W800 0000 2921 0064 5211 151\"\n- \"IT28W8000000292100645211151\"\n- \"IT47r6150582949310134977462\"\nNon-match examples:\n- \"IT28-W800-0000-2921-0064-5211-151\"\n- \"52/2/54/245\"",
+    "matches": [
+        "IT28 W800 0000 2921 0064 5211 151",
+        "IT28W8000000292100645211151",
+        "IT47r6150582949310134977462",
+        "IT50u4563415448490981947813",
+        "IT45q3314391860255535018247",
+        "IT66q2029117404871419554111",
+        "IT62M7475226742656801338781",
+        "IT08X8257033707588935025587",
+        "IT17 B623 6010 0263 0308 1745 060",
+        "IT41y2666346576666598173469",
+        "IT74 t088 4777 7816 7371 3544 052",
+        "IT22 u440 3355 3011 3390 9980 399",
+        "IT35 G884 5647 9598 6037 6739 043"
+    ],
+    "non_matches": [
+        "IT28-W800-0000-2921-0064-5211-151",
+        "52/2/54/245",
+        "2534/52435234/2453",
+        "(12) 324 653210",
+        "234/423/5243",
+        "there is a boy",
+        "43-5432",
+        "254627g.256",
+        "245/524/12",
+        "com.edu.github",
+        "(0xx12) 62509@",
+        "++63453.345"
+    ],
+    "id": 392,
+    "regex_one": "^IT[0-9]{2}[A-Z0-9][0-9]{5}[0-9]{5}[A-Z0-9]{12}$|^IT[0-9]{2}\\s[A-Z0-9][0-9]{4}\\s[0-9]{4}\\s[0-9]{4}\\s[0-9]{4}\\s[0-9]{4}\\s[0-9]{3}$|^IT[0-9]{2}\\s[A-Z0-9][0-9]{4}\\s[0-9]{4}\\s[0-9]{4}\\s[0-9]{4}\\s[0-9]{4}\\s[0-9]{4}$|^IT[0-9]{2}\\s[A-Z0-9][0-9]{4}\\s[0-9]{4}\\s[0-9]{4}\\s[0-9]{4}\\s[0-9]{4}\\s[0-9]{4}\\s[0-9]{1}$",
+    "unpass_positive_examples_one": [
+        "IT28 W800 0000 2921 0064 5211 151",
+        "IT47r6150582949310134977462",
+        "IT50u4563415448490981947813",
+        "IT45q3314391860255535018247",
+        "IT66q2029117404871419554111",
+        "IT17 B623 6010 0263 0308 1745 060",
+        "IT41y2666346576666598173469",
+        "IT74 t088 4777 7816 7371 3544 052",
+        "IT22 u440 3355 3011 3390 9980 399",
+        "IT35 G884 5647 9598 6037 6739 043"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^IT\\d{2}[A-Z]\\d{5}[A-Z0-9]{12}$|^IT\\d{2}\\s?[A-Z]\\d{3}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{3}$|^IT\\d{2}\\s?[A-Z]\\d{3}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}$",
+    "unpass_positive_examples_two": [
+        "IT47r6150582949310134977462",
+        "IT50u4563415448490981947813",
+        "IT45q3314391860255535018247",
+        "IT66q2029117404871419554111",
+        "IT41y2666346576666598173469",
+        "IT74 t088 4777 7816 7371 3544 052",
+        "IT22 u440 3355 3011 3390 9980 399"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^IT\\d{2}[A-Za-z][A-Za-z0-9]{23}$|^IT\\d{2}\\s?[A-Za-z]\\d{3}(\\s?\\d{4}){3}\\s?\\d{3}$|^IT\\d{2}\\s?[A-Za-z]\\d{3}(\\s?\\d{4}){4}$|^IT\\d{2}\\s?[A-Za-z]\\d{2}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{3}$",
+    "unpass_positive_examples_three": [
+        "IT28 W800 0000 2921 0064 5211 151",
+        "IT28W8000000292100645211151",
+        "IT47r6150582949310134977462",
+        "IT50u4563415448490981947813",
+        "IT45q3314391860255535018247",
+        "IT66q2029117404871419554111",
+        "IT62M7475226742656801338781",
+        "IT08X8257033707588935025587",
+        "IT17 B623 6010 0263 0308 1745 060",
+        "IT41y2666346576666598173469",
+        "IT74 t088 4777 7816 7371 3544 052",
+        "IT22 u440 3355 3011 3390 9980 399",
+        "IT35 G884 5647 9598 6037 6739 043"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^IT\\d{2}\\s?[A-Za-z][A-Za-z0-9]{23}$|^IT\\d{2}\\s?[A-Za-z]\\d{3}(\\s?\\d{4}){3}\\s?\\d{3}$|^IT\\d{2}\\s?[A-Za-z]\\d{3}(\\s?\\d{4}){4}$|^IT\\d{2}\\s?[A-Za-z]\\d{2}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{3}$",
+    "unpass_positive_examples_four": [
+        "IT28 W800 0000 2921 0064 5211 151",
+        "IT28W8000000292100645211151",
+        "IT47r6150582949310134977462",
+        "IT50u4563415448490981947813",
+        "IT45q3314391860255535018247",
+        "IT66q2029117404871419554111",
+        "IT62M7475226742656801338781",
+        "IT08X8257033707588935025587",
+        "IT17 B623 6010 0263 0308 1745 060",
+        "IT41y2666346576666598173469",
+        "IT74 t088 4777 7816 7371 3544 052",
+        "IT22 u440 3355 3011 3390 9980 399",
+        "IT35 G884 5647 9598 6037 6739 043"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "IT\\d{2}\\s?[A-Za-z][A-Za-z0-9]{23}",
+        "IT\\d{2}\\s?[A-Za-z]\\d{3}(\\s?\\d{4}){3}\\s?\\d{3}",
+        "IT\\d{2}\\s?[A-Za-z]\\d{3}(\\s?\\d{4}){4}",
+        "IT\\d{2}\\s?[A-Za-z]\\d{2}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\s?\\d{3}"
+    ],
+    "regex_pass": "(?:IT\\d{2,3}\\s?[A-Za-z]\\d{3,4}(\\s?\\d{0,4}){3,4}\\s?\\d{3,4})*(?:IT\\d{2,3}\\s?[A-Za-z]\\d{3,4}(\\s?\\d{0,4}){0,4})*IT\\d{2,3}\\s?[A-Za-z]\\d{2,3}\\s?\\d{0,4}\\s?\\d{0,4}\\s?\\d{0,4}\\s?\\d{0,4}\\s?\\d{3,4}"
+},
+{
+    "expression": "^([a-zA-Z]+[\\'\\,\\.\\-]?[a-zA-Z ]*)+[ ]([a-zA-Z]+[\\'\\,\\.\\-]?[a-zA-Z ]+)+$",
+    "raw_prompt": "Requires a person's name including at least 2 parts. (first and last) Allows optional extra names. It allows plenty of initials as well as symbols in names. Restricts symbol usage quite a bit, but allows even names with 2 symbols. Requires last name to have at least 2 characters and cannot be an initial. Works well for filtering names on validation.",
+    "refined_prompt": "Matches a person's name with at least 2 parts (first and last). Allows optional extra names. It allows plenty of initials as well as symbols in names. Restricts symbol usage quite a bit, but allows even names with 2 symbols. Requires last name to have at least 2 characters and cannot be an initial.\nMatch examples:\n- \"E.J. O'Malley\"\n- \"Jack O'Neil\"\n- \"Mary-Lou Elizabeth Jones\"\nNon-match examples:\n- \"Johnathan Michael S.\"\n- \"Prince\"",
+    "matches": [
+        "E.J. O'Malley",
+        "Jack O'Neil",
+        "Mary-Lou Elizabeth Jones",
+        "John Smith",
+        "Mr. Jones",
+        "Bernardo the third",
+        "Th lo",
+        "Mrs. McMan",
+        "wefh wejflruh",
+        "fe eeg",
+        "krec erfg",
+        "refds ervh",
+        "Thanks Be"
+    ],
+    "non_matches": [
+        "Johnathan Michael S.",
+        "Prince",
+        "Teddy Has-a..Fake-Name",
+        "'mc wfe",
+        "384 483",
+        "w",
+        "342",
+        "name",
+        "name",
+        "firstLast",
+        "porefcds",
+        "#comment"
+    ],
+    "id": 512,
+    "regex_one": "^(?!.*[0-9#])(?=.{2,})(?=\\S* \\S+)(?!(?:.*[-'.]){3,})(?!.*[-'.]{2}|^[-'.]|[-'.]$|.* [A-Za-z]($| ))(?:(?:[A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]+|(?:[A-Z][.-]?)+) )+(?:[A-Za-z]{2,}|(?:[A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]{2,}))$",
+    "unpass_positive_examples_one": [
+        "E.J. O'Malley",
+        "Mr. Jones",
+        "Mrs. McMan"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^(?!.*[0-9#])(?=.{2,})(?=\\S* \\S+)(?!(?:.*[-'.]){3,})(?!.*[-'.]{2}|^[-'.]|[-'.]$)(?:(?:[A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]+|(?:[A-Z]\\.[A-Z]\\.|[A-Z]\\.)+) )+(?:[A-Za-z]{2,}|(?:[A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]{2,}))$",
+    "unpass_positive_examples_two": [
+        "E.J. O'Malley",
+        "Mr. Jones",
+        "Mrs. McMan"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^(?!.*[0-9#])(?=.{2,})(?=\\S* \\S+)(?!(?:.*[-'.]){3,})(?!.*[-'.]{2}|^[-'.]|[-'.]$)(?:(?:[A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]+|(?:[A-Z]\\.[A-Z]\\.|[A-Z]\\.)+|(?:Mr|Mrs|Ms|Dr)\\.) )+(?:[A-Za-z]{2,}|(?:[A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]{2,}))$",
+    "unpass_positive_examples_three": [
+        "E.J. O'Malley"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^(?!.*[0-9#])(?=.{2,})(?=\\S* \\S+)(?!(?:.*[-'.]){3,})(?!.*[-'.]{2}|^[-'.]|[-'.]$)(?:(?:[A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]+|(?:[A-Z]\\.[ ]?)+|(?:Mr|Mrs|Ms|Dr)\\.) )+(?:[A-Za-z]{2,}|(?:[A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]{2,}))$",
+    "unpass_positive_examples_four": [
+        "E.J. O'Malley"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?!.*[0-9#])",
+        "(?=.{2,})",
+        "(?=\\S* \\S+)",
+        "(?!(.*[-'.]){3,})",
+        "(?!.*[-'.]{2}|[-'.]|[-'.])",
+        "(([A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]+|([A-Z]\\.[ ]?)+|(Mr|Mrs|Ms|Dr)\\.) )+",
+        "([A-Za-z]{2,}|([A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]{2,}))"
+    ],
+    "regex_pass": "(?!.*[0-9#])(?=.{2,})(?=\\S* \\S+)(?!.*[-'.]{2}|[-'.]|[-'.])(([A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]+|([A-Z]\\.[ ]?)+|(Mr|Mrs|Ms|Dr)\\.) )+(?!(.*[-'.]){3,})([A-Za-z]{2,}|([A-Za-z]+[-'.]?[A-Za-z]*[-'.]?[A-Za-z]{2,}))"
+},
+{
+    "expression": "^([Aa][LKSZRAEPlkszraep]|[Cc][AOTaot]|[Dd][ECec]|[Ff][LMlm]|[Gg][AUau]|[Hh][Ii]|[Ii][ADLNadln]|[Kk][SYsy]|[Ll][Aa]|[Mm][ADEHINOPSTadehinopst]|[Nn][CDEHJMVYcdehjmvy]|[Oo][HKRhkr]|[Pp][ARWarw]|[Rr][Ii]|[Ss][CDcd]|[Tt][NXnx]|[Uu][Tt]|[Vv][AITait]|[Ww][AIVYaivy])$",
+    "raw_prompt": "This is just a simple US states and territories in 2 character regex. Requires valid 2 letter abbreviations. It accepts the Lower and Upper Case Entries.",
+    "refined_prompt": "Matches US states and territories in 2 letter abbreviations. It accepts the Lower and Upper Case Entries.\nMatch examples:\n- \"MN\"\n- \"tx\"\n- \"Tx\"\nNon-match examples:\n- \"M\"\n- \"23\"",
+    "matches": [
+        "MN",
+        "tx",
+        "Tx",
+        "az",
+        "AZ",
+        "co",
+        "CO",
+        "IN",
+        "in",
+        "il",
+        "IL",
+        "mi",
+        "MI"
+    ],
+    "non_matches": [
+        "M",
+        "23",
+        "Alaska",
+        "zz",
+        "arizona",
+        "united states",
+        "ariz",
+        "Kentucky",
+        "Colo",
+        "Cali",
+        "Minne",
+        "987ytgbj"
+    ],
+    "id": 671,
+    "regex_one": "^(?i)(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AS|GU|MP|PR|VI)$",
+    "unpass_positive_examples_one": [
+        "MN",
+        "tx",
+        "Tx",
+        "az",
+        "AZ",
+        "co",
+        "CO",
+        "IN",
+        "in",
+        "il",
+        "IL",
+        "mi",
+        "MI"
+    ],
+    "unpass_negative_examples_one": [
+        "M",
+        "23",
+        "Alaska",
+        "zz",
+        "arizona",
+        "united states",
+        "ariz",
+        "Kentucky",
+        "Colo",
+        "Cali",
+        "Minne",
+        "987ytgbj"
+    ],
+    "regex_two": "^(?i)(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AS|GU|MP|PR|VI)$",
+    "unpass_positive_examples_two": [
+        "MN",
+        "tx",
+        "Tx",
+        "az",
+        "AZ",
+        "co",
+        "CO",
+        "IN",
+        "in",
+        "il",
+        "IL",
+        "mi",
+        "MI"
+    ],
+    "unpass_negative_examples_two": [
+        "M",
+        "23",
+        "Alaska",
+        "zz",
+        "arizona",
+        "united states",
+        "ariz",
+        "Kentucky",
+        "Colo",
+        "Cali",
+        "Minne",
+        "987ytgbj"
+    ],
+    "regex_three": "^(?i)(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AS|GU|MP|PR|VI)$",
+    "unpass_positive_examples_three": [
+        "MN",
+        "tx",
+        "Tx",
+        "az",
+        "AZ",
+        "co",
+        "CO",
+        "IN",
+        "in",
+        "il",
+        "IL",
+        "mi",
+        "MI"
+    ],
+    "unpass_negative_examples_three": [
+        "M",
+        "23",
+        "Alaska",
+        "zz",
+        "arizona",
+        "united states",
+        "ariz",
+        "Kentucky",
+        "Colo",
+        "Cali",
+        "Minne",
+        "987ytgbj"
+    ],
+    "regex_four": "^(?i)(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AS|GU|MP|PR|VI)$",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?i)",
+        "(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AS|GU|MP|PR|VI)"
+    ],
+    "regex_pass": "(?i)(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|AS|GU|MP|PR|VI)"
+}]

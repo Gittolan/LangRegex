@@ -1,0 +1,147 @@
+[{
+    "nl": "match validated email address in JavaScript",
+    "ans_regex": "^(([^<>()[\\]\\\\.,;:\\s@\"]+(\\.[^<>()[\\]\\\\.,;:\\s@\"]+)*)|.(\".+\"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$",
+    "matches": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "non_matches": [
+        "invalid.email",
+        "missingat@examplecom",
+        "@domain.com",
+        "user@subdomain",
+        "user@.com",
+        "user@website."
+    ],
+    "note": null,
+    "id": 76,
+    "regex_one": "/^[a-zA-Z0-9]+([._-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*\\.[a-zA-Z]{2,}$/",
+    "unpass_positive_examples_one": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "/^[a-zA-Z0-9]+([._-][a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$/",
+    "unpass_positive_examples_two": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "/^[a-zA-Z0-9]+([._-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$/",
+    "unpass_positive_examples_three": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "/^[a-zA-Z0-9]+([._-][a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$/",
+    "unpass_positive_examples_four": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-zA-Z0-9]+",
+        "([._-][a-zA-Z0-9]+)*",
+        "@",
+        "[a-zA-Z0-9-]+",
+        "(\\.[a-zA-Z0-9-]+)*",
+        "\\.[a-zA-Z]{2,}"
+    ],
+    "regex_pass": "[a-zA-Z0-9]+([._-][a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}"
+},
+{
+    "nl": "match any 'r' that is preceded by two different vowels and quickly exclude \"r\" not preceded by two vowels",
+    "ans_regex": "r(?<=[aeiou][aeiou]r)(?<=a[eiou]r|e[aiou]r|i[aeou]r|o[aeiu]r|u[aeio]r)",
+    "matches": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "non_matches": [
+        "aar",
+        "eer",
+        "iir",
+        "oor",
+        "uur",
+        "arar"
+    ],
+    "note": "部分匹配",
+    "id": 135,
+    "regex_one": "(?<=([aeiou])(?!\\1)[aeiou])r",
+    "unpass_positive_examples_one": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "unpass_negative_examples_one": [
+        "aar",
+        "eer",
+        "iir",
+        "oor",
+        "uur",
+        "arar"
+    ],
+    "regex_two": "(?<=([aeiou])[aeiou])(?<!\\1.)r",
+    "unpass_positive_examples_two": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?<=([aeiou])(?!\\1)[aeiou])r",
+    "unpass_positive_examples_three": [
+        "aur",
+        "eir",
+        "ior",
+        "iar",
+        "oer",
+        "uir"
+    ],
+    "unpass_negative_examples_three": [
+        "aar",
+        "eer",
+        "iir",
+        "oor",
+        "uur",
+        "arar"
+    ],
+    "regex_four": "(?<=([aeiou])(?!\\1)[aeiou])r",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?<=",
+        "([aeiou])(?!\\1)[aeiou]",
+        ")",
+        "r"
+    ],
+    "regex_pass": "([aeiou])(?!\\1)[aeiou]r"
+}]

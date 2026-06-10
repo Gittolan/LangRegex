@@ -1,0 +1,253 @@
+[{
+    "description": "A string that consists of capital letters except for the letter 'Z'. The string should not start with 'EMC' and should not end with the letters 'X' nor 'U'.",
+    "ans_regex": "((([A-Z]){1,100})&(~((EMC).*))&(~(.*X))&(~(.*U))&(~(.*(Z).*))).*",
+    "matches": [
+        "YVYXFAWVHXWJXYA",
+        "UXKXAVYXJ",
+        "EOYUVUY",
+        "AAUYXYUUCBXYW",
+        "VUKYYVWVXXXYYXYXVXY",
+        "DYWYY"
+    ],
+    "non_matches": [
+        "EMCXV",
+        "EMCXEXXUYXLWY",
+        "XXYYWYX",
+        "EOYXHXXXYX",
+        "EGYXYXXBTFEANX",
+        "EMCWCYYUV"
+    ],
+    "id": 334,
+    "regex_one": "^(?!EMC)[A-Y]+[A-WY-TV]$"
+},{
+    "description": "I want to match a string that contains only capital letters and does not contain the letter 'Z' or 'O'.",
+    "ans_regex": "((([A-Z]){1,100})&(~(.*(Z).*))&(~(.*(O).*))).*",
+    "matches": [
+        "DUSEBGSAVSQA",
+        "DUSEBGSAVSQX",
+        "RRLCYXDFAIA",
+        "LMS",
+        "CSPQIBTUIKJEPTPXCLX",
+        "DUSEBGSAVSHQ"
+    ],
+    "non_matches": [
+        "GAYZ",
+        "EETHXHXUQMQYO",
+        "MRO",
+        "p",
+        "YFOJI",
+        "YFUMO"
+    ],
+    "id": 346,
+    "regex_one": "^[A-YP-NQ-V]+$"
+},{
+    "description": "A string that consists of letters and special characters only which starts with a letter and ends with either a '^' or a '@' character.",
+    "ans_regex": "((([-!@#$%^&*():;_,\\.=+{}|`~?<>]|[A-Za-z]){1,100})&([A-Za-z].*)&(.*(\\^|@))).*",
+    "matches": [
+        "Fx^!E%_IA!@%_!T=^:*@",
+        "M=_:@",
+        "G=Z-_:!.^##_-:@,@",
+        "a^",
+        "r$^gw=f^@_::;_^",
+        "r&:^^_=-Z:^"
+    ],
+    "non_matches": [
+        "k@=;",
+        "C@_1!#@*.^",
+        "@_w^:=__^_!B^",
+        "K@5=y@!Q5!!^",
+        "K@5=y@!Q5!!@",
+        ".*^&@#,;K+c^"
+    ],
+    "id": 348,
+    "regex_one": "^[a-zA-Z][a-zA-Z!@#$%^&*_=:;,-.]*[^@]$"
+},{
+    "description": "A string consists of  letters, or special character. the upperscore are 3 capital letter or 3 special character. the lenght >=4",
+    "ans_regex": "(?=(?!.*[0-9].*)(([a-z]{3}|[-!@#$%^&*()_.,=+;:]{3}).*))(.{4,})",
+    "matches": [
+        "=:=-*R&zP_",
+        "svl,&-&.!.MVE++D,ZQ",
+        "=$!fc&i.:d!R!K",
+        "_-=Mlz,^$-I.-",
+        "#^.&*$Y!;",
+        ",*_r!-.n%$Z!k%+K!CF;"
+    ],
+    "non_matches": [
+        "lkm,&el7",
+        "@^_4^",
+        "F_!&_FX,,x!yAm",
+        "@;!",
+        ";;-1E2OP#.",
+        "@;@"
+    ],
+    "id": 514,
+    "regex_one": "^(?=[^0-9]*$)(?=.*(?:[A-Z]{3}|[^a-zA-Z0-9]{3}|[A-Z][^a-zA-Z0-9][A-Z]|[^a-zA-Z0-9][A-Z][^a-zA-Z0-9]|[A-Z][^a-zA-Z0-9]{2}|[^a-zA-Z0-9]{2}[A-Z]))[A-Za-z!@#$%^&*()_+=:;.,-]{4,}$"
+},{
+    "description": "A string that starts with 1 to 3 lowercase k's, followed by 2-3 digits, then has 3 or more capital letters. Every string ends with either ';$' or '_!\"",
+    "ans_regex": "k{1,3}[0-9]{2,4}[A-Z]{3,}(;\\$|_!:)",
+    "matches": [
+        "k90TQVFDFHXZ;$",
+        "kk764FSPLSUHGJEDPQ;$",
+        "kk764FSPLSUHGJEDP_!:",
+        "k95KWMVMK_!:",
+        "k6395FPOJDAUE;$",
+        "k9262YKD_!:"
+    ],
+    "non_matches": [
+        "k64FYDUCPGIA,^",
+        "kk54892UFGCBIG;$",
+        "kkk3988RC_!:",
+        "kkkk4182BREL_!:",
+        "k89HV_!:",
+        "kkk8576BTZ,^"
+    ],
+    "id": 572,
+    "regex_one": "^k{1,3}\\d{2,4}[A-Z]{3,}(?:;\\$|_!:\\z)"
+},{
+    "description": "I have a string that allows digits, capital, lowercase, and underscore. It must have a 5 and have a length less than or equal to 8.",
+    "ans_regex": "(?=([0-9]|[A-Z]|[a-z]|_){1,})(?=.{0,8})(.*5.*)",
+    "matches": [
+        "_r5_x1",
+        "715",
+        "l005",
+        "l054",
+        "5_",
+        "l065"
+    ],
+    "non_matches": [
+        "1V",
+        "*3;=5",
+        "5*",
+        "P-8*4A,5",
+        "835H__0h9",
+        "835H__0hJ"
+    ],
+    "id": 915,
+    "regex_one": "^[a-zA-Z0-9_]{0,7}5[a-zA-Z0-9_]{0,7}$"
+},{
+    "description": "A string that consists of capital letters except for the letter 'Z'. The string should not start with 'EMC' and should not end with the letters 'X' nor 'U'.",
+    "ans_regex": "((([A-Z]){1,100})&(~((EMC).*))&(~(.*X))&(~(.*U))&(~(.*(Z).*))).*",
+    "matches": [
+        "YVYXFAWVHXWJXYA",
+        "UXKXAVYXJ",
+        "EOYUVUY",
+        "AAUYXYUUCBXYW",
+        "VUKYYVWVXXXYYXYXVXY",
+        "DYWYY"
+    ],
+    "non_matches": [
+        "EMCXV",
+        "EMCXEXXUYXLWY",
+        "XXYYWYX",
+        "EOYXHXXXYX",
+        "EGYXYXXBTFEANX",
+        "EMCWCYYUV"
+    ],
+    "id": 334,
+    "regex_one": "^(?!EMC)[A-Y]+[A-WY-TV]$"
+},{
+    "description": "I want to match a string that contains only capital letters and does not contain the letter 'Z' or 'O'.",
+    "ans_regex": "((([A-Z]){1,100})&(~(.*(Z).*))&(~(.*(O).*))).*",
+    "matches": [
+        "DUSEBGSAVSQA",
+        "DUSEBGSAVSQX",
+        "RRLCYXDFAIA",
+        "LMS",
+        "CSPQIBTUIKJEPTPXCLX",
+        "DUSEBGSAVSHQ"
+    ],
+    "non_matches": [
+        "GAYZ",
+        "EETHXHXUQMQYO",
+        "MRO",
+        "p",
+        "YFOJI",
+        "YFUMO"
+    ],
+    "id": 346,
+    "regex_one": "^[A-YP-NQ-V]+$"
+},{
+    "description": "A string that starts with 1 to 3 lowercase k's, followed by 2-3 digits, then has 3 or more capital letters. Every string ends with either ';$' or '_!\"",
+    "ans_regex": "k{1,3}[0-9]{2,4}[A-Z]{3,}(;\\$|_!:)",
+    "matches": [
+        "k90TQVFDFHXZ;$",
+        "kk764FSPLSUHGJEDPQ;$",
+        "kk764FSPLSUHGJEDP_!:",
+        "k95KWMVMK_!:",
+        "k6395FPOJDAUE;$",
+        "k9262YKD_!:"
+    ],
+    "non_matches": [
+        "k64FYDUCPGIA,^",
+        "kk54892UFGCBIG;$",
+        "kkk3988RC_!:",
+        "kkkk4182BREL_!:",
+        "k89HV_!:",
+        "kkk8576BTZ,^"
+    ],
+    "id": 572,
+    "regex_one": "^k{1,3}\\d{2,4}[A-Z]{3,}(?:;\\$|_!:\\z)"
+},{
+    "description": "A string that consists of capital letters except for the letter 'Z'. The string should not start with 'EMC' and should not end with the letters 'X' nor 'U'.",
+    "ans_regex": "((([A-Z]){1,100})&(~((EMC).*))&(~(.*X))&(~(.*U))&(~(.*(Z).*))).*",
+    "matches": [
+        "YVYXFAWVHXWJXYA",
+        "UXKXAVYXJ",
+        "EOYUVUY",
+        "AAUYXYUUCBXYW",
+        "VUKYYVWVXXXYYXYXVXY",
+        "DYWYY"
+    ],
+    "non_matches": [
+        "EMCXV",
+        "EMCXEXXUYXLWY",
+        "XXYYWYX",
+        "EOYXHXXXYX",
+        "EGYXYXXBTFEANX",
+        "EMCWCYYUV"
+    ],
+    "id": 334,
+    "regex_one": "^(?!EMC)[A-Y]+[A-WY-TV]$"
+},{
+    "description": "I want to match a string that contains only capital letters and does not contain the letter 'Z' or 'O'.",
+    "ans_regex": "((([A-Z]){1,100})&(~(.*(Z).*))&(~(.*(O).*))).*",
+    "matches": [
+        "DUSEBGSAVSQA",
+        "DUSEBGSAVSQX",
+        "RRLCYXDFAIA",
+        "LMS",
+        "CSPQIBTUIKJEPTPXCLX",
+        "DUSEBGSAVSHQ"
+    ],
+    "non_matches": [
+        "GAYZ",
+        "EETHXHXUQMQYO",
+        "MRO",
+        "p",
+        "YFOJI",
+        "YFUMO"
+    ],
+    "id": 346,
+    "regex_one": "^[A-YP-NQ-V]+$"
+},{
+    "description": "A string that starts with 1 to 3 lowercase k's, followed by 2-3 digits, then has 3 or more capital letters. Every string ends with either ';$' or '_!\"",
+    "ans_regex": "k{1,3}[0-9]{2,4}[A-Z]{3,}(;\\$|_!:)",
+    "matches": [
+        "k90TQVFDFHXZ;$",
+        "kk764FSPLSUHGJEDPQ;$",
+        "kk764FSPLSUHGJEDP_!:",
+        "k95KWMVMK_!:",
+        "k6395FPOJDAUE;$",
+        "k9262YKD_!:"
+    ],
+    "non_matches": [
+        "k64FYDUCPGIA,^",
+        "kk54892UFGCBIG;$",
+        "kkk3988RC_!:",
+        "kkkk4182BREL_!:",
+        "k89HV_!:",
+        "kkk8576BTZ,^"
+    ],
+    "id": 572,
+    "regex_one": "^k{1,3}\\d{2,4}[A-Z]{3,}(?:;\\$|_!:\\z)"
+}]

@@ -1,0 +1,344 @@
+[{
+    "nl": "match validated email address in JavaScript",
+    "ans_regex": "^(([^<>()[\\]\\\\.,;:\\s@\"]+(\\.[^<>()[\\]\\\\.,;:\\s@\"]+)*)|.(\".+\"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$",
+    "matches": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "non_matches": [
+        "invalid.email",
+        "missingat@examplecom",
+        "@domain.com",
+        "user@subdomain",
+        "user@.com",
+        "user@website."
+    ],
+    "note": null,
+    "id": 76,
+    "regex_one": "/^[a-zA-Z0-9]+([._-][a-zA-Z0-9]+)*@[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*\\.[a-zA-Z]{2,}$/",
+    "unpass_positive_examples_one": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "/^[a-zA-Z0-9]+([._-][a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$/",
+    "unpass_positive_examples_two": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "/^[a-zA-Z0-9]+([._-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$/",
+    "unpass_positive_examples_three": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "/^[a-zA-Z0-9]+([._-][a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}$/",
+    "unpass_positive_examples_four": [
+        "example@example.com",
+        "john.doe@example.co.uk",
+        "alice.smith123@gmail.com",
+        "contact@domain.com",
+        "info@subdomain.example.org",
+        "user_name@my-website.net"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-zA-Z0-9]+",
+        "([._-][a-zA-Z0-9]+)*",
+        "@",
+        "[a-zA-Z0-9-]+",
+        "(\\.[a-zA-Z0-9-]+)*",
+        "\\.[a-zA-Z]{2,}"
+    ],
+    "regex_pass": "[a-zA-Z0-9._]+([._-][a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.[a-zA-Z]{2,}"
+},{
+    "nl": "match lines beginning with the word stop followed by a space",
+    "ans_regex": "^stop\\s",
+    "matches": [
+        "stop",
+        "stop\\r",
+        "stop\\n",
+        "stop\\t",
+        "stop\\f",
+        "stop\\v"
+    ],
+    "non_matches": [
+        "\"start",
+        "stopping\"",
+        "\"stopping\"",
+        "\"stops\"",
+        "\"stoppable\"",
+        "\"stopped\"",
+        "\"stopit\""
+    ],
+    "note": null,
+    "id": 111,
+    "regex_one": "^stop\\s",
+    "unpass_positive_examples_one": [
+        "stop",
+        "stop\\r",
+        "stop\\n",
+        "stop\\t",
+        "stop\\f",
+        "stop\\v"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "^stop(\\s|$)",
+    "unpass_positive_examples_two": [
+        "stop\\r",
+        "stop\\n",
+        "stop\\t",
+        "stop\\f",
+        "stop\\v"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^stop[\\s]*",
+    "unpass_positive_examples_three": [
+        "stop\\r",
+        "stop\\n",
+        "stop\\t",
+        "stop\\f",
+        "stop\\v"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "^stop[ \\r\\n\\t\\f\\v]*",
+    "unpass_positive_examples_four": [
+        "stop\\r",
+        "stop\\n",
+        "stop\\t",
+        "stop\\f",
+        "stop\\v"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "stop",
+        "[ \\r\\n\\t\\f\\v]*"
+    ],
+    "regex_pass": "stop(?:\\\\[rntfv]|)"
+},{
+    "nl": "match characters(word character or digit) before \"(...)\"",
+    "ans_regex": "[\\w\\d]+(?=\\(.*\\))",
+    "matches": [
+        "abc123(abc)",
+        "xyz(123)",
+        "test(456)",
+        "1234(5678)",
+        "example(12345)",
+        "hello123(world)"
+    ],
+    "non_matches": [
+        "(1010)",
+        "(123)",
+        "match99999ABC)",
+        "(5678)",
+        "(12345)",
+        "helloworld)"
+    ],
+    "note": "部分匹配",
+    "id": 143,
+    "regex_one": "^[a-zA-Z0-9]+(?=\\([^)]*\\))",
+    "unpass_positive_examples_one": [
+        "abc123(abc)",
+        "xyz(123)",
+        "test(456)",
+        "1234(5678)",
+        "example(12345)",
+        "hello123(world)"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "[a-zA-Z0-9]+(?=\\([^)]*\\))",
+    "unpass_positive_examples_two": [
+        "abc123(abc)",
+        "xyz(123)",
+        "test(456)",
+        "1234(5678)",
+        "example(12345)",
+        "hello123(world)"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "\\b[a-zA-Z0-9]+(?=\\([^)]*\\))",
+    "unpass_positive_examples_three": [
+        "abc123(abc)",
+        "xyz(123)",
+        "test(456)",
+        "1234(5678)",
+        "example(12345)",
+        "hello123(world)"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "[a-zA-Z0-9]+(?=\\([^)]*\\))",
+    "unpass_positive_examples_four": [
+        "abc123(abc)",
+        "xyz(123)",
+        "test(456)",
+        "1234(5678)",
+        "example(12345)",
+        "hello123(world)"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "[a-zA-Z0-9]+",
+        "(?=\\([)]*\\))"
+    ],
+    "regex_pass": "[a-zA-Z0-9]+\\([a-zA-Z0-9]+\\)"
+},{
+    "nl": "match the text between \"d***\" and \"d***\". D is the digit which can be 1-4.",
+    "ans_regex": "(?<=1\\*\\*\\*\\s)(.*)(?=\\s2\\*\\*\\*).*?(?<=3\\*\\*\\*\\s)(.*)(?=\\s4\\*\\*\\*)",
+    "matches": [
+        "1*** Text between 1*** and 2***",
+        "3*** Some more text 4***",
+        "1*** This is a test 2***",
+        "3*** ABC12345DEF 4***",
+        "1*** Multiple lines of text\\nAnd more lines 2***",
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "non_matches": [
+        "0*** Not a match",
+        "10*** Not a match",
+        "This is a test 1***",
+        "Only starts with 1***",
+        "Only ends with 4***",
+        "No pattern present in the text"
+    ],
+    "note": null,
+    "id": 163,
+    "regex_one": "^[1-4]\\*\\*\\*.*?[1-4]\\*\\*\\*$",
+    "unpass_positive_examples_one": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_one": [],
+    "regex_two": "[1-4]\\*\\*\\*.*?[1-4]\\*\\*\\*",
+    "unpass_positive_examples_two": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "(?s)[1-4]\\*\\*\\*.*?[1-4]\\*\\*\\*",
+    "unpass_positive_examples_three": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_three": [],
+    "regex_four": "(?s)([1-4]\\*\\*\\*).*?([1-4]\\*\\*\\*)",
+    "unpass_positive_examples_four": [
+        "3*** Text with 1***\\nAnd 4***patterns"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "(?s)",
+        "([1-4]\\*\\*\\*)",
+        ".*?",
+        "([1-4]\\*\\*\\*)"
+    ],
+    "regex_pass": "(?s)([1-4]\\*\\*\\*).*?.*"
+},{
+    "nl": "match abc_..._ghi and ... can be any characters except xxx and the length of it is arbitrary.",
+    "ans_regex": "\\babc_(?!x+_)[^_]+_ghi\\b",
+    "matches": [
+        "abc_123_ghi",
+        "abc_456_ghi",
+        "abc_xyz_ghi",
+        "abc_abc_ghi",
+        "abc_def_ghi",
+        "abc_789_ghi"
+    ],
+    "non_matches": [
+        "abc_x_ghi",
+        "abc_x_ghi_def",
+        "abc_x_ghi_abc",
+        "abc_x_ghi_x",
+        "abc_x_ghi_x_abc",
+        "abc_x_ghi_x_def"
+    ],
+    "note": "部分匹配",
+    "id": 178,
+    "regex_one": "^abc_(?!.*xxx).*_ghi$",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "abc_x_ghi"
+    ],
+    "regex_two": "^abc_(?!.*x).*_ghi$",
+    "unpass_positive_examples_two": [
+        "abc_xyz_ghi"
+    ],
+    "unpass_negative_examples_two": [],
+    "regex_three": "^abc_(?!.*xxx).*_ghi$",
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "abc_x_ghi"
+    ],
+    "regex_four": "^abc_(?!.*x).*_ghi$",
+    "unpass_positive_examples_four": [
+        "abc_xyz_ghi"
+    ],
+    "unpass_negative_examples_four": [],
+    "splitRegex": [
+        "abc_",
+        "(?!.*x)",
+        ".*",
+        "_ghi"
+    ],
+    "regex_pass": "abc_[a-z0-9]{3}(?!.*x).*_ghi"
+},{
+    "nl": "match the digits in a passage, not succeeded by certain words(foo)",
+    "ans_regex": "\\b[0-9]+(?!\\s*foo|[0-9])",
+    "matches": [
+        "123",
+        "456",
+        "789",
+        "1",
+        "99",
+        "1000"
+    ],
+    "non_matches": [
+        "123foo",
+        "456foo",
+        "789foo",
+        "1foo",
+        "9999",
+        "foo"
+    ],
+    "note": null,
+    "id": 181,
+    "regex_one": "\\d+(?!foo)",
+    "unpass_positive_examples_one": [],
+    "unpass_negative_examples_one": [
+        "9999"
+    ],
+    "regex_two": "\\d+(?!foo)\\b",
+    "unpass_positive_examples_two": [],
+    "unpass_negative_examples_two": [
+        "9999"
+    ],
+    "regex_three": "\\d+\\b(?!.*foo)",
+    "unpass_positive_examples_three": [],
+    "unpass_negative_examples_three": [
+        "9999"
+    ],
+    "regex_four": "\\d+\\b(?!\\w*foo)",
+    "unpass_positive_examples_four": [],
+    "unpass_negative_examples_four": [
+        "9999"
+    ],
+    "splitRegex": [
+        "\\d+",
+        "\\b",
+        "(?!\\w*foo)"
+    ],
+    "regex_pass": "\\d{1,3}|1000(?!\\w*foo)"
+}]
